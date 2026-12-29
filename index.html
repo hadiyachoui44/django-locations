@@ -180,6 +180,11 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .leadform input{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
 .linkbtn{all:unset;cursor:pointer;color:var(--primary);font-size:12px;font-weight:600}
 @media(max-width:520px){.opts.two{grid-template-columns:1fr}.quiz{padding:18px}}
+#quiz > *{transition:opacity .26s ease,transform .26s ease}
+#quiz.qout > *{opacity:0;transform:translateY(-8px)}
+#quiz.qin > *{animation:qin .38s ease both}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#quiz > *{transition:none}#quiz.qin > *{animation:none}}
 </style>
 </head>
 <body>
@@ -508,16 +513,32 @@ $('#quiz').addEventListener('click', e => {
   const o = e.target.closest('[data-q]'), n = e.target.closest('[data-qnav]');
   if (o){
     const q = QUIZ[qStep];
-    if (q.multi){ const a = QA[q.k]; a.includes(o.dataset.q) ? a.splice(a.indexOf(o.dataset.q), 1) : a.push(o.dataset.q); renderQuiz(); }
-    else if (!qBusy){ qBusy = true; QA[q.k] = o.dataset.q; renderQuiz(); setTimeout(() => { qBusy = false; qStep++; renderQuiz(); }, 550); }
+    if (qBusy) return;
+    if (q.multi){ const a = QA[q.k]; a.includes(o.dataset.q) ? a.splice(a.indexOf(o.dataset.q), 1) : a.push(o.dataset.q); quizStill(); }
+    else { qBusy = true; QA[q.k] = o.dataset.q; quizStill(); setTimeout(() => { qBusy = false; quizGo(() => qStep++); }, 450); }
   } else if (n){
     const a = n.dataset.qnav;
-    if (a === 'back') qStep = Math.max(0, qStep - 1);
-    if (a === 'next') qStep++;
-    if (a === 'restart'){ qStep = 0; qLead = false; Object.keys(QA).forEach(k => delete QA[k]); QA.feat = []; }
-    renderQuiz();
+    quizGo(() => {
+      if (a === 'back') qStep = Math.max(0, qStep - 1);
+      if (a === 'next') qStep++;
+      if (a === 'restart'){ qStep = 0; qLead = false; Object.keys(QA).forEach(k => delete QA[k]); QA.feat = []; }
+    });
   }
 });
+/* re-render in place (no animation), e.g. to show a selection */
+function quizStill(){ $('#quiz').classList.remove('qin'); renderQuiz(); }
+/* fade current question out, swap content, fade the next one in */
+function quizGo(change){
+  if (qBusy) return;
+  qBusy = true;
+  const el = $('#quiz');
+  el.classList.remove('qin'); el.classList.add('qout');
+  setTimeout(() => {
+    change(); renderQuiz();
+    el.classList.remove('qout'); void el.offsetWidth; el.classList.add('qin');
+    qBusy = false;
+  }, 260);
+}
 $('#cta-quiz').addEventListener('click', () => {
   const q = $('#quiz'); q.scrollIntoView({ behavior:'smooth', block:'center' });
   q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
@@ -526,7 +547,7 @@ $('#cta-quiz').addEventListener('click', () => {
 $('#quiz').addEventListener('submit', e => {
   e.preventDefault();
   QA.name = $('#ldName').value.trim(); QA.email = $('#ldEmail').value.trim();
-  qLead = true; renderQuiz();
+  quizGo(() => { qLead = true; });
   toast('New homeowner lead captured. You would see this in your console.');
 });
 
