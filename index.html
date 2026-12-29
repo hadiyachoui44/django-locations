@@ -148,6 +148,28 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 }
 @media(max-width:760px){.calc{grid-template-columns:1fr}.calc .out{border-left:0;border-top:1px solid var(--border)}}
 @media(max-width:520px){.brand .name{display:none}.kpi .v{font-size:22px}.protect{grid-template-columns:1fr}.collage{height:240px}}
+
+.thumbs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.thumbs img{width:84px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+.quiz{padding:24px;min-height:470px;display:flex;flex-direction:column}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--muted-foreground)}
+.qprog{height:5px;border-radius:99px;background:color-mix(in srgb,var(--foreground) 9%,transparent);overflow:hidden;margin-top:10px}
+.qprog i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .35s ease}
+.quiz h3{font-size:21px;letter-spacing:-.02em;margin:18px 0 4px}
+.opts{display:grid;gap:8px;margin-top:16px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;line-height:1.25;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--primary);transform:translateY(-1px)}
+.opt:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.opt.on{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--card))}
+.opt .ic{font-size:20px;flex:none}
+.opt small{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px;margin-top:2px}
+.qnav{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:10px}
+.quiz .big{font-size:34px;font-weight:750;letter-spacing:-.03em}
+.lead{display:grid;gap:8px;margin-top:16px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,var(--card));border:1px solid var(--border)}
+.lead input{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.linkbtn{all:unset;cursor:pointer;color:var(--primary);font-size:12px;font-weight:600}
+@media(max-width:520px){.opts.two{grid-template-columns:1fr}.quiz{padding:18px}}
 </style>
 </head>
 <body>
@@ -172,19 +194,18 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
     <div class="hero">
       <div>
         <div class="eyebrow">Film · TV · Photo shoots in Ireland</div>
-        <h1>Your home could be the next film set.</h1>
-        <p class="lead">Film crews, TV dramas and photographers pay €800 to €5,000 a day to shoot in real Irish homes. Django finds the bookings and handles the contract and payment. You keep 80%.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-primary" data-go="host" id="cta-list">List your home free</button>
-          <button class="btn" data-go="search" id="cta-find">I'm a production: find a location</button>
+        <h1>What could your home earn as a film set?</h1>
+        <p class="lead">TV dramas, films and photographers pay Irish homeowners €400 to €5,000 a day to shoot in real homes. Answer 6 quick questions and get your estimate in under a minute.</p>
+        <div class="muted" style="font-size:13px">No listing fee · You approve every booking · You keep 80%</div>
+        <div class="thumbs">
+          <img data-img="estate" alt="Country house estate in Kilkenny">
+          <img data-img="georgian" alt="Georgian drawing room in Dublin">
+          <img data-img="cottage" alt="Coastal cottage in Donegal">
+          <img data-img="terrace" alt="Red-brick terrace in Dublin">
         </div>
-        <div class="muted" style="margin-top:18px;font-size:13px">No listing fee · You approve every booking · Paid 3 days after the shoot</div>
+        <button class="btn" data-go="search" id="cta-find" style="margin-top:22px">I'm a production: find a location</button>
       </div>
-      <div class="collage">
-        <img data-img="estate" alt="Country house estate in Kilkenny">
-        <img data-img="georgian" alt="Georgian drawing room in Dublin">
-        <img data-img="cottage" alt="Coastal cottage in Donegal">
-      </div>
+      <div class="card quiz" id="quiz" aria-live="polite"></div>
     </div>
   </div>
 
@@ -204,43 +225,6 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
       <button class="btn" data-go="search" id="see-all">See all locations</button>
     </div>
     <div class="loc-grid" id="featured" style="margin-top:24px"></div>
-  </div></div>
-
-  <div class="section" id="calc"><div class="wrap">
-    <div class="eyebrow">Earnings estimator</div>
-    <h2>What could your home earn?</h2>
-    <div class="card calc">
-      <div class="inputs">
-        <div><label class="f" for="inType">Type of home</label>
-          <select id="inType" style="width:100%">
-            <option value="700">Apartment</option>
-            <option value="1000" selected>Terraced house</option>
-            <option value="1500">Detached modern house</option>
-            <option value="2200">Period home (Georgian / Victorian)</option>
-            <option value="1000">Farmhouse or rural cottage</option>
-            <option value="4000">Country house or estate</option>
-          </select></div>
-        <div><label class="f" for="inArea">Where is it?</label>
-          <select id="inArea" style="width:100%">
-            <option value="1.15">Dublin</option>
-            <option value="1.05">Wicklow, Kildare, Meath (studio belt)</option>
-            <option value="0.9">Rest of Ireland</option>
-          </select></div>
-        <div><label class="f" for="inDays" style="display:flex;justify-content:space-between">Shoot days per year <span class="num" id="lblDays" style="color:var(--foreground)"></span></label>
-          <input type="range" id="inDays" min="1" max="20" value="5"></div>
-      </div>
-      <div class="out">
-        <div class="muted" style="font-size:13px">You could keep</div>
-        <div class="num" style="font-size:38px;font-weight:750;letter-spacing:-.03em"><span id="outKeep">€0</span><span class="muted" style="font-size:15px;font-weight:500"> / year</span></div>
-        <div style="margin-top:14px">
-          <div class="outrow"><span class="muted">Typical day rate</span><span class="num" id="outRate"></span></div>
-          <div class="outrow"><span class="muted">Total location fees</span><span class="num" id="outGross"></span></div>
-          <div class="outrow"><span class="muted">Django fee (20%)</span><span class="num" id="outFee"></span></div>
-        </div>
-        <button class="btn btn-primary" style="width:100%;margin-top:18px" data-go="host" id="calc-cta">List your home free</button>
-        <div class="muted" style="font-size:12px;margin-top:10px">Estimates only. Demand depends on your home's look, access and parking.</div>
-      </div>
-    </div>
   </div></div>
 
   <div class="section"><div class="wrap">
@@ -408,18 +392,124 @@ function card(l){
 function renderSite(){
   document.querySelectorAll('[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
   $('#featured').innerHTML = ['estate', 'modern', 'cottage'].map(id => card(L(id))).join('');
-  calc();
+  renderQuiz();
 }
-function calc(){
-  const base = +$('#inType').value, mult = +$('#inArea').value, days = +$('#inDays').value;
-  const rate = Math.round(base * mult / 50) * 50, gross = rate * days;
-  $('#lblDays').textContent = days + (days === 1 ? ' day' : ' days');
-  $('#outRate').textContent = fmt(rate);
-  $('#outGross').textContent = fmt(gross);
-  $('#outFee').textContent = '−' + fmt(gross * RATE);
-  $('#outKeep').textContent = fmt(gross * (1 - RATE));
+
+/* ---------- earnings quiz ---------- */
+const QUIZ = [
+  { k:'area', q:'Where is your home?', sub:'Homes near the Dublin and Wicklow studios get booked most.', opts:[
+    { v:'dublin', ic:'🏙️', t:'Dublin', m:1.15 },
+    { v:'belt',   ic:'🎬', t:'Wicklow, Kildare or Meath', s:'Near Ardmore and Troy studios', m:1.1 },
+    { v:'city',   ic:'🏘️', t:'Cork, Galway or Limerick', m:1.0 },
+    { v:'rural',  ic:'🌄', t:'Somewhere else in Ireland', m:0.9 } ] },
+  { k:'type', q:'What kind of home is it?', two:true, opts:[
+    { v:'apt',    ic:'🏢', t:'Apartment', m:650,  fit:'stills, ads and online content' },
+    { v:'terr',   ic:'🧱', t:'Terraced house', m:900, fit:'TV dramas and soaps' },
+    { v:'semi',   ic:'🏠', t:'Semi-detached', m:900, fit:'family scenes in TV and ads' },
+    { v:'modern', ic:'🪟', t:'Modern / architect-designed', m:1500, fit:'commercials and fashion shoots' },
+    { v:'period', ic:'🏛️', t:'Georgian / Victorian', m:2000, fit:'period dramas and feature films' },
+    { v:'farm',   ic:'🌾', t:'Farmhouse or cottage', m:1100, fit:'rural dramas and food shoots' },
+    { v:'estate', ic:'🏰', t:'Country house or estate', m:3800, fit:'feature films and big-budget TV' } ] },
+  { k:'size', q:'How many bedrooms?', sub:'More rooms means more scenes in one place.', opts:[
+    { v:'s', ic:'🛏️', t:'1–2 bedrooms', m:0.85 },
+    { v:'m', ic:'🛏️', t:'3–4 bedrooms', m:1.0 },
+    { v:'l', ic:'🛏️', t:'5 or more', m:1.2 } ] },
+  { k:'feat', q:'Does it have any of these?', sub:'Pick all that apply. These are what location scouts look for.', multi:true, two:true, opts:[
+    { v:'orig',   ic:'🕯️', t:'Original period features', m:0.08 },
+    { v:'retro',  ic:'📺', t:'Untouched 70s/80s/90s interior', s:'Scouts love these', m:0.12 },
+    { v:'kitch',  ic:'🍳', t:'Large kitchen', m:0.06 },
+    { v:'garden', ic:'🌳', t:'Big garden or grounds', m:0.07 },
+    { v:'view',   ic:'🌊', t:'Sea, lake or mountain view', m:0.08 },
+    { v:'stair',  ic:'🪜', t:'Grand staircase or hallway', m:0.07 },
+    { v:'barn',   ic:'🐎', t:'Barn, stables or outbuildings', m:0.06 },
+    { v:'pool',   ic:'🏊', t:'Pool or unusual feature', m:0.06 } ] },
+  { k:'park', q:'Where could a film crew park?', sub:'Crews arrive with vans and a trailer.', opts:[
+    { v:'big',    ic:'🚚', t:'Driveway or yard for 3+ vans', m:1.1 },
+    { v:'small',  ic:'🚗', t:'Space for 1–2 cars', m:1.0 },
+    { v:'street', ic:'🅿️', t:'Street parking only', m:0.88 } ] },
+  { k:'days', q:'How often would you host a shoot?', sub:'You always approve each booking yourself.', opts:[
+    { v:'few',  ic:'🙂', t:'A few days a year', m:2 },
+    { v:'some', ic:'📅', t:'Up to 2 weeks a year', m:6 },
+    { v:'lots', ic:'🚀', t:'As often as possible', m:10 } ] },
+];
+const QA = { feat:[] };
+let qStep = 0, qLead = false;
+const optOf = (k, v) => QUIZ.find(q => q.k === k).opts.find(o => o.v === v);
+function quizResult(){
+  const area = optOf('area', QA.area).m, type = optOf('type', QA.type), size = optOf('size', QA.size).m;
+  const feat = 1 + Math.min(0.4, QA.feat.reduce((t, v) => t + optOf('feat', v).m, 0));
+  const park = optOf('park', QA.park).m, days = optOf('days', QA.days).m;
+  const day = Math.round(type.m * area * size * feat * park / 50) * 50;
+  const you = day * (1 - RATE);
+  return { day, you, days, year: you * days, fit: type.fit };
 }
-['#inType', '#inArea', '#inDays'].forEach(s => $(s).addEventListener('input', calc));
+function renderQuiz(){
+  const el = $('#quiz'), total = QUIZ.length;
+  if (qStep < total){
+    const q = QUIZ[qStep], cur = QA[q.k];
+    el.innerHTML = `
+      <div class="qhead"><span>Question ${qStep + 1} of ${total}</span><span>Free estimate</span></div>
+      <div class="qprog"><i style="width:${(qStep / total) * 100}%"></i></div>
+      <h3>${q.q}</h3>${q.sub ? `<div class="muted" style="font-size:13px">${q.sub}</div>` : ''}
+      <div class="opts ${q.two ? 'two' : ''}">${q.opts.map(o => {
+        const on = q.multi ? cur.includes(o.v) : cur === o.v;
+        return `<button class="opt ${on ? 'on' : ''}" data-q="${o.v}" id="q-${q.k}-${o.v}"><span class="ic">${o.ic}</span><span>${o.t}${o.s ? `<small>${o.s}</small>` : ''}</span></button>`;
+      }).join('')}</div>
+      <div class="qnav">
+        ${qStep ? '<button class="btn" data-qnav="back" id="q-back">Back</button>' : '<span></span>'}
+        ${q.multi ? `<button class="btn btn-primary" data-qnav="next" id="q-next">${cur.length ? 'Next' : 'None of these'}</button>` : ''}
+      </div>`;
+    return;
+  }
+  const r = quizResult();
+  const lo = r.year * 0.75, hi = r.year * 1.3;
+  el.innerHTML = qLead ? `
+      <div class="qprog"><i style="width:100%"></i></div>
+      <div style="font-size:40px;margin-top:18px">🎬</div>
+      <h3>You're on the list, ${esc(QA.name)}.</h3>
+      <p class="muted" style="font-size:14px">We'll email your full estimate to <b>${esc(QA.email)}</b> and call within 48 hours to arrange a free photo visit. Homes with good photos get 3× more requests.</p>
+      <div class="qnav"><button class="btn" data-qnav="restart" id="q-restart">Start again</button><button class="btn btn-primary" data-go="host" id="q-dash">See what hosting looks like</button></div>`
+  : `
+      <div class="qhead"><span>Your estimate</span><button class="linkbtn" data-qnav="back" id="q-edit">Edit answers</button></div>
+      <div class="qprog"><i style="width:100%"></i></div>
+      <div class="muted" style="font-size:13px;margin-top:16px">Your home could earn you</div>
+      <div class="num big">${fmt(lo)} – ${fmt(hi)}<span class="muted" style="font-size:15px;font-weight:500"> / year</span></div>
+      <div style="margin-top:12px">
+        <div class="outrow"><span class="muted">Typical day rate a production pays</span><span class="num">${fmt(r.day)}</span></div>
+        <div class="outrow"><span class="muted">You keep per shoot day (80%)</span><span class="num">${fmt(r.you)}</span></div>
+        <div class="outrow"><span class="muted">Shoot days a year</span><span class="num">~${r.days}</span></div>
+        <div class="outrow"><span class="muted">Most likely to be booked for</span><span style="text-align:right">${r.fit}</span></div>
+      </div>
+      <form id="leadForm" class="lead">
+        <div style="font-weight:650;font-size:14px">Get your full estimate and list for free</div>
+        <input type="text" id="ldName" placeholder="Your first name" required autocomplete="given-name">
+        <input type="email" id="ldEmail" placeholder="Email address" required autocomplete="email">
+        <input type="tel" id="ldPhone" placeholder="Mobile (optional)" autocomplete="tel">
+        <button class="btn btn-primary" type="submit" id="ldSubmit">Send me my estimate</button>
+      </form>
+      <div class="muted" style="font-size:11px;margin-top:8px">Estimate only, based on typical Irish and UK location fees. Actual demand depends on your home's look, access and the productions filming nearby.</div>`;
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+$('#quiz').addEventListener('click', e => {
+  const o = e.target.closest('[data-q]'), n = e.target.closest('[data-qnav]');
+  if (o){
+    const q = QUIZ[qStep];
+    if (q.multi){ const a = QA[q.k]; a.includes(o.dataset.q) ? a.splice(a.indexOf(o.dataset.q), 1) : a.push(o.dataset.q); renderQuiz(); }
+    else { QA[q.k] = o.dataset.q; renderQuiz(); setTimeout(() => { qStep++; renderQuiz(); }, 180); }
+  } else if (n){
+    const a = n.dataset.qnav;
+    if (a === 'back') qStep = Math.max(0, qStep - 1);
+    if (a === 'next') qStep++;
+    if (a === 'restart'){ qStep = 0; qLead = false; Object.keys(QA).forEach(k => delete QA[k]); QA.feat = []; }
+    renderQuiz();
+  }
+});
+$('#quiz').addEventListener('submit', e => {
+  e.preventDefault();
+  QA.name = $('#ldName').value.trim(); QA.email = $('#ldEmail').value.trim();
+  qLead = true; renderQuiz();
+  toast('New homeowner lead captured. You would see this in your console.');
+});
 
 /* ---------- search ---------- */
 function renderSearch(){
