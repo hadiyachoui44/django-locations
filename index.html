@@ -133,7 +133,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
 .pol td,.pol th{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .pol th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}
 .pol td:first-child{font-weight:600;width:42%}
-.rc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.rc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end;gap:12px;margin-top:14px}
 .rc-f .f{display:block;margin-bottom:5px}
 .rc-f input[type=number]{font:inherit;width:100%;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
 .rc-f select{width:100%}
@@ -145,6 +145,15 @@ footer .linkbtn{margin-top:0;font-weight:500}
 .pol tr.hit td{background:color-mix(in srgb,var(--primary) 10%,transparent)}
 .pol td.me,.pol th.me{color:var(--primary);font-weight:700}
 .pol .rc-t td:first-child{width:auto}
+.pol td,.pol th{white-space:normal}
+.rc-f .toggle{display:flex;width:max-content;max-width:100%}
+@media(max-width:600px){
+.pol .rc-t tr:first-child{display:none}
+.pol .rc-t tr{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--border);padding:8px 0}
+.pol .rc-t td{border:0;padding:3px 6px}
+.pol .rc-t td:first-child{grid-column:1/-1;font-size:13.5px}
+.pol .rc-t td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted-foreground)}
+}
 @media(max-width:520px){.rc-sum .row3{grid-template-columns:1fr}.pol .rc-t td,.pol .rc-t th{padding:8px 6px;font-size:12.5px}}
 .pol .note{font-size:12.5px;margin-top:18px}
 .payline.total{border-bottom:0;font-weight:700;font-size:15px;padding-top:12px}
@@ -870,7 +879,7 @@ function renderPolicies(){
     </div>
     <div class="tablewrap"><table class="rc-t">
       <tr><th>When the production cancels</th><th class="${prod ? 'me' : ''}">Production gets back</th><th class="${prod ? '' : 'me'}">Homeowner receives</th><th>Django keeps</th></tr>
-      ${rows.map(r => `<tr class="${r === hit ? 'hit' : ''}"><td>${r.label}${r.note ? `<div class="muted" style="font-size:11.5px;font-weight:400">${r.note}</div>` : ''}</td><td class="num ${prod ? 'me' : ''}">${fmt(r.back)}${cardNote(r)}</td><td class="num ${prod ? '' : 'me'}">${fmt(r.owner)}</td><td class="num">${fmt(r.django)}${cardNote(r) ? ' + card fee' : ''}</td></tr>`).join('')}
+      ${rows.map(r => `<tr class="${r === hit ? 'hit' : ''}"><td>${r.label}${r.note ? `<div class="muted" style="font-size:11.5px;font-weight:400">${r.note}</div>` : ''}</td><td data-l="Production" class="num ${prod ? 'me' : ''}">${fmt(r.back)}${cardNote(r)}</td><td data-l="Homeowner" class="num ${prod ? '' : 'me'}">${fmt(r.owner)}</td><td data-l="Django" class="num">${fmt(r.django)}${cardNote(r) ? ' + card fee' : ''}</td></tr>`).join('')}
     </table></div>`;
 }
 ['#rcFee', '#rcDays', '#rcWhen', '#rcNew'].forEach(id => { $(id).addEventListener('input', renderPolicies); $(id).addEventListener('change', renderPolicies); });
