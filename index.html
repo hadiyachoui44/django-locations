@@ -6,6 +6,7 @@
 <title>Django — Rent your home to film, TV and photo shoots in Ireland</title>
 <meta name="description" content="Django connects Irish homeowners with film, TV and photo productions. List your home free, approve every booking and keep 80% of the location fee.">
 <style>
+:root{color-scheme:light;--background:#FAF7F2;--foreground:#1E1A16;--card:#FFFFFF;--border:#E6DFD4;--muted-foreground:#6E655B;--primary:#D9480F;--primary-foreground:#FFFFFF;--success:#2B8A3E;--warning:#D97706;--error:#C92A2A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
@@ -151,7 +152,13 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 
 .thumbs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
 .thumbs img{width:84px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
-.quiz{padding:24px;min-height:470px;display:flex;flex-direction:column}
+.quiz{padding:24px;min-height:470px;display:flex;flex-direction:column;border:2px solid var(--primary);box-shadow:0 24px 48px -24px color-mix(in srgb,var(--primary) 55%,transparent)}
+.quiz.flash{animation:qflash 1s ease}
+@keyframes qflash{0%,100%{transform:none}30%{transform:scale(1.02)}}
+.qcta{margin:-24px -24px 18px;padding:16px 24px;background:var(--primary);color:var(--primary-foreground);border-radius:12px 12px 0 0}
+.qcta-t{font-size:19px;font-weight:750;letter-spacing:-.01em}
+.qcta-s{font-size:13px;opacity:.9;margin-top:2px}
+.btn-lg{padding:12px 20px;font-size:15px;font-weight:650}
 .qhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--muted-foreground)}
 .qprog{height:5px;border-radius:99px;background:color-mix(in srgb,var(--foreground) 9%,transparent);overflow:hidden;margin-top:10px}
 .qprog i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .35s ease}
@@ -161,9 +168,10 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;line-height:1.25;transition:border-color .15s,background .15s,transform .15s}
 .opt:hover{border-color:var(--primary);transform:translateY(-1px)}
 .opt:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.opt.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:color-mix(in srgb,var(--primary) 16%,var(--card));color:var(--foreground)}
+.opt.on,.opt.on:hover{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:var(--primary);color:var(--primary-foreground)}
+.opt.on small{color:var(--primary-foreground);opacity:.85}
 .opt .ck{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent;transition:.15s}
-.opt.on .ck{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);transform:scale(1.1)}
+.opt.on .ck{background:var(--primary-foreground);border-color:var(--primary-foreground);color:var(--primary);transform:scale(1.1)}
 .opt .ic{font-size:20px;flex:none}
 .opt small{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px;margin-top:2px}
 .qnav{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:10px}
@@ -205,7 +213,10 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
           <img data-img="cottage" alt="Coastal cottage in Donegal">
           <img data-img="terrace" alt="Red-brick terrace in Dublin">
         </div>
-        <button class="btn" data-go="search" id="cta-find" style="margin-top:22px">I'm a production: find a location</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+          <button class="btn btn-primary btn-lg" id="cta-quiz">Take the free quiz →</button>
+          <button class="btn" data-go="search" id="cta-find">I'm a production: find a location</button>
+        </div>
       </div>
       <div class="card quiz" id="quiz" aria-live="polite"></div>
     </div>
@@ -450,7 +461,8 @@ function renderQuiz(){
   if (qStep < total){
     const q = QUIZ[qStep], cur = QA[q.k];
     el.innerHTML = `
-      <div class="qhead"><span>Question ${qStep + 1} of ${total}</span><span>Free estimate</span></div>
+      ${qStep === 0 ? `<div class="qcta"><div class="qcta-t">👇 Answer 6 quick questions</div><div class="qcta-s">Find out what your home could earn. Free, takes 60 seconds.</div></div>` : ''}
+      <div class="qhead"><span>Question ${qStep + 1} of ${total}</span><span>${qStep === 0 ? 'Tap an answer to start' : 'Free estimate'}</span></div>
       <div class="qprog"><i style="width:${(qStep / total) * 100}%"></i></div>
       <h3>${q.q}</h3>${q.sub ? `<div class="muted" style="font-size:13px">${q.sub}</div>` : ''}
       <div class="opts ${q.two ? 'two' : ''}">${q.opts.map(o => {
@@ -505,6 +517,11 @@ $('#quiz').addEventListener('click', e => {
     if (a === 'restart'){ qStep = 0; qLead = false; Object.keys(QA).forEach(k => delete QA[k]); QA.feat = []; }
     renderQuiz();
   }
+});
+$('#cta-quiz').addEventListener('click', () => {
+  const q = $('#quiz'); q.scrollIntoView({ behavior:'smooth', block:'center' });
+  q.classList.remove('flash'); void q.offsetWidth; q.classList.add('flash');
+  setTimeout(() => { const f = q.querySelector('.opt'); f && f.focus({ preventScroll:true }); }, 400);
 });
 $('#quiz').addEventListener('submit', e => {
   e.preventDefault();
