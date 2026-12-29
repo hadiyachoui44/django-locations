@@ -133,6 +133,19 @@ footer .linkbtn{margin-top:0;font-weight:500}
 .pol td,.pol th{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .pol th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted-foreground)}
 .pol td:first-child{font-weight:600;width:42%}
+.rc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.rc-f .f{display:block;margin-bottom:5px}
+.rc-f input[type=number]{font:inherit;width:100%;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+.rc-f select{width:100%}
+.rc-check{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:8px;cursor:pointer}
+.rc-sum{margin-top:14px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.rc-sum .big{font-size:22px;font-weight:700;color:var(--primary)}
+.rc-sum .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:13px}
+.rc-sum .row3 b{display:block;font-size:16px}
+.pol tr.hit td{background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.pol td.me,.pol th.me{color:var(--primary);font-weight:700}
+.pol .rc-t td:first-child{width:auto}
+@media(max-width:520px){.rc-sum .row3{grid-template-columns:1fr}.pol .rc-t td,.pol .rc-t th{padding:8px 6px;font-size:12.5px}}
 .pol .note{font-size:12.5px;margin-top:18px}
 .payline.total{border-bottom:0;font-weight:700;font-size:15px;padding-top:12px}
 .empty{padding:18px;text-align:center;color:var(--muted-foreground);font-size:13px;border-radius:10px;background:color-mix(in srgb,var(--foreground) 3%,transparent)}
@@ -374,57 +387,70 @@ footer .linkbtn{margin-top:0;font-weight:500}
   </div>
 </div></section>
 <section class="view" id="view-policies"><div class="wrap"><div class="pol">
-  <div class="eyebrow">Policies</div><h2>Our policies, in plain English</h2>
-  <p class="muted">No small print. Here's how pricing, cancellations and house protection work on Django.</p>
+  <div class="eyebrow">Policies</div><h2>Our rules, made simple</h2>
+  <p class="muted">No small print. This is how money, cancellations and home safety work on Django.</p>
 
-  <div class="card"><h3>1. Simple pricing (no hidden fees)</h3>
+  <div class="card"><h3>1. Prices</h3>
+    <p><b>Homeowners</b></p>
     <ul>
-      <li><b>Homeowners:</b> free to list. You approve every booking and keep <b>90%</b> of your location fee, paid 3 working days after the shoot.</li>
-      <li><b>Productions:</b> you pay the location fee + a <b>15% Django service fee</b> (minimum €75). Prep and strike days are 50% of the day rate. Overtime is 10–15% of the day rate per hour.</li>
+      <li>Listing your home is free.</li>
+      <li>You say yes or no to every booking.</li>
+      <li>You keep <b>90%</b> of the location fee.</li>
+      <li>We pay you 3 working days after the shoot.</li>
     </ul>
-    <div class="ex"><b>Example:</b> 2 days × €1,500 = €3,000 location fee. The production pays <b>€3,450</b> and the homeowner receives <b>€2,700</b>.</div>
-  </div>
-
-  <div class="card"><h3>2. 48-hour free cooling-off window</h3>
-    <p>If your shoot is more than 7 days away, we only place a <b>48-hour hold</b> on your card. We don't charge you until hour 48. Cancel within 48 hours and the hold drops off completely: <b>€0 charged</b>.</p>
-    <p class="muted">Shoots within 7 days are charged straight away.</p>
-  </div>
-
-  <div class="card"><h3>3. One free date change</h3>
-    <p>Need to move your dates because of weather or schedule? You get <b>1 free date change</b> if you ask more than 7 days before the shoot, the homeowner agrees and the new date is within 60 days.</p>
-    <p class="muted">If you later cancel the moved booking, the stricter cancellation window applies.</p>
-  </div>
-
-  <div class="card"><h3>4. Cancellations &amp; refunds</h3>
-    <p class="muted">Back-to-back days booked by the same production count as one booking.</p>
-    <h4 style="margin-top:14px">Standard shoot <span class="muted" style="font-weight:400">· 1 day, location fee up to €2,500</span></h4>
-    <div class="tablewrap"><table>
-      <tr><th>When you cancel</th><th>What happens</th></tr>
-      <tr><td>Within 48 hours of booking (shoot 7+ days away)</td><td>100% free. The card hold is released.</td></tr>
-      <tr><td>7+ days before the shoot</td><td>Full refund minus a €75 admin fee (or the actual card fee, if higher).</td></tr>
-      <tr><td>2–6 days before</td><td>50% of the location fee back. The homeowner gets 45%; the service fee is kept.</td></tr>
-      <tr><td>Less than 48 hours before</td><td>No refund. The homeowner gets 90%.</td></tr>
-    </table></div>
-    <h4 style="margin-top:18px">Large / multi-day shoot <span class="muted" style="font-weight:400">· location fee over €2,500, or 2+ shoot days · SEPA bank transfer available</span></h4>
-    <div class="tablewrap"><table>
-      <tr><th>When you cancel</th><th>What happens</th></tr>
-      <tr><td>Within 48 hours of booking (shoot 7+ days away)</td><td>100% free. The card hold is released.</td></tr>
-      <tr><td>30+ days before</td><td>Full refund minus the card processing fee (€0 if you paid by SEPA bank transfer).</td></tr>
-      <tr><td>14–29 days before</td><td>100% of the location fee back. The homeowner gets 10%; Django keeps 5%.</td></tr>
-      <tr><td>7–13 days before</td><td>75% of the location fee back. The homeowner gets 25%; Django keeps 15%.</td></tr>
-      <tr><td>2–6 days before</td><td>50% of the location fee back. The homeowner gets 45%; Django keeps 20%.</td></tr>
-      <tr><td>Less than 48 hours before</td><td>No refund. The homeowner gets 90%; Django keeps 25%.</td></tr>
-    </table></div>
-  </div>
-
-  <div class="card"><h3>5. House protection &amp; what's allowed</h3>
+    <p style="margin-top:10px"><b>Productions</b></p>
     <ul>
-      <li>Film, TV, photo and content shoots only: no parties, weddings or festivals.</li>
-      <li>Django holds a damage deposit and releases it once the homeowner confirms the property is in order.</li>
-      <li>Every production must show proof of public liability insurance before the shoot day.</li>
+      <li>You pay the location fee + a <b>15% Django fee</b> (at least €75).</li>
+      <li>Set-up and pack-down days cost half the day rate.</li>
+      <li>Extra hours cost 10–15% of the day rate, per hour.</li>
+    </ul>
+    <div class="ex"><b>Example:</b> 2 days × €1,500 = €3,000. The production pays <b>€3,450</b>. The homeowner gets <b>€2,700</b>.</div>
+  </div>
+
+  <div class="card"><h3>2. Change your mind within 48 hours</h3>
+    <ul>
+      <li>Is the shoot more than 7 days away? We only <b>hold</b> the money on your card. We take it after 48 hours.</li>
+      <li>Cancel within those 48 hours and you pay <b>nothing</b>.</li>
+      <li>Is the shoot 7 days away or less? We take the money straight away.</li>
     </ul>
   </div>
-  <p class="muted note">These summaries are not legal advice. Our full Terms and Location Agreement are being reviewed by an Irish solicitor before we take live payments.</p>
+
+  <div class="card"><h3>3. Move your date once, for free</h3>
+    <p>You can move your shoot date one time for free if:</p>
+    <ul>
+      <li>you ask more than 7 days before the shoot,</li>
+      <li>the homeowner says yes, and</li>
+      <li>the new date is within 60 days.</li>
+    </ul>
+    <p class="muted">If you cancel the moved booking later, the stricter refund rule applies.</p>
+  </div>
+
+  <div class="card" id="refundCalc"><h3>4. Cancellations: check your refund</h3>
+    <p>Type in your booking. The tool shows who gets what if the production cancels.</p>
+    <ul class="muted" style="font-size:13.5px">
+      <li><b>Standard shoot:</b> 1 day, and the location fee is €2,500 or less.</li>
+      <li><b>Large / multi-day shoot:</b> more than €2,500, or 2 days or more.</li>
+      <li>Days in a row booked by the same production count as one booking.</li>
+    </ul>
+    <div class="rc-form">
+      <div class="rc-f"><span class="f">I am a…</span><div class="toggle" id="rcRole"><button data-rcrole="production" class="on">Production</button><button data-rcrole="homeowner">Homeowner</button></div></div>
+      <div class="rc-f"><label class="f" for="rcFee">Location fee for the whole booking (€)</label><input type="number" id="rcFee" min="0" step="50" value="3000" inputmode="numeric"></div>
+      <div class="rc-f"><label class="f" for="rcDays">Shoot days</label><select id="rcDays"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+      <div class="rc-f"><span class="f">Paid by</span><div class="toggle" id="rcPay"><button data-rcpay="card" class="on">Card</button><button data-rcpay="sepa">Bank transfer</button></div></div>
+    </div>
+    <div class="rc-f" style="margin-top:14px"><label class="f" for="rcWhen">Cancelling <b id="rcWhenTxt"></b></label><input type="range" id="rcWhen" min="0" max="45" value="10"></div>
+    <label class="rc-check"><input type="checkbox" id="rcNew"> The booking was made less than 48 hours ago</label>
+    <div id="rcOut"></div>
+  </div>
+
+  <div class="card"><h3>5. Keeping homes safe</h3>
+    <ul>
+      <li>Only film, TV, photo and video shoots. No parties, weddings or festivals.</li>
+      <li>Django holds a damage deposit. We give it back when the homeowner says the home is fine.</li>
+      <li>Every production must show us its insurance (public liability) before the shoot day.</li>
+    </ul>
+  </div>
+  <p class="muted note">This is a simple summary, not legal advice. Our full terms are being checked by an Irish solicitor before we take real payments.</p>
 </div></div></section>
 </main>
 
@@ -807,12 +833,60 @@ function renderConsole(){
       : '<tr><td colspan="7" class="muted" style="text-align:center;padding:20px">No bookings in this view.</td></tr>') + '</tbody>';
 }
 
+
+/* ---------- refund calculator (policies) ---------- */
+const RC = { role:'production', pay:'card' };
+function rcRows(fee, days, pay){
+  const sf = serviceFee(fee), paid = fee + sf, std = days === 1 && fee <= 2500;
+  const R = (label, back, owner, test, note) => ({ label, back, owner, django: paid - back - owner, test, note });
+  const rows = [R('Within 48 hours of booking (shoot more than 7 days away)', paid, 0, null)];
+  if (std){
+    rows.push(R('7 days or more before', Math.max(0, paid - 75), 0, d => d >= 7, '€75 admin fee kept (or the card fee, if higher)'));
+    rows.push(R('2–6 days before', fee * .5, fee * .45, d => d >= 2 && d < 7));
+    rows.push(R('Less than 2 days before', 0, fee * .9, d => d < 2));
+  } else {
+    rows.push(R('30 days or more before', paid, 0, d => d >= 30, pay === 'card' ? 'Minus the card fee only' : 'Bank transfer: nothing kept'));
+    rows.push(R('14–29 days before', fee, fee * .10, d => d >= 14 && d < 30));
+    rows.push(R('7–13 days before', fee * .75, fee * .25, d => d >= 7 && d < 14));
+    rows.push(R('2–6 days before', fee * .5, fee * .45, d => d >= 2 && d < 7));
+    rows.push(R('Less than 2 days before', 0, fee * .9, d => d < 2));
+  }
+  return { rows, paid, sf, std };
+}
+function renderPolicies(){
+  const fee = Math.max(0, +$('#rcFee').value || 0), days = +$('#rcDays').value, d = +$('#rcWhen').value;
+  const isNew = $('#rcNew').checked && d > 7;
+  $('#rcWhenTxt').textContent = d >= 45 ? '45+ days before the shoot' : d === 0 ? 'on the day of the shoot' : `${d} day${d > 1 ? 's' : ''} before the shoot`;
+  $('#rcNew').closest('label').style.opacity = d > 7 ? 1 : .45;
+  const { rows, paid, sf, std } = rcRows(fee, days, RC.pay);
+  const hit = isNew ? rows[0] : rows.find(r => r.test && r.test(d));
+  const prod = RC.role === 'production';
+  const cardNote = r => r.note === 'Minus the card fee only' ? ' − card fee' : '';
+  $('#rcOut').innerHTML = `<div class="rc-sum">
+      <div class="muted" style="font-size:13px">${std ? 'Standard shoot' : 'Large / multi-day shoot'} · production paid <b class="num">${fmt(paid)}</b> (${fmt(fee)} + ${fmt(sf)} Django fee)</div>
+      <div style="margin-top:6px">${prod ? 'You get back' : 'You receive'}: <span class="big num">${fmt(prod ? hit.back : hit.owner)}${prod ? cardNote(hit) : ''}</span></div>
+      <div class="row3"><div>Production gets back<b class="num">${fmt(hit.back)}${cardNote(hit)}</b></div><div>Homeowner receives<b class="num">${fmt(hit.owner)}</b></div><div>Django keeps<b class="num">${fmt(hit.django)}${cardNote(hit) ? ' + card fee' : ''}</b></div></div>
+      ${hit.note ? `<div class="muted" style="font-size:12px;margin-top:8px">${hit.note}</div>` : ''}
+    </div>
+    <div class="tablewrap"><table class="rc-t">
+      <tr><th>When the production cancels</th><th class="${prod ? 'me' : ''}">Production gets back</th><th class="${prod ? '' : 'me'}">Homeowner receives</th><th>Django keeps</th></tr>
+      ${rows.map(r => `<tr class="${r === hit ? 'hit' : ''}"><td>${r.label}${r.note ? `<div class="muted" style="font-size:11.5px;font-weight:400">${r.note}</div>` : ''}</td><td class="num ${prod ? 'me' : ''}">${fmt(r.back)}${cardNote(r)}</td><td class="num ${prod ? '' : 'me'}">${fmt(r.owner)}</td><td class="num">${fmt(r.django)}${cardNote(r) ? ' + card fee' : ''}</td></tr>`).join('')}
+    </table></div>`;
+}
+['#rcFee', '#rcDays', '#rcWhen', '#rcNew'].forEach(id => { $(id).addEventListener('input', renderPolicies); $(id).addEventListener('change', renderPolicies); });
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-rcrole],[data-rcpay]');
+  if (!r) return;
+  if (r.dataset.rcrole){ RC.role = r.dataset.rcrole; document.querySelectorAll('[data-rcrole]').forEach(b => b.classList.toggle('on', b === r)); }
+  else { RC.pay = r.dataset.rcpay; document.querySelectorAll('[data-rcpay]').forEach(b => b.classList.toggle('on', b === r)); }
+  renderPolicies();
+});
 /* ---------- navigation & events ---------- */
 function go(v){
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-' + v));
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
   window.scrollTo({ top:0 });
-  ({ site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:() => {} })[v]();
+  ({ site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:renderPolicies })[v]();
 }
 let toastT;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800); }
