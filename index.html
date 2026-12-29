@@ -161,7 +161,9 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .opt{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;line-height:1.25;transition:border-color .15s,background .15s,transform .15s}
 .opt:hover{border-color:var(--primary);transform:translateY(-1px)}
 .opt:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.opt.on{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--card))}
+.opt.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:color-mix(in srgb,var(--primary) 16%,var(--card));color:var(--foreground)}
+.opt .ck{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);display:grid;place-items:center;font-size:12px;font-weight:800;color:transparent;transition:.15s}
+.opt.on .ck{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);transform:scale(1.1)}
 .opt .ic{font-size:20px;flex:none}
 .opt small{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px;margin-top:2px}
 .qnav{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:10px}
@@ -433,7 +435,7 @@ const QUIZ = [
     { v:'lots', ic:'🚀', t:'As often as possible', m:10 } ] },
 ];
 const QA = { feat:[] };
-let qStep = 0, qLead = false;
+let qStep = 0, qLead = false, qBusy = false;
 const optOf = (k, v) => QUIZ.find(q => q.k === k).opts.find(o => o.v === v);
 function quizResult(){
   const area = optOf('area', QA.area).m, type = optOf('type', QA.type), size = optOf('size', QA.size).m;
@@ -453,7 +455,7 @@ function renderQuiz(){
       <h3>${q.q}</h3>${q.sub ? `<div class="muted" style="font-size:13px">${q.sub}</div>` : ''}
       <div class="opts ${q.two ? 'two' : ''}">${q.opts.map(o => {
         const on = q.multi ? cur.includes(o.v) : cur === o.v;
-        return `<button class="opt ${on ? 'on' : ''}" data-q="${o.v}" id="q-${q.k}-${o.v}"><span class="ic">${o.ic}</span><span>${o.t}${o.s ? `<small>${o.s}</small>` : ''}</span></button>`;
+        return `<button class="opt ${on ? 'on' : ''}" data-q="${o.v}" id="q-${q.k}-${o.v}" aria-pressed="${on}"><span class="ic">${o.ic}</span><span>${o.t}${o.s ? `<small>${o.s}</small>` : ''}</span><span class="ck" aria-hidden="true">✓</span></button>`;
       }).join('')}</div>
       <div class="qnav">
         ${qStep ? '<button class="btn" data-qnav="back" id="q-back">Back</button>' : '<span></span>'}
@@ -495,7 +497,7 @@ $('#quiz').addEventListener('click', e => {
   if (o){
     const q = QUIZ[qStep];
     if (q.multi){ const a = QA[q.k]; a.includes(o.dataset.q) ? a.splice(a.indexOf(o.dataset.q), 1) : a.push(o.dataset.q); renderQuiz(); }
-    else { QA[q.k] = o.dataset.q; renderQuiz(); setTimeout(() => { qStep++; renderQuiz(); }, 180); }
+    else if (!qBusy){ qBusy = true; QA[q.k] = o.dataset.q; renderQuiz(); setTimeout(() => { qBusy = false; qStep++; renderQuiz(); }, 550); }
   } else if (n){
     const a = n.dataset.qnav;
     if (a === 'back') qStep = Math.max(0, qStep - 1);
