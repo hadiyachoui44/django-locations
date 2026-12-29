@@ -252,6 +252,15 @@ footer .linkbtn{margin-top:0;font-weight:500}
 @keyframes crank{0%,49.9%{opacity:1}50%,100%{opacity:0}}
 @media(max-width:520px){.mascot{width:210px;height:210px;margin:-12px 0 4px -10px}}
 @media(prefers-reduced-motion:reduce){.mascot.play .m-up,.mascot.play .reel{animation:none}}
+
+.pol-head{display:flex;align-items:center;gap:20px;margin-bottom:6px}
+.pol-mascot{all:unset;cursor:pointer;position:relative;display:block;flex:none;width:190px;height:190px}
+.pol-mascot img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pol-mascot .p-write{opacity:0}
+.pol-mascot.play .p-write{animation:write .38s linear 5}
+@keyframes write{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@media(max-width:580px){.pol-head{flex-direction:column;align-items:flex-start;gap:4px}.pol-mascot{width:160px;height:160px;margin-left:-8px}}
+@media(prefers-reduced-motion:reduce){.pol-mascot.play .p-write{animation:none}}
 </style>
 </head>
 <body>
@@ -396,8 +405,14 @@ footer .linkbtn{margin-top:0;font-weight:500}
   </div>
 </div></section>
 <section class="view" id="view-policies"><div class="wrap"><div class="pol">
-  <div class="eyebrow">Policies</div><h2>Our rules, made simple</h2>
-  <p class="muted">No small print. This is how money, cancellations and home safety work on Django.</p>
+  <div class="pol-head">
+    <button class="pol-mascot" id="policy-mascot" type="button" aria-label="Django wearing glasses and writing policies. Click to replay"><img src="img/policy_mascot_1.webp" alt="" width="600" height="600"><img class="p-write" src="img/policy_mascot_2.webp" alt="" width="600" height="600"></button>
+    <div>
+      <div class="eyebrow">Policies</div>
+      <h2>Our rules, made simple</h2>
+      <p class="muted" style="margin-top:6px">No small print. This is how money, cancellations and home safety work on Django.</p>
+    </div>
+  </div>
 
   <div class="card"><h3>1. Prices</h3>
     <p><b>Homeowners</b></p>
@@ -895,7 +910,7 @@ function go(v){
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-' + v));
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
   window.scrollTo({ top:0 });
-  ({ site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:renderPolicies })[v]();
+  ({ site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:() => { renderPolicies(); if (window.playPolicyMascot) window.playPolicyMascot(); } })[v]();
 }
 let toastT;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800); }
@@ -951,6 +966,16 @@ renderSite();
   imgs.forEach(i => i.complete ? (--left || ready()) : i.addEventListener('load', () => --left || ready(), { once:true }));
   m.addEventListener('click', play);
   m.addEventListener('mouseenter', play);
+})();
+
+/* ---------- policy mascot: write 5 strokes, then stop ---------- */
+(function(){
+  const p = document.getElementById('policy-mascot');
+  if (!p) return;
+  const play = () => { p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); };
+  window.playPolicyMascot = () => setTimeout(play, 180);
+  p.addEventListener('click', play);
+  p.addEventListener('mouseenter', play);
 })();
 </script>
 </body>
