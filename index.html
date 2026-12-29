@@ -262,7 +262,8 @@ footer .linkbtn{margin-top:0;font-weight:500}
 @media(max-width:580px){.pol-head{flex-direction:column;align-items:flex-start;gap:4px}.pol-mascot{width:160px;height:160px;margin-left:-8px}}
 @media(prefers-reduced-motion:reduce){.pol-mascot.play .p-write{animation:none}}
 
-.pol-rail{position:absolute;top:24px;bottom:44px;left:calc(100% + 16px);width:136px;pointer-events:none;z-index:2}
+#view-policies{position:relative}
+.pol-rail{position:absolute;top:24px;bottom:44px;right:4px;width:132px;pointer-events:none;z-index:2}
 .pol-rope{position:absolute;top:6px;bottom:6px;left:27.3%;width:5.5px;transform:translateX(-50%);background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24' viewBox='0 0 12 24'%3E%3Crect x='1.2' y='0' width='9.6' height='24' fill='%23EDE5D2'/%3E%3Cline x1='1.2' y1='0' x2='1.2' y2='24' stroke='%23161412' stroke-width='2.4'/%3E%3Cline x1='10.8' y1='0' x2='10.8' y2='24' stroke='%23161412' stroke-width='2.4'/%3E%3Cpath d='M1.2 10 L10.8 2 M1.2 22 L10.8 14' stroke='%23161412' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center top/100% auto repeat-y;z-index:1}
 .pol-rope::before{content:"";position:absolute;top:-7px;left:50%;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;border:2.5px solid #161412;background:#FAF7F2;box-shadow:inset 0 0 0 2px #D9480F}
 .pol-rope::after{content:"";position:absolute;bottom:-6px;left:50%;width:11px;height:9px;transform:translateX(-50%);border-radius:4px;background:#D9480F;border:2px solid #161412}
@@ -271,7 +272,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
 .pol-climber .c2{opacity:0}
 .pol-climber.step .c1{opacity:0}
 .pol-climber.step .c2{opacity:1}
-@media(max-width:1149px){.pol-rail{left:calc(100% + 8px);width:106px}.pol-rope{width:4.5px}}
+@media(max-width:1149px){.pol-rail{right:2px;width:106px}.pol-rope{width:4.5px}}
 @media(max-width:1049px){.pol-rail{display:none}}
 </style>
 </head>
@@ -487,6 +488,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
     </ul>
   </div>
   <p class="muted note">This is a plain-English guide to how Django works. Full booking terms and our Location Agreement are shared before any shoot is confirmed.</p>
+</div></div>
   <div class="pol-rail" id="policy-rail" aria-hidden="true">
     <div class="pol-rope"></div>
     <div class="pol-climber" id="policy-climber">
@@ -494,7 +496,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
       <img class="c2" src="img/policy_climb_2.webp" alt="" width="600" height="600">
     </div>
   </div>
-</div></div></section>
+</section>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalCard"></div></div>
