@@ -176,8 +176,8 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .opt small{display:block;font-weight:400;color:var(--muted-foreground);font-size:12px;margin-top:2px}
 .qnav{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:10px}
 .quiz .big{font-size:34px;font-weight:750;letter-spacing:-.03em}
-.lead{display:grid;gap:8px;margin-top:16px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,var(--card));border:1px solid var(--border)}
-.lead input{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.leadform{display:grid;gap:8px;margin-top:16px;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,var(--card));border:1px solid var(--border)}
+.leadform input{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
 .linkbtn{all:unset;cursor:pointer;color:var(--primary);font-size:12px;font-weight:600}
 @media(max-width:520px){.opts.two{grid-template-columns:1fr}.quiz{padding:18px}}
 </style>
@@ -494,7 +494,7 @@ function renderQuiz(){
         <div class="outrow"><span class="muted">Shoot days a year</span><span class="num">~${r.days}</span></div>
         <div class="outrow"><span class="muted">Most likely to be booked for</span><span style="text-align:right">${r.fit}</span></div>
       </div>
-      <form id="leadForm" class="lead">
+      <form id="leadForm" class="leadform">
         <div style="font-weight:650;font-size:14px">Get your full estimate and list for free</div>
         <input type="text" id="ldName" placeholder="Your first name" required autocomplete="given-name">
         <input type="email" id="ldEmail" placeholder="Email address" required autocomplete="email">
