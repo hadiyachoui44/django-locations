@@ -324,7 +324,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
     <div class="steps">
       <div class="card step"><div class="n">1</div><h3>List your home</h3><p class="muted">Add photos and a few details: rooms, parking, power. We review every listing within 48 hours.</p></div>
       <div class="card step"><div class="n">2</div><h3>Approve the shoots you like</h3><p class="muted">Productions send requests with dates and crew size. You say yes or no. We send a standard contract and check their insurance.</p></div>
-      <div class="card step"><div class="n">3</div><h3>Get paid</h3><p class="muted">The production pays Django upfront. We pay you 90% of the location fee three working days after the shoot wraps.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Get paid</h3><p class="muted">The production pays Django upfront. We send you 90% of the location fee the morning after your shoot wraps.</p></div>
     </div>
   </div></div>
 
@@ -433,7 +433,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
       <li>Listing your home is free.</li>
       <li>You say yes or no to every booking.</li>
       <li>You keep <b>90%</b> of the location fee.</li>
-      <li>We pay you 3 working days after the shoot.</li>
+      <li>We send your payout the morning after your shoot ends <span class="muted">(banks clear on working days; last-minute bookings within 3 days pay out once the card clears)</span>.</li>
     </ul>
     <p style="margin-top:10px"><b>Productions</b></p>
     <ul>
@@ -827,7 +827,7 @@ function renderHost(){
     <div class="payline"><span class="muted">Location fee paid by production</span><span class="num">${fmt(ex.value)}</span></div>
     <div class="payline"><span class="muted">Django fee (10%)</span><span class="num">−${fmt(ex.value * OWNER_FEE)}</span></div>
     <div class="payline total"><span>You receive</span><span class="num up">${fmt(ownerGets(ex.value))}</span></div>
-    <div class="muted" style="font-size:12px;margin-top:6px">Paid to your bank 3 working days after the shoot. The damage deposit is released once you confirm all's well.</div>`;
+    <div class="muted" style="font-size:12px;margin-top:6px">Sent to your bank the morning after the shoot ends. The damage deposit is released once you confirm all's well.</div>`;
 
   const items = CHECK[hostId], pct = Math.round(items.filter(i => i.done).length / items.length * 100);
   $('#strengthPct').textContent = pct + '%';
@@ -955,7 +955,7 @@ document.addEventListener('click', e => {
   }
   else if (el.dataset.accept){
     const b = BOOKINGS.find(x => x.id === +el.dataset.accept); b.status = 'confirmed'; renderHost();
-    toast(`Booking confirmed: ${fmt(ownerGets(b.value))} will be paid 3 days after the shoot`);
+    toast(`Booking confirmed: ${fmt(ownerGets(b.value))} will be sent the morning after the shoot`);
   }
   else if (el.dataset.decline){
     const b = BOOKINGS.find(x => x.id === +el.dataset.decline); b.status = 'declined'; renderHost();
