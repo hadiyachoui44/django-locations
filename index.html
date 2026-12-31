@@ -116,6 +116,13 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .req:first-child{padding-top:0}
 .req:last-child{border-bottom:0;padding-bottom:0}
 .req .av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+.nav-cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:999px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary)}
+.seg button.on .nav-cnt{background:var(--primary-foreground);color:var(--primary)}
+.inbox-list{display:grid;gap:12px}
+.inbox-card{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--background)}
+.inbox-owner{padding:13px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.inbox-script{padding:9px 11px;border-radius:8px;background:color-mix(in srgb,var(--primary) 6%,var(--card));border:1px dashed var(--border);font-size:12.5px;line-height:1.45;color:var(--foreground)}
+@media(max-width:860px){.inbox-card{grid-template-columns:1fr}}
 .bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--foreground) 9%,transparent);overflow:hidden;margin-top:8px}
 .bar > i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .5s ease}
 .check{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px}
@@ -290,7 +297,7 @@ main{position:relative;overflow-x:clip}
     <button data-go="site" class="on" id="nav-site">Website</button>
     <button data-go="search" id="nav-search">Find a location</button>
     <button data-go="host" id="nav-host">Host dashboard</button>
-    <button data-go="console" id="nav-console">Your console</button>
+    <button data-go="console" id="nav-console">Your console<span class="nav-cnt" id="navInboxCnt"></span></button>
     <button data-go="policies" id="nav-policies">Policies</button>
   </nav>
 </div></header>
@@ -305,7 +312,7 @@ main{position:relative;overflow-x:clip}
         <div class="eyebrow">Film · TV · Photo shoots in Ireland</div>
         <h1>What could your home earn as a film set?</h1>
         <p class="lead">TV dramas, films and photographers pay Irish homeowners €60 to €450 an hour (3-hour minimum) to shoot in real homes. Answer 6 quick questions and get your estimate in under a minute.</p>
-        <div class="muted" style="font-size:13px">No listing fee · 3-hour minimum · You approve every booking · You keep 90%</div>
+        <div class="muted" style="font-size:13px">No listing fee · We handle every enquiry · You approve every shoot · You keep 90%</div>
         <div class="thumbs">
           <a href="location.html?id=cliff_clare" title="Kilkee Sea-Cliff Glass House, Co. Clare"><img src="img/loc/cliff_clare_1.jpg" alt="Sea-cliff house in Clare"></a>
           <a href="location.html?id=georgian" title="Merrion Square Georgian Townhouse, Dublin"><img src="img/georgian.jpg" alt="Georgian drawing room in Dublin"></a>
@@ -326,9 +333,9 @@ main{position:relative;overflow-x:clip}
     <div class="eyebrow">How it works</div>
     <h2>Three steps from spare room to screen.</h2>
     <div class="steps">
-      <div class="card step"><div class="n">1</div><h3>List your home</h3><p class="muted">Add photos and a few details: rooms, parking, power. We review every listing within 48 hours.</p></div>
-      <div class="card step"><div class="n">2</div><h3>Approve the shoots you like</h3><p class="muted">Productions send requests with dates and crew size. You say yes or no. We send a standard contract and check their insurance.</p></div>
-      <div class="card step"><div class="n">3</div><h3>Get paid</h3><p class="muted">The production pays Django upfront. We send you 90% of the location fee the morning after your shoot wraps.</p></div>
+      <div class="card step"><div class="n">1</div><h3>List your home</h3><p class="muted">Send us photos and a few details: rooms, parking, power. Your surname, phone number and street address stay completely private.</p></div>
+      <div class="card step"><div class="n">2</div><h3>We talk to you personally</h3><p class="muted">Productions send requests to Django — never straight to your phone. We check their brief and insurance first, then call or message you with the dates, crew size and your 90% payout. You tell us yes or no.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Get paid</h3><p class="muted">Once you say yes to us, the production pays Django upfront. We send 90% of the location fee to your bank the morning after your shoot wraps.</p></div>
     </div>
   </div></div>
 
@@ -347,7 +354,7 @@ main{position:relative;overflow-x:clip}
       <div class="card"><h3>Insurance checked</h3><p class="muted" style="font-size:13px">Every production must show proof of public liability insurance before the shoot.</p></div>
       <div class="card"><h3>Damage deposit</h3><p class="muted" style="font-size:13px">We hold a deposit for every booking and release it once you confirm all's well.</p></div>
       <div class="card"><h3>Standard contract</h3><p class="muted" style="font-size:13px">A clear location agreement covering hours, rooms, crew size and restoration. No legal fees.</p></div>
-      <div class="card"><h3>You decide</h3><p class="muted" style="font-size:13px">Turn down any request, block dates, and mark rooms that are off-limits.</p></div>
+      <div class="card"><h3>Django handles crews</h3><p class="muted" style="font-size:13px">Productions never cold-call you. We filter every request, speak with you personally, and respect off-limits rooms.</p></div>
     </div>
   </div></div>
 
@@ -378,13 +385,13 @@ main{position:relative;overflow-x:clip}
 <!-- ============ HOST DASHBOARD ============ -->
 <section class="view" id="view-host"><div class="wrap">
   <div class="apphead">
-    <div><div class="eyebrow">Host dashboard</div><h2 id="hostTitle"></h2><div class="muted" id="hostSub" style="font-size:13px"></div></div>
+    <div><div class="eyebrow">Homeowner summary (managed by Django)</div><h2 id="hostTitle"></h2><div class="muted" id="hostSub" style="font-size:13px"></div></div>
     <select id="hostSel" aria-label="Viewing as host"></select>
   </div>
   <div class="kpis" id="hkpis"></div>
   <div class="grid2">
     <div class="card panel">
-      <div class="panel-h"><h3>Booking requests</h3><span class="muted" id="reqCount" style="font-size:13px"></span></div>
+      <div class="panel-h"><h3>Enquiries Django is checking with you</h3><span class="muted" id="reqCount" style="font-size:13px"></span></div>
       <div id="requests"></div>
       <div class="panel-h" style="margin:22px 0 14px"><h3>Upcoming shoots</h3></div>
       <div id="upcoming"></div>
@@ -407,10 +414,20 @@ main{position:relative;overflow-x:clip}
 <!-- ============ CONSOLE ============ -->
 <section class="view" id="view-console"><div class="wrap">
   <div class="apphead">
-    <div><div class="eyebrow">Your console</div><h2>Business overview</h2><div class="muted" style="font-size:13px">Django earns 10% commission from homeowners + a 15% service fee from productions (min €75), about 25% of each booking.</div></div>
-    <span class="badge b-neutral">2026</span>
+    <div><div class="eyebrow">Your console · Founder desk</div><h2>Incoming requests &amp; business overview</h2><div class="muted" style="font-size:13px">Every production shoot request lands here first. You speak directly with the homeowner, then confirm or decline.</div></div>
+    <span class="badge b-pri">Founder concierge</span>
   </div>
   <div class="kpis" id="ckpis"></div>
+  <div class="card panel" style="margin-top:14px" id="founderInboxPanel">
+    <div class="panel-h">
+      <div>
+        <h3>Incoming shoot requests — For you to handle</h3>
+        <div class="muted" style="font-size:12.5px;margin-top:2px">Productions only see Django. Copy the homeowner message below, talk to the owner, then mark their answer.</div>
+      </div>
+      <span class="badge b-pri" id="inboxBadge"></span>
+    </div>
+    <div class="inbox-list" id="founderInbox"></div>
+  </div>
   <div class="grid2">
     <div class="card panel"><div class="panel-h"><h3>Your commission by month</h3></div><div id="monthChart"></div></div>
     <div class="card panel"><div class="panel-h"><h3>Commission by county</h3></div><div id="countyChart"></div></div>
@@ -419,7 +436,7 @@ main{position:relative;overflow-x:clip}
     <div class="panel-h"><h3>All bookings</h3>
       <div class="chips" id="bkChips">
         <button class="chip on" data-bf="all">All</button>
-        <button class="chip" data-bf="requested">Awaiting host</button>
+        <button class="chip" data-bf="inbox">In your inbox</button>
         <button class="chip" data-bf="confirmed">Confirmed</button>
         <button class="chip" data-bf="completed">Paid out</button>
       </div>
@@ -437,17 +454,18 @@ main{position:relative;overflow-x:clip}
     </div>
   </div>
 
-  <div class="card"><h3>1. Prices</h3>
+  <div class="card"><h3>1. Prices &amp; how booking works</h3>
     <p><b>Homeowners</b></p>
     <ul>
-      <li>Listing your home is free.</li>
-      <li>You say yes or no to every booking.</li>
+      <li>Listing your home is free, and your contact details stay private.</li>
+      <li>Django receives every request first and talks to you personally — you say yes or no to every shoot.</li>
       <li>Prices are set per hour, with a <b>3-hour minimum</b> (8am–7pm daytime window).</li>
       <li>You keep <b>90%</b> of the location fee.</li>
       <li>We send your payout the morning after your shoot ends <span class="muted">(banks clear on working days; last-minute bookings within 3 days pay out once the card clears)</span>.</li>
     </ul>
     <p style="margin-top:10px"><b>Productions</b></p>
     <ul>
+      <li>Send your shoot brief to Django — we check availability directly with the homeowner and reply within 24 hours.</li>
       <li>You pay the hourly location fee (<b>3-hour minimum</b>) + a <b>15% Django fee</b> (at least €75).</li>
       <li>Set-up and pack-down hours cost <b>half the hourly rate</b> (3-hour minimum, no filming).</li>
       <li>Extra time past your booking costs <b>1.5× the hourly rate</b> (15-minute grace, then billed in 30-minute blocks).</li>
@@ -562,12 +580,12 @@ const BOOKINGS = [
   B('georgian','Saltwater TV','TV drama',2,10,'confirmed','14–15 Jan 2027'),
   B('estate','Northlight Productions','Feature film',4,10,'confirmed','3–6 Feb 2027'),
   B('cliff_clare','Harbour Lane Pictures','Feature film',3,10,'confirmed','18–20 Feb 2027'),
-  B('georgian','Greenroom Films','Feature film',3,10,'requested','20–22 Feb 2027'),
-  B('georgian','Kestrel Studio','Stills',1,4,'requested','28 Jan 2027'),
-  B('cottage','Harbour Lane Pictures','TV drama',3,10,'requested','9–11 Mar 2027'),
-  B('modern','Saltwater TV','TV drama',2,10,'requested','17–18 Feb 2027'),
-  B('student_galway','West Coast Drama','TV drama',2,8,'requested','25–26 Feb 2027'),
-  B('council_limerick','Shannon Screen','TV drama',3,10,'requested','4–6 Mar 2027'),
+  Object.assign(B('georgian','Greenroom Films','Feature film',3,10,'requested','20–22 Feb 2027'), { contactName:'Niamh Byrne (Location Mgr)', contactEmail:'niamh@greenroomfilms.ie', contactPhone:'+353 87 412 8890', crew:26, notes:'Period drawing room & dining salon dialogue scenes; LED lighting on rubber-cupped stands.' }),
+  Object.assign(B('georgian','Kestrel Studio','Stills',1,4,'talking','28 Jan 2027'), { contactName:'Dara Walsh (Producer)', contactEmail:'dara@kestrelstudio.ie', contactPhone:'+353 86 309 1142', crew:9, notes:'Spring knitwear editorial in drawing room & walled garden, natural daylight only.' }),
+  Object.assign(B('cottage','Harbour Lane Pictures','TV drama',3,10,'requested','9–11 Mar 2027'), { contactName:'Eimear Kelly (Line Producer)', contactEmail:'eimear@harbourlane.tv', contactPhone:'+353 87 994 2201', crew:22, notes:'Turf-hearth interior & boreen arrival scenes; bringing silenced 20kVA generator.' }),
+  Object.assign(B('modern','Saltwater TV','TV drama',2,10,'talking','17–18 Feb 2027'), { contactName:'Gavin Doyle (Scout)', contactEmail:'gavin@saltwater.ie', contactPhone:'+353 85 771 4509', crew:28, notes:'Architect character home; kitchen island + pine woodland tracking shot.' }),
+  Object.assign(B('student_galway','West Coast Drama','TV drama',2,8,'requested','25–26 Feb 2027'), { contactName:'Sorcha Ní D. (1st AD)', contactEmail:'sorcha@westcoastdrama.ie', contactPhone:'+353 87 620 3318', crew:15, notes:'University house-share breakfast & living-room acoustic guitar scene.' }),
+  Object.assign(B('council_limerick','Shannon Screen','TV drama',3,10,'requested','4–6 Mar 2027'), { contactName:'Paul O\'Connell (Locations)', contactEmail:'paul@shannonscreen.ie', contactPhone:'+353 86 518 7044', crew:16, notes:'1988 Limerick family drama; kitchen, gas-fire parlour & concrete yard washing line.' }),
 ];
 loadExtraBookings().forEach(b => { if (L(b.listing) && !BOOKINGS.some(x => x.id === b.id)) BOOKINGS.push(b); });
 
@@ -582,12 +600,19 @@ const CHECK = {};
 LISTINGS.forEach((l, i) => CHECK[l.id] = CHECK_T.map((c, j) => ({ t:c[0], boost:c[1], done: j < 2 + (i % 3) })));
 
 let hostId = 'georgian', styleF = 'All', bookF = 'all';
+const isPending = b => b.status === 'requested' || b.status === 'talking';
+function updateNavInbox(){
+  const n = BOOKINGS.filter(isPending).length;
+  const el = $('#navInboxCnt');
+  if (el){ el.textContent = n || ''; el.style.display = n ? 'inline-grid' : 'none'; }
+}
 
 /* ---------- helpers ---------- */
 const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice(0, 2).toUpperCase();
 const statusBadge = s => ({
-  requested:'<span class="badge b-warn">Awaiting host</span>',
-  confirmed:'<span class="badge b-pri">Confirmed</span>',
+  requested:'<span class="badge b-warn">New in your inbox</span>',
+  talking:'<span class="badge b-pri">Spoke to owner</span>',
+  confirmed:'<span class="badge b-ok">Confirmed</span>',
   completed:'<span class="badge b-ok">Paid out</span>',
   declined:'<span class="badge b-neutral">Declined</span>' }[s]);
 function card(l){
@@ -785,41 +810,41 @@ $('#countySel').addEventListener('change', renderSearch);
 $('#sortSel').addEventListener('change', renderSearch);
 $('#q').addEventListener('input', renderSearch);
 
-/* ---------- host dashboard ---------- */
+/* ---------- host dashboard (homeowner view: Django handles crews) ---------- */
 function renderHost(){
   const l = L(hostId), mine = BOOKINGS.filter(b => b.listing === hostId);
-  const done = mine.filter(b => b.status === 'completed'), up = mine.filter(b => b.status === 'confirmed'), req = mine.filter(b => b.status === 'requested');
+  const done = mine.filter(b => b.status === 'completed'), up = mine.filter(b => b.status === 'confirmed'), req = mine.filter(isPending);
   const earned = done.reduce((s, b) => s + ownerGets(b.value), 0);
   $('#hostSel').value = hostId;
   $('#hostTitle').textContent = l.name;
-  $('#hostSub').textContent = `${l.area}, Co. ${l.county} · ${fmt(l.stills)}–${fmt(l.film)}/hr (min 3h) · Hosted by ${l.host}`;
+  $('#hostSub').textContent = `${l.area}, Co. ${l.county} · ${fmt(l.stills)}–${fmt(l.film)}/hr (min 3h) · Homeowner: ${l.host} (private to Django)`;
   $('#hkpis').innerHTML = [
     ['Earned in 2026', fmt(earned), '<span class="muted">After Django\'s 10%</span>'],
     ['Upcoming shoots', up.length, `<span class="muted">${fmt(up.reduce((s, b) => s + ownerGets(b.value), 0))} to come</span>`],
-    ['Requests waiting', req.length, req.length ? '<span class="up">Reply within 48h</span>' : '<span class="muted">All caught up</span>'],
+    ['With Django desk', req.length, req.length ? '<span class="up">Django calls you directly</span>' : '<span class="muted">All caught up</span>'],
     ['Hours hosted', done.reduce((s, b) => s + b.days * b.hrs, 0) + 'h', `<span class="muted">${done.length} productions</span>`],
   ].map(([a, v, d]) => `<div class="card kpi"><div class="l">${a}</div><div class="v num">${v}</div><div class="d">${d}</div></div>`).join('');
 
-  $('#reqCount').textContent = req.length ? `${req.length} new` : '';
+  $('#reqCount').textContent = req.length ? `${req.length} active` : '';
   $('#requests').innerHTML = req.length ? req.map(b => `<div class="req">
-      <div class="av">${initials(b.production)}</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:600">${b.production}</div><div class="muted" style="font-size:12px">${b.kind} · ${b.when} · ${durTxt(b.days, b.hrs)}</div>
-      <div style="font-size:12px;margin-top:2px">You'd receive <b class="up num">${fmt(ownerGets(b.value))}</b></div></div>
-      <div style="display:flex;gap:6px"><button class="btn btn-sm" data-decline="${b.id}">Decline</button><button class="btn btn-sm btn-primary" data-accept="${b.id}">Accept</button></div>
-    </div>`).join('') : '<div class="empty">No new requests. Better photos bring more of them.</div>';
+      <div class="av">DJ</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(b.kind)} · ${esc(b.when)} · ${durTxt(b.days, b.hrs)}</div><div class="muted" style="font-size:12px">Vetted by Django (${esc(b.production)})${b.crew ? ' · Up to ' + b.crew + ' crew' : ''}</div>
+      <div style="font-size:12px;margin-top:2px">Your 90% payout: <b class="up num">${fmt(ownerGets(b.value))}</b> · <span class="muted">Django contacts you personally to confirm</span></div></div>
+      <span class="badge ${b.status === 'talking' ? 'b-pri' : 'b-neutral'}">${b.status === 'talking' ? 'Django spoke with you' : 'Django reviewing'}</span>
+    </div>`).join('') : '<div class="empty">No open enquiries right now. Django calls or messages you directly whenever a vetted shoot comes in.</div>';
   $('#upcoming').innerHTML = up.length ? up.map(b => `<div class="req">
       <div class="av">${initials(b.production)}</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:600">${b.production}</div><div class="muted" style="font-size:12px">${b.kind} · ${b.when} · ${durTxt(b.days, b.hrs)}</div></div>
-      <div style="text-align:right"><div class="num" style="font-weight:600">${fmt(ownerGets(b.value))}</div><span class="badge b-pri">Confirmed</span></div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(b.production)}</div><div class="muted" style="font-size:12px">${esc(b.kind)} · ${esc(b.when)} · ${durTxt(b.days, b.hrs)}</div></div>
+      <div style="text-align:right"><div class="num" style="font-weight:600">${fmt(ownerGets(b.value))}</div><span class="badge b-ok">Confirmed via Django</span></div>
     </div>`).join('') : '<div class="empty">No shoots scheduled yet.</div>';
 
   const ex = up[0] || req[0] || done[done.length - 1] || { value:l.film * 10, production:'Example production', days:1, hrs:10 };
   $('#payCard').innerHTML = `<div class="panel-h"><h3>How your pay works</h3></div>
-    <div class="muted" style="font-size:12px;margin-bottom:6px">${ex.production} · ${durTxt(ex.days, ex.hrs)}</div>
+    <div class="muted" style="font-size:12px;margin-bottom:6px">${esc(ex.production)} · ${durTxt(ex.days, ex.hrs)}</div>
     <div class="payline"><span class="muted">Location fee paid by production</span><span class="num">${fmt(ex.value)}</span></div>
     <div class="payline"><span class="muted">Django fee (10%)</span><span class="num">−${fmt(ex.value * OWNER_FEE)}</span></div>
     <div class="payline total"><span>You receive</span><span class="num up">${fmt(ownerGets(ex.value))}</span></div>
-    <div class="muted" style="font-size:12px;margin-top:6px">Sent to your bank the morning after the shoot ends. The damage deposit is released once you confirm all's well.</div>`;
+    <div class="muted" style="font-size:12px;margin-top:6px">Django handles all crew questions &amp; paperwork. Your 90% payout is sent the morning after your shoot wraps.</div>`;
 
   const items = CHECK[hostId], pct = Math.round(items.filter(i => i.done).length / items.length * 100);
   $('#strengthPct').textContent = pct + '%';
@@ -828,24 +853,73 @@ function renderHost(){
       <span class="box">${c.done ? '✓' : ''}</span><span class="lbl" style="flex:1">${c.t}</span>${c.done ? '' : `<span class="badge b-ok">${c.boost}</span>`}</div>`).join('');
 
   $('#pastTable').innerHTML = `<thead><tr><th>Production</th><th>Type</th><th>When</th><th>Hours</th><th>Location fee</th><th>You received</th></tr></thead><tbody>` +
-    (done.length ? done.slice().reverse().map(b => `<tr><td style="font-weight:600">${b.production}</td><td>${b.kind}</td><td class="muted">${b.when}</td><td class="num">${durTxt(b.days, b.hrs)}</td><td class="num muted">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${fmt(ownerGets(b.value))}</td></tr>`).join('')
+    (done.length ? done.slice().reverse().map(b => `<tr><td style="font-weight:600">${esc(b.production)}</td><td>${esc(b.kind)}</td><td class="muted">${esc(b.when)}</td><td class="num">${durTxt(b.days, b.hrs)}</td><td class="num muted">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${fmt(ownerGets(b.value))}</td></tr>`).join('')
       : '<tr><td colspan="6" class="muted" style="text-align:center;padding:20px">No past shoots yet.</td></tr>') + '</tbody>';
 }
 $('#hostSel').innerHTML = LISTINGS.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
 $('#hostSel').addEventListener('change', e => { hostId = e.target.value; renderHost(); });
 
-/* ---------- console ---------- */
+/* ---------- console (founder request inbox & homeowner liaison) ---------- */
+function ownerPitchText(b, l){
+  const first = l.host.split(' ')[0];
+  const crewTxt = b.crew ? `, up to ${b.crew} crew` : '';
+  const prepTxt = b.prepHrs ? ` + ${b.prepHrs}h prep` : '';
+  return `Hi ${first}, Django here! We received a shoot enquiry for ${l.name}: ${b.production} (${b.kind}, ${b.when}, ${durTxt(b.days, b.hrs)}${prepTxt}${crewTxt}). Your 90% homeowner payout would be ${fmt(ownerGets(b.value))}, sent the morning after wrap. Are those dates free for you?`;
+}
+
 function renderConsole(){
+  updateNavInbox();
   const done = BOOKINGS.filter(b => b.status === 'completed');
   const gmv = done.reduce((s, b) => s + b.value, 0);
-  const pipe = BOOKINGS.filter(b => b.status === 'confirmed' || b.status === 'requested');
+  const inbox = BOOKINGS.filter(isPending).slice().reverse();
+  const pipe = BOOKINGS.filter(b => b.status === 'confirmed' || isPending(b));
   const pipeV = pipe.reduce((s, b) => s + b.value, 0);
   $('#ckpis').innerHTML = [
+    ['In your inbox now', inbox.length, inbox.length ? `<span class="up">${inbox.filter(b => b.status === 'requested').length} new to call homeowner</span>` : '<span class="muted">Inbox zero</span>'],
     ['Booking value (2026)', fmt(gmv), `<span class="muted">${done.length} shoots completed</span>`],
     ['Django take (2026)', `<span class="up">${fmt(done.reduce((s, b) => s + djangoTake(b.value), 0))}</span>`, '<span class="muted">10% host + 15% production fee</span>'],
     ['Pipeline', fmt(pipeV), `<span class="muted">${fmt(pipe.reduce((s, b) => s + djangoTake(b.value), 0))} to come for Django</span>`],
-    ['Live listings', LISTINGS.length, '<span class="muted">3 more in review</span>'],
   ].map(([a, v, d]) => `<div class="card kpi"><div class="l">${a}</div><div class="v num">${v}</div><div class="d">${d}</div></div>`).join('');
+
+  $('#inboxBadge').textContent = inbox.length ? `${inbox.length} open ${inbox.length === 1 ? 'request' : 'requests'}` : 'All handled';
+  $('#founderInbox').innerHTML = inbox.length ? inbox.map(b => {
+    const l = L(b.listing);
+    const prodPays = b.value + serviceFee(b.value);
+    const pitch = ownerPitchText(b, l);
+    return `<div class="inbox-card">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-weight:750;font-size:15px">#DJ-${b.id} · ${esc(b.production)}</span>
+          ${statusBadge(b.status)}
+        </div>
+        <div style="margin-top:4px;font-size:13.5px"><b><a href="location.html?id=${encodeURIComponent(l.id)}" style="text-decoration:underline">${esc(l.name)}</a></b> <span class="muted">(${esc(l.area)}, Co. ${esc(l.county)})</span></div>
+        <div class="muted" style="font-size:12.5px;margin-top:4px">${esc(b.kind)} · <b>${esc(b.when)}</b> · ${durTxt(b.days, b.hrs)}${b.prepHrs ? ` + ${b.prepHrs}h prep` : ''}${b.crew ? ` · Up to ${b.crew} crew` : ''}</div>
+        ${(b.contactName || b.contactEmail || b.contactPhone) ? `<div style="margin-top:6px;font-size:12.5px"><b>Production contact:</b> ${esc(b.contactName || 'Producer')}${b.contactEmail ? ` · <a href="mailto:${esc(b.contactEmail)}" style="color:var(--primary)">${esc(b.contactEmail)}</a>` : ''}${b.contactPhone ? ` · <a href="tel:${esc(b.contactPhone)}">${esc(b.contactPhone)}</a>` : ''}</div>` : ''}
+        ${b.notes ? `<div class="muted" style="margin-top:6px;font-size:12.5px;background:var(--card);padding:8px 10px;border-radius:8px;border:1px solid var(--border)"><b>Shoot brief:</b> ${esc(b.notes)}</div>` : ''}
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px">
+          <span>Production pays: <b class="num">${fmt(prodPays)}</b></span>
+          <span>Your Django take: <b class="num up">${fmt(djangoTake(b.value))}</b></span>
+        </div>
+      </div>
+
+      <div class="inbox-owner">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div>
+            <div class="eyebrow" style="font-size:10.5px">Private homeowner to contact</div>
+            <div style="font-weight:700;font-size:14px;margin-top:2px">${esc(l.host)}</div>
+            <div class="muted" style="font-size:12px">${esc(l.hostRole)} · Owner gets <b class="up num">${fmt(ownerGets(b.value))}</b> (90%)</div>
+          </div>
+          <button class="btn btn-sm" type="button" data-copy-pitch="${b.id}">Copy message</button>
+        </div>
+        <div class="inbox-script">${esc(pitch)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
+          <button class="btn btn-sm" type="button" data-talk="${b.id}">${b.status === 'talking' ? '✓ Spoke to owner' : 'Mark spoke to owner'}</button>
+          <button class="btn btn-sm btn-primary" type="button" data-accept="${b.id}">Owner said yes — Confirm</button>
+          <button class="btn btn-sm" type="button" data-decline="${b.id}">Decline</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">No pending shoot requests in your inbox. Submit one from any location detail page to test your workflow!</div>';
 
   const months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
   const vals = months.map((_, i) => done.filter(b => b.month === i).reduce((s, b) => s + djangoTake(b.value), 0));
@@ -865,9 +939,12 @@ function renderConsole(){
     `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">Co. ${c}</span><span class="num">${fmt(v)}</span></div><div class="bar"><i style="width:${v / cmax * 100}%"></i></div></div>`).join('') +
     `<div class="muted" style="font-size:12px;border-top:1px solid var(--border);padding-top:10px">Period homes and estates earn the most per booking. Recruit more of them near the Wicklow and Kildare studios.</div>`;
 
-  const rows = BOOKINGS.filter(b => bookF === 'all' || b.status === bookF).slice().reverse();
-  $('#bkTable').innerHTML = `<thead><tr><th>Production</th><th>Location</th><th>Type</th><th>When</th><th>Booking value</th><th>Django take (~25%)</th><th>Status</th></tr></thead><tbody>` +
-    (rows.length ? rows.map(b => `<tr><td style="font-weight:600">${b.production}</td><td>${L(b.listing).name}<div class="muted" style="font-size:12px">Co. ${L(b.listing).county}</div></td><td>${b.kind}</td><td class="muted">${b.when}<div style="font-size:11.5px">${durTxt(b.days, b.hrs)}</div></td><td class="num">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${b.status === 'declined' ? '—' : fmt(djangoTake(b.value))}</td><td>${statusBadge(b.status)}</td></tr>`).join('')
+  const rows = BOOKINGS.filter(b => bookF === 'all' || (bookF === 'inbox' ? isPending(b) : b.status === bookF)).slice().reverse();
+  $('#bkTable').innerHTML = `<thead><tr><th>Production</th><th>Location &amp; private owner</th><th>Type</th><th>When</th><th>Booking value</th><th>Django take (~25%)</th><th>Status</th></tr></thead><tbody>` +
+    (rows.length ? rows.map(b => {
+      const l = L(b.listing);
+      return `<tr><td style="font-weight:600">${esc(b.production)}${b.contactName ? `<div class="muted" style="font-size:11.5px;font-weight:400">${esc(b.contactName)}</div>` : ''}</td><td>${esc(l.name)}<div class="muted" style="font-size:12px">Co. ${esc(l.county)} · Owner: ${esc(l.host)}</div></td><td>${esc(b.kind)}</td><td class="muted">${esc(b.when)}<div style="font-size:11.5px">${durTxt(b.days, b.hrs)}</div></td><td class="num">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${b.status === 'declined' ? '—' : fmt(djangoTake(b.value))}</td><td>${statusBadge(b.status)}</td></tr>`;
+    }).join('')
       : '<tr><td colspan="7" class="muted" style="text-align:center;padding:20px">No bookings in this view.</td></tr>') + '</tbody>';
 }
 
@@ -928,6 +1005,7 @@ function go(v, keepHash){
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
   if (!keepHash && history.replaceState) history.replaceState(null, '', v === 'site' ? location.pathname : '#' + v);
   window.scrollTo({ top:0 });
+  updateNavInbox();
   VIEWS[v]();
   if (window.resetFilmClimber) window.resetFilmClimber();
 }
@@ -941,17 +1019,33 @@ function syncExtraStatus(id, status){
 }
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-go],[data-style],[data-accept],[data-decline],[data-check],[data-bf]');
+  const el = e.target.closest('[data-go],[data-style],[data-talk],[data-copy-pitch],[data-accept],[data-decline],[data-check],[data-bf]');
   if (!el) return;
   if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.style){ styleF = el.dataset.style; renderSearch(); }
+  else if (el.dataset.copyPitch){
+    const b = BOOKINGS.find(x => x.id === +el.dataset.copyPitch);
+    const l = L(b.listing);
+    const msg = ownerPitchText(b, l);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(() => {});
+    toast(`Copied WhatsApp/SMS message for ${l.host.split(' ')[0]}!`);
+  }
+  else if (el.dataset.talk){
+    const b = BOOKINGS.find(x => x.id === +el.dataset.talk);
+    b.status = b.status === 'talking' ? 'requested' : 'talking';
+    syncExtraStatus(b.id, b.status);
+    renderConsole();
+    toast(b.status === 'talking' ? `Marked: you spoke with ${L(b.listing).host} — awaiting owner's yes/no` : 'Moved back to new inbox');
+  }
   else if (el.dataset.accept){
-    const b = BOOKINGS.find(x => x.id === +el.dataset.accept); b.status = 'confirmed'; syncExtraStatus(b.id, 'confirmed'); renderHost();
-    toast(`Booking confirmed: ${fmt(ownerGets(b.value))} will be sent the morning after the shoot`);
+    const b = BOOKINGS.find(x => x.id === +el.dataset.accept);
+    b.status = 'confirmed'; syncExtraStatus(b.id, 'confirmed'); updateNavInbox(); renderConsole();
+    toast(`Confirmed #DJ-${b.id}! ${b.production} notified; ${L(b.listing).host} gets ${fmt(ownerGets(b.value))} morning after wrap.`);
   }
   else if (el.dataset.decline){
-    const b = BOOKINGS.find(x => x.id === +el.dataset.decline); b.status = 'declined'; syncExtraStatus(b.id, 'declined'); renderHost();
-    toast(`Declined. ${b.production} has been notified.`);
+    const b = BOOKINGS.find(x => x.id === +el.dataset.decline);
+    b.status = 'declined'; syncExtraStatus(b.id, 'declined'); updateNavInbox(); renderConsole();
+    toast(`Declined #DJ-${b.id}. ${b.production} has been notified by Django.`);
   }
   else if (el.dataset.check !== undefined){
     const c = CHECK[hostId][+el.dataset.check]; c.done = !c.done; renderHost();
@@ -968,6 +1062,7 @@ document.addEventListener('keydown', e => {
 });
 
 (function initRoute(){
+  updateNavInbox();
   const qp = new URLSearchParams(location.search);
   if (qp.get('host') && L(qp.get('host'))) hostId = qp.get('host');
   const h = (location.hash || '').replace(/^#/, '');

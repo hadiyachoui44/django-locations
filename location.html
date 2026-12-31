@@ -43,7 +43,7 @@ a{color:inherit}
 .b-ok{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
 .b-pri{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
 .b-neutral{background:color-mix(in srgb,var(--foreground) 7%,transparent);color:var(--muted-foreground)}
-select,input[type=text],input[type=date],textarea{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:100%}
+select,input[type=text],input[type=email],input[type=tel],input[type=date],textarea{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:100%}
 textarea{resize:vertical;min-height:64px}
 label.f{display:block;font-size:12px;font-weight:600;color:var(--muted-foreground);margin-bottom:5px}
 
@@ -280,6 +280,9 @@ const state = {
   prepHrs: 0,
   crew: Math.min(18, loc.crew),
   prod: '',
+  contactName: '',
+  contactEmail: '',
+  contactPhone: '',
   notes: '',
   submitted: null
 };
@@ -289,7 +292,6 @@ function toast(m){
   const t = $('#toast'); t.textContent = m; t.classList.add('on');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800);
 }
-const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice(0, 2).toUpperCase();
 function rangeTxt(start, days){
   const s = new Date(start + 'T12:00'), e = new Date(s); e.setDate(s.getDate() + days - 1);
   const m = d => d.toLocaleDateString('en-IE', { month:'short' });
@@ -318,7 +320,6 @@ function relCard(l){
 function renderPage(){
   const isSaved = loadShortlist().includes(loc.id);
   const bento = loc.photos.slice(0, 5);
-  // Ensure 5 slots look balanced: if 4 photos, top-right spans 2 cols; if 5 photos, 1 big + 2x2 right grid
   const fourGrid = loc.photos.length === 4;
   const related = LISTINGS.filter(x => x.id !== loc.id)
     .sort((a, b) => ((b.style === loc.style) * 3 + (b.province === loc.province)) - ((a.style === loc.style) * 3 + (a.province === loc.province)))
@@ -345,14 +346,14 @@ function renderPage(){
 
     <div class="loc-head">
       <div>
-        <div class="eyebrow">${esc(loc.era)} · Location ID #IE-${String(idx + 1).padStart(2, '0')}</div>
+        <div class="eyebrow">${esc(loc.era)} · Location Ref #IE-${String(idx + 1).padStart(2, '0')}</div>
         <h1>${esc(loc.name)}</h1>
         <div class="loc-sub">
           <span>📍 <b>${esc(loc.area)}, Co. ${esc(loc.county)}</b></span>
           <span>·</span>
           <span>🎬 <b>${esc(loc.nearby)}</b></span>
           <span>·</span>
-          <span>👤 Hosted by <b>${esc(loc.host)}</b></span>
+          <span>🤝 <b>Managed personally by Django</b> <span class="muted">(owner details kept private)</span></span>
         </div>
       </div>
       <div class="price-pill">
@@ -446,21 +447,22 @@ function renderPage(){
           </ul>
         </section>
 
-        <!-- Homeowner & protection -->
+        <!-- Django personal booking desk & homeowner privacy -->
         <section class="card block">
           <div class="host-row">
-            <div class="host-av">${esc(initials(loc.host))}</div>
+            <div class="host-av">DJ</div>
             <div>
-              <div class="eyebrow">Homeowner host</div>
-              <h2 style="margin:2px 0">${esc(loc.host)}</h2>
-              <div class="muted" style="font-size:13px">${esc(loc.hostRole)} · <span class="up" style="font-weight:600">${esc(loc.responseTime)}</span></div>
+              <div class="eyebrow">How booking works on Django</div>
+              <h2 style="margin:2px 0">Managed personally by Django</h2>
+              <div class="muted" style="font-size:13px">One point of contact from enquiry to wrap · <span class="up" style="font-weight:600">We reply within 24 hours</span></div>
             </div>
           </div>
+          <p class="muted" style="margin-top:10px;font-size:13.5px;line-height:1.55">Productions never cold-call or chase homeowners. Send your shoot brief to Django — we speak directly with the homeowner to confirm dates, rooms and access, arrange any technical recce, and handle contracts and insurance.</p>
           <div class="trust-mini">
-            <div><b>Public liability checked</b>Django verifies every production's insurance certificate before the shoot date.</div>
+            <div><b>Single point of contact</b>Django receives your brief and speaks directly with the homeowner for you.</div>
+            <div><b>Public liability checked</b>We verify every production's insurance certificate before the shoot date.</div>
             <div><b>${fmt(loc.deposit)} damage deposit</b>Held separately by Django and released within 48h after post-wrap check.</div>
-            <div><b>Standard Location Agreement</b>Plain-English Irish shoot contract covering rooms, hours and restoration.</div>
-            <div><b>Homeowner keeps 90%</b>Payout is sent the morning after your shoot wraps. Street number stays private until confirmed.</div>
+            <div><b>Homeowner keeps 90%</b>Street address &amp; owner contact stay private until Django confirms your booking.</div>
           </div>
         </section>
       </div>
@@ -496,18 +498,18 @@ function renderBookingBox(){
   if (state.submitted){
     const b = state.submitted;
     box.innerHTML = `
-      <div class="badge b-ok">✓ Booking request sent</div>
-      <h3 style="font-size:20px;margin-top:10px">Enquiry #DJ-${b.id} is with ${esc(loc.host)}</h3>
-      <p class="muted" style="margin-top:6px;font-size:13.5px">${esc(loc.responseTime)}. Nothing is charged until the homeowner approves your shoot dates and crew size.</p>
+      <div class="badge b-ok">✓ Received by Django</div>
+      <h3 style="font-size:20px;margin-top:10px">Enquiry #DJ-${b.id} is in Django's inbox</h3>
+      <p class="muted" style="margin-top:6px;font-size:13.5px">We've got your shoot request and will speak directly with the homeowner to check your dates, crew size and scenes${b.contactEmail ? `, then reply to <b>${esc(b.contactEmail)}</b>` : ''}. Nothing is charged until confirmed.</p>
       <div class="paybox">
         <div class="payline"><span class="muted">Production</span><b>${esc(b.production)}</b></div>
+        ${b.contactName ? `<div class="payline"><span class="muted">Your contact</span><span>${esc(b.contactName)}${b.contactPhone ? ' · ' + esc(b.contactPhone) : ''}</span></div>` : ''}
         <div class="payline"><span class="muted">Shoot type &amp; dates</span><span>${esc(b.kind)} · ${esc(b.when)}</span></div>
-        <div class="payline"><span class="muted">Booked hours</span><span class="num">${esc(durTxt(b.days, b.hrs))}${state.prepHrs ? ` + ${state.prepHrs}h prep` : ''}</span></div>
-        <div class="payline"><span class="muted">Location fee + 15% Django fee</span><span class="num"><b>${fmt(b.value + serviceFee(b.value))}</b></span></div>
-        <div class="payline"><span class="muted">Homeowner receives (90%)</span><span class="num up"><b>${fmt(ownerGets(b.value))}</b></span></div>
+        <div class="payline"><span class="muted">Booked hours</span><span class="num">${esc(durTxt(b.days, b.hrs))}${b.prepHrs ? ` + ${b.prepHrs}h prep` : ''}</span></div>
+        <div class="payline"><span class="muted">Estimated shoot total</span><span class="num"><b>${fmt(b.value + serviceFee(b.value))}</b></span></div>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <a class="btn btn-primary" href="index.html?host=${encodeURIComponent(loc.id)}#host" id="viewInHost">Preview in Host Dashboard →</a>
+        <a class="btn btn-primary" href="index.html#console" id="viewInConsole">Open Your Console (Founder Inbox) →</a>
         <button class="btn" type="button" id="resetBook">Price another shoot date</button>
       </div>
     `;
@@ -553,10 +555,23 @@ function renderBookingBox(){
         <label class="f" for="bProd">Production company</label>
         <input type="text" id="bProd" placeholder="e.g. Element / Lighthouse" value="${esc(state.prod)}">
       </div>
+      <div>
+        <label class="f" for="bName">Your name</label>
+        <input type="text" id="bName" placeholder="Producer or scout name" value="${esc(state.contactName)}">
+      </div>
+      <div>
+        <label class="f" for="bPhone">Phone / WhatsApp</label>
+        <input type="tel" id="bPhone" placeholder="+353 87 …" value="${esc(state.contactPhone)}">
+      </div>
     </div>
 
     <div style="margin-top:10px">
-      <label class="f" for="bNotes">Scenes &amp; rooms needed (optional)</label>
+      <label class="f" for="bEmail">Work email (for Django's reply)</label>
+      <input type="email" id="bEmail" placeholder="name@production.ie" value="${esc(state.contactEmail)}">
+    </div>
+
+    <div style="margin-top:10px">
+      <label class="f" for="bNotes">Scenes, rooms &amp; kit notes</label>
       <textarea id="bNotes" placeholder="e.g. Kitchen &amp; exterior arrival scene, 2 cameras, LED lighting only…">${esc(state.notes)}</textarea>
     </div>
 
@@ -564,19 +579,19 @@ function renderBookingBox(){
       <div class="payline"><span class="muted">Filming · ${fmt(r)}/hr × ${durTxt(state.days, state.hrs)}</span><span class="num">${fmt(filmTotal)}</span></div>
       ${prepTotal ? `<div class="payline"><span class="muted">Prep / strike · ${fmt(r * 0.5)}/hr × ${state.prepHrs}h</span><span class="num">${fmt(prepTotal)}</span></div>` : ''}
       <div class="payline"><span class="muted">Django service fee (15%, min €75)</span><span class="num">${fmt(fee)}</span></div>
-      <div class="payline"><span class="muted">Contract &amp; insurance check</span><span>Included</span></div>
+      <div class="payline"><span class="muted">Homeowner liaison, contract &amp; insurance check</span><span>Included</span></div>
       <div class="payline total"><span>Total shoot cost</span><span class="num">${fmt(locFee + fee)}</span></div>
       <div class="payline" style="font-size:12px;color:var(--muted-foreground)"><span>Refundable damage deposit (held separately)</span><span class="num">${fmt(loc.deposit)}</span></div>
     </div>
 
     <div class="qnote">
       <div><span class="badge ${tier === 'Standard' ? 'b-ok' : 'b-pri'}">${tier} shoot</span> <span class="muted">cancellation band</span></div>
-      <div class="muted" style="margin-top:5px">${away > 7 ? '48-hour free grace period: we only place a hold on your card and capture at hour 48. Cancel inside 48h for €0.' : 'Shoot is within 7 days, so payment captures immediately once the host accepts.'}</div>
+      <div class="muted" style="margin-top:5px">${away > 7 ? '48-hour free grace period: once confirmed, we only place a hold on your card and capture at hour 48. Cancel inside 48h for €0.' : 'Shoot is within 7 days, so payment captures immediately once Django confirms with the homeowner.'}</div>
       <a href="index.html#policies" style="display:inline-block;margin-top:5px;color:var(--primary);font-weight:650">Check full refund table →</a>
     </div>
 
-    <button class="btn btn-primary" type="button" style="width:100%;margin-top:14px;padding:12px 18px;font-size:14.5px" id="btnRequestBook">Send booking request to ${esc(loc.host.split(' ')[0])}</button>
-    <div class="muted" style="font-size:12px;margin-top:7px;text-align:center">No charge until ${esc(loc.host.split(' ')[0])} approves · Homeowner keeps ${fmt(ownerGets(locFee))} (90%)</div>
+    <button class="btn btn-primary" type="button" style="width:100%;margin-top:14px;padding:12px 18px;font-size:14.5px" id="btnRequestBook">Send shoot request to Django</button>
+    <div class="muted" style="font-size:12px;margin-top:7px;text-align:center">Django receives your request &amp; talks directly to the homeowner · No charge until confirmed</div>
   `;
 }
 
@@ -625,6 +640,12 @@ document.addEventListener('click', e => {
       id: Math.floor(200 + Math.random() * 790),
       listing: loc.id,
       production: prod,
+      contactName: state.contactName.trim() || 'Location Scout',
+      contactEmail: state.contactEmail.trim(),
+      contactPhone: state.contactPhone.trim(),
+      prepHrs: state.prepHrs,
+      crew: state.crew,
+      notes: state.notes.trim(),
       kind: state.kind,
       days: state.days,
       hrs: state.hrs,
@@ -634,7 +655,7 @@ document.addEventListener('click', e => {
     });
     state.submitted = b;
     renderBookingBox();
-    return toast(`Enquiry sent to ${loc.host}!`);
+    return toast('Shoot request sent to Django — we will speak with the homeowner now.');
   }
   if (e.target.id === 'resetBook'){
     state.submitted = null;
@@ -650,6 +671,9 @@ document.addEventListener('input', e => {
   else if (id === 'bPrep'){ state.prepHrs = +e.target.value; renderBookingKeep(id); }
   else if (id === 'bCrew'){ state.crew = +e.target.value; }
   else if (id === 'bProd'){ state.prod = e.target.value; }
+  else if (id === 'bName'){ state.contactName = e.target.value; }
+  else if (id === 'bEmail'){ state.contactEmail = e.target.value; }
+  else if (id === 'bPhone'){ state.contactPhone = e.target.value; }
   else if (id === 'bNotes'){ state.notes = e.target.value; }
 });
 function renderBookingKeep(id){ renderBookingBox(); const el = $('#' + id); if (el) el.focus(); }
