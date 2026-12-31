@@ -21,7 +21,8 @@ img{display:block;max-width:100%}
 
 .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--background) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .topbar .wrap{display:flex;align-items:center;gap:16px;height:58px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;flex:none}
+.brand{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;flex:none}
+.brand:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:6px}
 .logo{width:28px;height:28px;border-radius:8px;background:var(--primary);color:var(--primary-foreground);display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
 .seg{display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--card);overflow-x:auto;margin-left:auto;min-width:0}
 .seg button{all:unset;cursor:pointer;padding:6px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted-foreground);white-space:nowrap;transition:background .15s,color .15s}
@@ -279,10 +280,9 @@ footer .linkbtn{margin-top:0;font-weight:500}
 <body>
 
 <header class="topbar"><div class="wrap">
-  <div class="brand">
-    
+  <button type="button" class="brand" data-go="site" id="brand-home" aria-label="Django homepage">
     <span class="name">Django</span>
-  </div>
+  </button>
   <nav class="seg" id="nav" aria-label="Prototype views">
     <button data-go="site" class="on" id="nav-site">Website</button>
     <button data-go="search" id="nav-search">Find a location</button>
