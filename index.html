@@ -1026,7 +1026,7 @@ renderSite();
   p.addEventListener('mouseenter', play);
 })();
 
-/* ---------- global film-strip Django: crisp 10-frame 360° spiral down, land-first on early scroll up, jump & climb up ---------- */
+/* ---------- global film-strip Django: crisp 10-frame 360° spiral down, thumbs-up on floor, immediate climb on scroll up ---------- */
 (function(){
   const rail = document.getElementById('film-rail');
   const frontBox = document.getElementById('film-dog-front');
@@ -1044,20 +1044,19 @@ renderSite();
 
   const rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
 
-  // Speeds in screen-rail heights per second (0..1 = top under reel .. floor at bottom of screen)
-  const DOWN_CRUISE = 0.44;     // ~2.3s full descent (~2x faster than before, still stays on screen & glides solo)
-  const FINISH_SPEED = 0.72;    // brisk glide down to land first when user scrolls back up early
-  const UP_CATCHUP = 1.15;      // crisp hand-over-hand climb up after landing/jumping
-  const TOUCHDOWN_MS = 220;     // crisp floor landing beat with thumbs-up bounce before jumping back up
-  const JUMP_MS = 230;          // leap arc back onto the movie film
-  const TURNS_PER_RAIL = 2.0;   // 20 discrete hand-drawn frames top-to-bottom (~9-10 fps classic cartoon spin)
+  const DOWN_CRUISE = 0.44;     // ~2.3s full descent (stays on screen & finishes solo if you hit bottom early)
+  const UP_CATCHUP = 1.25;      // crisp hand-over-hand climb up
+  const JUMP_MS = 230;          // leap arc from floor back onto the movie film
+  const TURNS_PER_RAIL = 2.0;   // 20 discrete hand-drawn frames top-to-bottom
 
   let u = 0;                    // Django's normalized position on the visible screen rail (0..1)
-  let downGoal = 0;             // target u when spiralling down
-  let downVel = 0;              // current downward velocity (rail/sec)
-  let turnProgress = 0;         // accumulated turns (1.0 = one full 10-frame 360° turn)
+  let downGoal = 0;
+  let downVel = 0;
+  let downAnchorScrollP = 0, downAnchorU = 0, peakScrollP = 0;
+  let upAnchorScrollP = 1, upAnchorU = 1, troughScrollP = 0;
+  let turnProgress = 0;
   let activeKey = 'c1';
-  // Modes: 'climb' | 'spiral-down' | 'finish-to-land' | 'touchdown' | 'landed' | 'jumping'
+  // Modes: 'climb' | 'spiral-down' | 'landed' | 'jumping'
   let mode = 'climb';
   let modeTs = 0;
   let raf = 0;
@@ -1088,6 +1087,18 @@ renderSite();
     frontBox.classList.add('land-pop');
   }
 
+  function calcUpGoal(scrollP){
+    if (scrollP <= 0.002) return 0;
+    return Math.max(0, Math.min(1, (scrollP / Math.max(0.01, upAnchorScrollP)) * upAnchorU));
+  }
+
+  function calcDownGoal(scrollP){
+    if (scrollP >= 0.985) return 1;
+    const span = Math.max(0.01, 1 - downAnchorScrollP);
+    const t = Math.max(0, Math.min(1, (scrollP - downAnchorScrollP) / span));
+    return Math.max(0, Math.min(1, downAnchorU + t * (1 - downAnchorU)));
+  }
+
   function step(ts){
     raf = 0;
     const dt = lastTs ? Math.min(0.05, Math.max(0.004, (ts - lastTs) / 1000)) : 0.016;
@@ -1107,38 +1118,49 @@ renderSite();
       return;
     }
 
-    // Detect scroll direction changes & state transitions (works for both fast wheel flicks & 1px trackpad glides)
-    if (mode === 'climb'){
-      if (scrollP > u + 0.008){
+    // Immediate directional response: scroll down -> goes down; scroll up -> goes up!
+    if (mode === 'climb' || mode === 'jumping'){
+      if (scrollP < troughScrollP) troughScrollP = scrollP;
+      if (scrollP > troughScrollP + 0.004){
         mode = 'spiral-down';
-        downGoal = Math.max(u, scrollP);
-        downVel = Math.max(downVel, 0.10);
-        turnProgress = 0; // starts cleanly on s0 (right-side profile)
+        downAnchorScrollP = Math.min(0.99, troughScrollP);
+        downAnchorU = u;
+        peakScrollP = scrollP;
+        downGoal = Math.max(u, calcDownGoal(scrollP));
+        downVel = Math.max(downVel, 0.12);
+        turnProgress = 0;
+        frontBox.classList.remove('land-pop');
       }
     } else if (mode === 'spiral-down'){
-      if (scrollP > downGoal){
-        downGoal = scrollP;
-      } else if (scrollP < downGoal - 0.012 && u < 0.995){
-        // User scrolled UP before Django reached the bottom -> finish going down to land first, then climb back up!
-        mode = 'finish-to-land';
-        downGoal = 1;
+      if (scrollP > peakScrollP){
+        peakScrollP = scrollP;
+        downGoal = Math.max(downGoal, calcDownGoal(scrollP));
+      } else if (scrollP < peakScrollP - 0.004){
+        // Scrolled up before reaching the bottom -> immediately switch to climbing up!
+        mode = 'climb';
+        downVel = 0;
+        upAnchorScrollP = Math.max(0.01, peakScrollP);
+        upAnchorU = u;
+        troughScrollP = scrollP;
       }
     } else if (mode === 'landed'){
-      if (scrollP < 0.975){
+      if (scrollP < 0.98){
         mode = 'jumping';
         modeTs = ts;
+        upAnchorScrollP = 1;
+        upAnchorU = 1;
+        troughScrollP = scrollP;
         frontBox.classList.remove('land-pop');
       }
     }
 
     let xOff = 0, yPx = u * floorTravel, keepGoing = false;
 
-    if (mode === 'spiral-down' || mode === 'finish-to-land'){
-      const cruise = mode === 'finish-to-land' ? FINISH_SPEED : DOWN_CRUISE;
+    if (mode === 'spiral-down'){
       const rem = Math.max(0, downGoal - u);
       const brakeAccel = downGoal >= 0.995 ? 1.35 : 0.75;
-      const wantVel = Math.min(cruise, Math.sqrt(2 * brakeAccel * rem));
-      const maxAccel = (mode === 'finish-to-land' ? 2.2 : 1.4) * dt;
+      const wantVel = Math.min(DOWN_CRUISE, Math.sqrt(2 * brakeAccel * rem));
+      const maxAccel = 1.4 * dt;
       if (wantVel > downVel) downVel = Math.min(wantVel, downVel + maxAccel);
       else downVel = wantVel;
 
@@ -1151,37 +1173,17 @@ renderSite();
       showOnly('s' + frameIdx);
 
       if (downGoal >= 0.995 && u >= 0.996){
-        // Reached the bottom floor!
         u = 1;
         downVel = 0;
         yPx = floorTravel;
+        mode = 'landed';
+        peakScrollP = 1;
         showOnly('land');
         triggerLandBounce();
-        if (mode === 'finish-to-land' && scrollP < 0.975){
-          mode = 'touchdown';
-          modeTs = ts;
-          keepGoing = true;
-        } else {
-          mode = 'landed';
-        }
       } else if (rem > 0.0008){
         keepGoing = true;
       } else {
         downVel = 0;
-      }
-    } else if (mode === 'touchdown'){
-      u = 1;
-      yPx = floorTravel;
-      showOnly('land');
-      if (scrollP >= 0.985){
-        mode = 'landed';
-      } else if (ts - modeTs >= TOUCHDOWN_MS){
-        mode = 'jumping';
-        modeTs = ts;
-        frontBox.classList.remove('land-pop');
-        keepGoing = true;
-      } else {
-        keepGoing = true;
       }
     } else if (mode === 'landed'){
       u = 1;
@@ -1189,9 +1191,10 @@ renderSite();
       showOnly('land');
     } else if (mode === 'jumping'){
       const jt = Math.min(1, (ts - modeTs) / JUMP_MS);
-      const diff = scrollP - u;
+      const upGoal = Math.min(u, calcUpGoal(scrollP));
+      const diff = upGoal - u;
       const alpha = 1 - Math.pow(0.0006, dt);
-      const stepU = Math.max(-UP_CATCHUP * dt, Math.min(UP_CATCHUP * dt, diff * alpha));
+      const stepU = Math.max(-UP_CATCHUP * dt, Math.min(0, diff * alpha));
       u = Math.max(0, Math.min(1, u + stepU));
 
       xOff = (1 - jt) * 14;
@@ -1201,8 +1204,9 @@ renderSite();
       if (jt >= 1) mode = 'climb';
       keepGoing = true;
     } else {
-      // mode === 'climb' (going up is crisp & responsive; catches up smoothly after an early-up landing)
-      const diff = scrollP - u;
+      // mode === 'climb': climbs straight up whenever user scrolls up
+      const upGoal = Math.min(u, calcUpGoal(scrollP));
+      const diff = upGoal - u;
       if (Math.abs(diff) > 0.0006){
         const alpha = 1 - Math.pow(0.0006, dt);
         const rawStep = diff * alpha;
@@ -1210,22 +1214,13 @@ renderSite();
         u += Math.abs(rawStep) > maxStep ? Math.sign(rawStep) * maxStep : rawStep;
         keepGoing = true;
       } else {
-        u = scrollP;
+        u = upGoal;
       }
       yPx = u * floorTravel;
-      if (maxScroll > 20 && u >= 0.996 && scrollP >= 0.985){
-        u = 1;
-        yPx = floorTravel;
-        mode = 'landed';
-        showOnly('land');
-        triggerLandBounce();
-      } else {
-        const climbStep = Math.floor((u * floorTravel) / 30) % 2 === 1;
-        showOnly(climbStep ? 'c2' : 'c1');
-      }
+      const climbStep = Math.floor((u * floorTravel) / 30) % 2 === 1;
+      showOnly(climbStep ? 'c2' : 'c1');
     }
 
-    // Device-pixel-snapped 2D translation -> zero subpixel blur!
     const tf = `translate(${snapPx(xOff)}px,${snapPx(yPx)}px)`;
     frontBox.style.setProperty('--dog-tf', tf);
     frontBox.style.transform = tf;
@@ -1249,8 +1244,14 @@ renderSite();
     u = p;
     downGoal = p;
     downVel = 0;
+    downAnchorScrollP = p;
+    downAnchorU = p;
+    peakScrollP = p;
+    upAnchorScrollP = Math.max(0.01, p);
+    upAnchorU = p;
+    troughScrollP = p;
     turnProgress = 0;
-    mode = 'climb';
+    mode = p >= 0.99 ? 'landed' : 'climb';
     frontBox.classList.remove('land-pop');
     kick();
   };
