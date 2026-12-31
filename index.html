@@ -265,7 +265,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
 
 main{position:relative;overflow-x:clip}
 @media(min-width:980px) and (max-width:1430px){main{padding-right:118px}}
-.film-rail{position:absolute;top:16px;bottom:18px;right:14px;width:132px;pointer-events:none;z-index:5}
+.film-rail{position:fixed;top:68px;bottom:14px;right:14px;width:132px;pointer-events:none;z-index:15}
 .film-strip{position:absolute;top:20px;bottom:6px;left:50%;width:15.2%;transform:translateX(-50%);background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36' viewBox='0 0 28 36'%3E%3Crect width='28' height='36' fill='%23161412'/%3E%3Crect x='5.8' y='3' width='16.4' height='30' rx='2' fill='%23F7F3E8'/%3E%3Crect x='7.8' y='5.5' width='4.2' height='1.8' rx='0.6' fill='%23D9480F'/%3E%3Crect x='1.4' y='2' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='1.4' y='11' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='1.4' y='20' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='1.4' y='29' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='2' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='11' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='20' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='29' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3C/svg%3E") center top/100% auto repeat-y;z-index:2}
 .film-reel{position:absolute;top:0;left:50%;width:34px;height:34px;margin-left:-17px;z-index:4;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='20.5' fill='%23161412'/%3E%3Ccircle cx='22' cy='22' r='17' fill='none' stroke='%23FAF7F2' stroke-width='2.2'/%3E%3Ccircle cx='22' cy='11.2' r='4.3' fill='%23FAF7F2'/%3E%3Ccircle cx='31.4' cy='27.4' r='4.3' fill='%23FAF7F2'/%3E%3Ccircle cx='12.6' cy='27.4' r='4.3' fill='%23FAF7F2'/%3E%3Ccircle cx='22' cy='22' r='5.2' fill='%23D9480F' stroke='%23FAF7F2' stroke-width='1.8'/%3E%3Ccircle cx='22' cy='22' r='1.7' fill='%23161412'/%3E%3C/svg%3E") center/contain no-repeat;will-change:transform}
 .film-floor{position:absolute;bottom:0;left:14%;right:6%;height:6px;background:#161412;border-radius:99px;z-index:2}
@@ -273,7 +273,7 @@ main{position:relative;overflow-x:clip}
 .film-dog-back,.film-dog-front{position:absolute;top:16px;left:0;width:100%;aspect-ratio:1;will-change:transform}
 .film-dog-back{z-index:1}
 .film-dog-front{z-index:3}
-.film-dog-back img,.film-dog-front img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transform-origin:50% 50%}
+.film-dog-back img,.film-dog-front img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transform-origin:50% 50%;will-change:opacity,transform}
 .film-dog-front.land-pop{animation:landPop .34s cubic-bezier(.22,1.25,.36,1)}
 @keyframes landPop{
   0%{transform:var(--dog-tf) translateY(-10px) scale(.95,1.06)}
@@ -1018,7 +1018,7 @@ renderSite();
   p.addEventListener('mouseenter', play);
 })();
 
-/* ---------- global film-strip Django: spiral down, thumbs-up on floor, jump & climb up ---------- */
+/* ---------- global film-strip Django: slow fluid spiral down, land-first on early scroll up, jump & climb up ---------- */
 (function(){
   const rail = document.getElementById('film-rail');
   const frontBox = document.getElementById('film-dog-front');
@@ -1037,21 +1037,76 @@ renderSite();
   };
 
   const rmq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
-  let currY = window.scrollY || 0;
-  let lastTargetY = currY;
-  let dir = 'down';          // 'down' = spiral around film, 'up' = climb up film
-  let state = 'on-film';     // 'on-film' | 'landed' | 'jumping'
-  let jumpStart = 0;
-  const JUMP_MS = 280;
-  let orbitBlend = 0;        // 0 = centered on climb grip, 1 = full spiral orbit
+
+  // Speeds in screen-rail heights per second (0..1 = top under reel .. floor at bottom of screen)
+  const DOWN_CRUISE = 0.22;     // ~4.5s full descent even on instant scroll -> slow, unhurried & fluid
+  const FINISH_SPEED = 0.38;    // glides down to land first when user scrolls back up early
+  const UP_CATCHUP = 0.90;      // brisk hand-over-hand climb up after landing/jumping
+  const TOUCHDOWN_MS = 320;     // pause on floor with thumbs-up bounce before jumping back up
+  const JUMP_MS = 280;          // leap arc back onto the movie film
+  const TURNS_PER_RAIL = 2.15;  // ~2s per 360° corkscrew turn around the movie film
+
+  let u = 0;                    // Django's current normalized position on the visible screen rail (0..1)
+  let downGoal = 0;             // target u when spiralling down
+  let downVel = 0;              // current downward velocity (rail/sec)
+  let phi = 0;                  // continuous spiral angle (0 = right side, pi/2 = front, pi = left, 3pi/2 = behind)
+  let lastScrollP = 0;
+  // Modes: 'climb' | 'spiral-down' | 'finish-to-land' | 'touchdown' | 'landed' | 'jumping'
+  let mode = 'climb';
+  let modeTs = 0;
   let raf = 0;
   let lastTs = 0;
+
+  const smoothstep = (e0, e1, x) => {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  };
+
+  function getScrollP(){
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (maxScroll <= 12) return { p:0, maxScroll };
+    const raw = Math.max(0, Math.min(1, (window.scrollY || window.pageYOffset || 0) / maxScroll));
+    return { p: raw >= 0.985 ? 1 : raw, maxScroll };
+  }
 
   function setOps(map){
     for (const k in im){
       const v = map[k] || 0;
-      im[k].style.opacity = v > 0.01 ? v.toFixed(3) : '0';
+      im[k].style.opacity = v > 0.008 ? v.toFixed(3) : '0';
     }
+  }
+
+  function triggerLandBounce(){
+    frontBox.classList.remove('land-pop');
+    void frontBox.offsetWidth;
+    frontBox.classList.add('land-pop');
+  }
+
+  function renderSpiralPose(angle, taper){
+    const s = Math.cos(angle);  // +1 right of film -> 0 front -> -1 left of film -> 0 behind
+    const c = Math.sin(angle);  // 0 right -> +1 front of film -> 0 left -> -1 behind film
+    const tF = smoothstep(0.16, 0.86, Math.max(0, c));
+    const tB = smoothstep(0.16, 0.86, Math.max(0, -c));
+    const tS = Math.max(0, 1 - tF - tB);
+
+    // Equal-power opacity keeps ink density solid (no see-through ghosting mid-turn!)
+    const oSide = tS > 0 ? Math.pow(tS, 0.68) : 0;
+    const oFrontPass = tF > 0 ? Math.pow(tF, 0.68) : 0;
+    const oBehindPass = tB > 0 ? Math.pow(tB, 0.68) : 0;
+
+    // Cylindrical 3D foreshortening as he wraps around the 35mm movie film strip
+    const sideSign = s >= 0 ? 1 : -1;
+    const sideScale = 0.83 + 0.17 * Math.abs(s);
+    const centerScale = 0.85 + 0.15 * Math.abs(c);
+    im.side.style.transform = `scaleX(${(sideSign * sideScale).toFixed(3)})`;
+    im.back.style.transform = `scaleX(${centerScale.toFixed(3)})`;
+    im.front.style.transform = `scaleX(${centerScale.toFixed(3)})`;
+
+    setOps({ side:oSide, back:oFrontPass, front:oBehindPass });
+    return {
+      xOff: s * 3.5 * taper,
+      tilt: -c * 4.5 * taper,
+    };
   }
 
   function step(ts){
@@ -1059,116 +1114,162 @@ renderSite();
     const dt = lastTs ? Math.min(0.05, Math.max(0.004, (ts - lastTs) / 1000)) : 0.016;
     lastTs = ts;
 
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const targetY = Math.max(0, Math.min(maxScroll, window.scrollY || window.pageYOffset || 0));
+    const { p:scrollP, maxScroll } = getScrollP();
     const dogH = frontBox.offsetHeight || 132;
-    // Floor sits at bottom:0 (height 6px); frontBox top is 16px, and thumbs-up feet are at 572/600 = 95.3% of dogH
     const floorTravel = Math.max(0, rail.clientHeight - 16 - dogH * 0.953);
 
     if (rmq.matches){
-      currY = targetY;
-      const p = maxScroll > 4 ? targetY / maxScroll : 0;
-      const yPx = p * floorTravel;
-      const tf = `translate3d(0,${yPx.toFixed(1)}px,0)`;
+      u = scrollP;
+      lastScrollP = scrollP;
+      const tf = `translate3d(0,${(u * floorTravel).toFixed(1)}px,0)`;
       frontBox.style.transform = tf;
       backBox.style.transform = tf;
-      im.side.style.transform = 'none';
-      setOps(maxScroll > 20 && p >= 0.985 ? { land:1 } : { c1:1 });
+      im.side.style.transform = im.back.style.transform = im.front.style.transform = 'none';
+      setOps(maxScroll > 20 && u >= 0.99 ? { land:1 } : { c1:1 });
       if (reel) reel.style.transform = 'rotate(0deg)';
       return;
     }
 
-    const deltaTarget = targetY - lastTargetY;
-    if (deltaTarget > 0.8) dir = 'down';
-    else if (deltaTarget < -0.8) dir = 'up';
-    lastTargetY = targetY;
+    lastScrollP = scrollP;
 
-    // Smooth exponential damping for silky 60/120fps motion
-    const alpha = 1 - Math.pow(0.0006, dt);
-    currY += (targetY - currY) * alpha;
-    if (Math.abs(targetY - currY) < 0.15) currY = targetY;
-
-    const targetP = maxScroll > 8 ? targetY / maxScroll : 0;
-    const currP = maxScroll > 8 ? currY / maxScroll : 0;
-    const atBottom = maxScroll > 20 && targetP >= 0.985 && currP >= 0.968;
-
-    // State transitions: on-film -> landed -> jumping -> on-film
-    if (state !== 'landed' && atBottom){
-      state = 'landed';
-      frontBox.classList.remove('land-pop');
-      void frontBox.offsetWidth;
-      frontBox.classList.add('land-pop');
-    } else if (state === 'landed' && targetP < 0.968){
-      state = 'jumping';
-      dir = 'up';
-      jumpStart = ts;
-      frontBox.classList.remove('land-pop');
+    // Detect scroll direction changes & apply state transitions (works for both fast wheel flicks & 1px trackpad glides)
+    if (mode === 'climb'){
+      if (scrollP > u + 0.008){
+        mode = 'spiral-down';
+        downGoal = Math.max(u, scrollP);
+        downVel = Math.max(downVel, 0.04);
+        phi = 0; // starts seamlessly from right-side grip (s=+1, c=0)
+      }
+    } else if (mode === 'spiral-down'){
+      if (scrollP > downGoal){
+        downGoal = scrollP;
+      } else if (scrollP < downGoal - 0.012 && u < 0.995){
+        // User scrolled UP before Django reached the bottom -> finish going down to land first, then climb back up!
+        mode = 'finish-to-land';
+        downGoal = 1;
+      }
+    } else if (mode === 'landed'){
+      if (scrollP < 0.975){
+        mode = 'jumping';
+        modeTs = ts;
+        frontBox.classList.remove('land-pop');
+      }
     }
 
-    let xOff = 0, yPx = currP * floorTravel, tilt = 0;
+    let xOff = 0, yPx = u * floorTravel, tilt = 0, keepGoing = false;
 
-    if (state === 'landed'){
-      yPx = floorTravel;
-      orbitBlend = 0;
-      im.side.style.transform = 'none';
-      setOps({ land:1 });
-    } else if (state === 'jumping'){
-      const jt = Math.min(1, (ts - jumpStart) / JUMP_MS);
-      // Parabolic leap from floor beside strip back onto the movie film strip
-      xOff = (1 - jt) * 14;
-      const hopArc = -18 * Math.sin(Math.PI * jt);
-      yPx = currP * floorTravel + hopArc;
-      tilt = (1 - jt) * -8;
-      im.side.style.transform = 'none';
-      setOps(jt < 0.82 ? { jump:1 } : { jump:1 - (jt - 0.82)/0.18, c1:(jt - 0.82)/0.18 });
-      if (jt >= 1) state = 'on-film';
-    } else {
-      // On the 35mm movie film strip!
-      const wantOrbit = dir === 'down' ? 1 : 0;
-      orbitBlend += (wantOrbit - orbitBlend) * (1 - Math.pow(0.0002, dt));
+    if (mode === 'spiral-down' || mode === 'finish-to-land'){
+      const cruise = mode === 'finish-to-land' ? FINISH_SPEED : DOWN_CRUISE;
+      const rem = Math.max(0, downGoal - u);
+      // Smooth constant-deceleration braking curve near downGoal; brisk arrival when landing on floor
+      const brakeAccel = downGoal >= 0.995 ? 0.65 : 0.34;
+      const wantVel = Math.min(cruise, Math.sqrt(2 * brakeAccel * rem));
+      const maxAccel = (mode === 'finish-to-land' ? 1.15 : 0.65) * dt;
+      if (wantVel > downVel) downVel = Math.min(wantVel, downVel + maxAccel);
+      else downVel = wantVel;
 
-      if (dir === 'down' && currP > 0.003){
-        // Firefighter-style 360° corkscrew turn around the movie film strip!
-        // Fade spiral radius smoothly to 0 right before landing at the bottom floor
-        const landTaper = currP > 0.90 ? Math.max(0, (0.985 - currP) / 0.085) : 1;
-        const theta = currY * 0.024; // ~260px per full 360° turn around the film
-        const s = Math.sin(theta);   // -1 (left of film) .. +1 (right of film)
-        const c = Math.cos(theta);   // +1 (in front of film) .. -1 (behind film)
-        const rad = 11 * orbitBlend * landTaper;
-        xOff = s * rad;
-        tilt = -s * 5.5 * orbitBlend * landTaper;
+      const du = Math.min(rem, downVel * dt);
+      u += du;
+      phi += du * Math.PI * 2 * TURNS_PER_RAIL;
+      yPx = u * floorTravel;
 
-        // Smooth 4-quadrant cross-blend around the cylindrical 35mm film strip:
-        // Right (s>0): side (normal) -> Front (c>0): back-of-dog in front of film -> Left (s<0): side (flipped) -> Behind (c<0): front-of-dog behind film
-        const wFrontPass = Math.max(0, (c - 0.28) / 0.72);   // passing IN FRONT of film (viewer sees his back & bandana knot)
-        const wBehindPass = Math.max(0, (-c - 0.28) / 0.72); // passing BEHIND film (viewer sees his face peeking behind film)
-        const wSide = Math.max(0, 1 - wFrontPass - wBehindPass);
+      const landTaper = downGoal >= 0.995 && u > 0.90 ? Math.max(0, (1 - u) / 0.10) : 1;
+      const sp = renderSpiralPose(phi, landTaper);
+      xOff = sp.xOff;
+      tilt = sp.tilt;
 
-        im.side.style.transform = s < 0 ? 'scaleX(-1)' : 'scaleX(1)';
-        setOps({
-          side: wSide,
-          back: wFrontPass,
-          front: wBehindPass,
-        });
-      } else {
-        // Going UP (or resting at very top): hand-over-hand climb up the movie film strip!
+      if (downGoal >= 0.995 && u >= 0.996){
+        // Reached the bottom floor!
+        u = 1;
+        downVel = 0;
+        yPx = floorTravel;
         xOff = 0;
         tilt = 0;
-        im.side.style.transform = 'none';
-        const climbStep = Math.floor(currY / 42) % 2 === 1;
+        im.side.style.transform = im.back.style.transform = im.front.style.transform = 'none';
+        setOps({ land:1 });
+        triggerLandBounce();
+        if (mode === 'finish-to-land' && scrollP < 0.975){
+          mode = 'touchdown';
+          modeTs = ts;
+          keepGoing = true;
+        } else {
+          mode = 'landed';
+        }
+      } else if (rem > 0.0008){
+        keepGoing = true;
+      } else {
+        downVel = 0;
+      }
+    } else if (mode === 'touchdown'){
+      u = 1;
+      yPx = floorTravel;
+      im.side.style.transform = im.back.style.transform = im.front.style.transform = 'none';
+      setOps({ land:1 });
+      if (scrollP >= 0.985){
+        mode = 'landed';
+      } else if (ts - modeTs >= TOUCHDOWN_MS){
+        mode = 'jumping';
+        modeTs = ts;
+        frontBox.classList.remove('land-pop');
+        keepGoing = true;
+      } else {
+        keepGoing = true;
+      }
+    } else if (mode === 'landed'){
+      u = 1;
+      yPx = floorTravel;
+      im.side.style.transform = im.back.style.transform = im.front.style.transform = 'none';
+      setOps({ land:1 });
+    } else if (mode === 'jumping'){
+      const jt = Math.min(1, (ts - modeTs) / JUMP_MS);
+      // Start climbing upward smoothly while leaping from floor onto the movie film strip
+      const diff = scrollP - u;
+      const alpha = 1 - Math.pow(0.0006, dt);
+      const stepU = Math.max(-UP_CATCHUP * dt, Math.min(UP_CATCHUP * dt, diff * alpha));
+      u = Math.max(0, Math.min(1, u + stepU));
+
+      xOff = (1 - jt) * 14;
+      const hopArc = -18 * Math.sin(Math.PI * jt);
+      yPx = u * floorTravel + hopArc;
+      tilt = (1 - jt) * -8;
+      im.side.style.transform = im.back.style.transform = im.front.style.transform = 'none';
+      setOps(jt < 0.80 ? { jump:1 } : { jump:1 - (jt - 0.80) / 0.20, c1:(jt - 0.80) / 0.20 });
+      if (jt >= 1) mode = 'climb';
+      keepGoing = true;
+    } else {
+      // mode === 'climb' (going up is responsive & crisp; catches up smoothly after an early-up landing)
+      const diff = scrollP - u;
+      if (Math.abs(diff) > 0.0006){
+        const alpha = 1 - Math.pow(0.0006, dt);
+        const rawStep = diff * alpha;
+        const maxStep = UP_CATCHUP * dt;
+        u += Math.abs(rawStep) > maxStep ? Math.sign(rawStep) * maxStep : rawStep;
+        keepGoing = true;
+      } else {
+        u = scrollP;
+      }
+      yPx = u * floorTravel;
+      im.side.style.transform = im.back.style.transform = im.front.style.transform = 'none';
+      if (maxScroll > 20 && u >= 0.996 && scrollP >= 0.985){
+        u = 1;
+        yPx = floorTravel;
+        mode = 'landed';
+        setOps({ land:1 });
+        triggerLandBounce();
+      } else {
+        const climbStep = Math.floor((u * floorTravel) / 30) % 2 === 1;
         setOps(climbStep ? { c2:1 } : { c1:1 });
       }
     }
 
-    const tf = `translate3d(${xOff.toFixed(1)}px,${yPx.toFixed(1)}px,0)${Math.abs(tilt) > 0.1 ? ` rotate(${tilt.toFixed(1)}deg)` : ''}`;
-    frontBox.style.setProperty('--dog-tf', `translate3d(${xOff.toFixed(1)}px,${yPx.toFixed(1)}px,0)`);
+    const baseTf = `translate3d(${xOff.toFixed(1)}px,${yPx.toFixed(1)}px,0)`;
+    const tf = `${baseTf}${Math.abs(tilt) > 0.1 ? ` rotate(${tilt.toFixed(1)}deg)` : ''}`;
+    frontBox.style.setProperty('--dog-tf', baseTf);
     frontBox.style.transform = tf;
     backBox.style.transform = tf;
-    if (reel) reel.style.transform = `rotate(${(currY * 0.42).toFixed(1)}deg)`;
+    if (reel) reel.style.transform = `rotate(${(u * 540).toFixed(1)}deg)`;
 
-    const stillMoving = Math.abs(targetY - currY) > 0.2 || state === 'jumping' ||
-      (state === 'on-film' && Math.abs((dir === 'down' ? 1 : 0) - orbitBlend) > 0.02);
-    if (stillMoving){
+    if (keepGoing){
       raf = requestAnimationFrame(step);
     } else {
       lastTs = 0;
@@ -1181,11 +1282,13 @@ renderSite();
 
   window.updatePolicyClimber = kick;
   window.resetFilmClimber = () => {
-    currY = window.scrollY || 0;
-    lastTargetY = currY;
-    state = 'on-film';
-    dir = 'up';
-    orbitBlend = 0;
+    const { p } = getScrollP();
+    u = p;
+    lastScrollP = p;
+    downGoal = p;
+    downVel = 0;
+    phi = 0;
+    mode = 'climb';
     frontBox.classList.remove('land-pop');
     kick();
   };
