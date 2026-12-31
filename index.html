@@ -76,16 +76,19 @@ footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px}
 
 /* locations */
 .loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.loc{overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:left;padding:0;font:inherit;color:inherit}
+.loc{display:block;text-decoration:none;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:left;padding:0;font:inherit;color:inherit}
 .loc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(0,0,0,.5)}
+.loc:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .loc .ph{aspect-ratio:3/2;overflow:hidden;position:relative}
 .loc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .loc:hover .ph img{transform:scale(1.04)}
-.loc .ph .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.loc .ph .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.64);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.loc .ph .cnt{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;backdrop-filter:blur(4px)}
 .loc .body{padding:14px 16px 16px}
 .loc .t{font-weight:650;font-size:15px}
+.loc .era{font-size:12px;color:var(--muted-foreground);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{all:unset;cursor:pointer;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--border);color:var(--muted-foreground);transition:.15s;white-space:nowrap}
 .chip:hover{color:var(--foreground)}
@@ -160,16 +163,7 @@ footer .linkbtn{margin-top:0;font-weight:500}
 .payline.total{border-bottom:0;font-weight:700;font-size:15px;padding-top:12px}
 .empty{padding:18px;text-align:center;color:var(--muted-foreground);font-size:13px;border-radius:10px;background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 
-/* modal + toast */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-.modal.on{display:flex}
-.modal > .card{width:min(860px,100%);max-height:92vh;overflow:auto;animation:fade .25s}
-.mgrid{display:grid;grid-template-columns:1.15fr 1fr}
-.mgrid .ph img{width:100%;height:100%;object-fit:cover;min-height:280px}
-.mgrid .info{padding:22px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
-.facts div{padding:9px 11px;border-radius:9px;background:color-mix(in srgb,var(--foreground) 4%,transparent);font-size:12px}
-.facts b{display:block;font-size:13px;color:var(--foreground);font-weight:600}
+/* toggle + toast */
 .toggle{display:inline-flex;padding:3px;border:1px solid var(--border);border-radius:9px;gap:2px}
 .toggle button{all:unset;cursor:pointer;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:600;color:var(--muted-foreground)}
 .toggle button.on{background:var(--foreground);color:var(--background)}
@@ -182,14 +176,14 @@ footer .linkbtn{margin-top:0;font-weight:500}
   .collage{height:320px}
   .steps{grid-template-columns:1fr}
   .kpis{grid-template-columns:repeat(2,1fr)}
-  .mgrid{grid-template-columns:1fr}
-  .mgrid .ph img{min-height:0;aspect-ratio:3/2}
 }
 @media(max-width:760px){.calc{grid-template-columns:1fr}.calc .out{border-left:0;border-top:1px solid var(--border)}}
 @media(max-width:520px){.brand .name{display:none}.kpi .v{font-size:22px}.protect{grid-template-columns:1fr}.collage{height:240px}}
 
 .thumbs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
-.thumbs img{width:84px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+.thumbs a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:transform .15s,border-color .15s}
+.thumbs a:hover{transform:translateY(-2px);border-color:var(--primary)}
+.thumbs img{width:84px;height:62px;object-fit:cover;display:block}
 .quiz{padding:24px;min-height:470px;display:flex;flex-direction:column;border:2px solid var(--primary);box-shadow:0 24px 48px -24px color-mix(in srgb,var(--primary) 55%,transparent)}
 .quiz.flash{animation:qflash 1s ease}
 @keyframes qflash{0%,100%{transform:none}30%{transform:scale(1.02)}}
@@ -313,14 +307,15 @@ main{position:relative;overflow-x:clip}
         <p class="lead">TV dramas, films and photographers pay Irish homeowners €60 to €450 an hour (3-hour minimum) to shoot in real homes. Answer 6 quick questions and get your estimate in under a minute.</p>
         <div class="muted" style="font-size:13px">No listing fee · 3-hour minimum · You approve every booking · You keep 90%</div>
         <div class="thumbs">
-          <img data-img="estate" src="img/estate.jpg" alt="Country house estate in Kilkenny">
-          <img data-img="georgian" src="img/georgian.jpg" alt="Georgian drawing room in Dublin">
-          <img data-img="cottage" src="img/cottage.jpg" alt="Coastal cottage in Donegal">
-          <img data-img="terrace" src="img/terrace.jpg" alt="Red-brick terrace in Dublin">
+          <a href="location.html?id=cliff_clare" title="Kilkee Sea-Cliff Glass House, Co. Clare"><img src="img/loc/cliff_clare_1.jpg" alt="Sea-cliff house in Clare"></a>
+          <a href="location.html?id=georgian" title="Merrion Square Georgian Townhouse, Dublin"><img src="img/georgian.jpg" alt="Georgian drawing room in Dublin"></a>
+          <a href="location.html?id=council_limerick" title="Garryowen 1950s Pebble-Dash Terrace, Limerick"><img src="img/loc/council_limerick_1.jpg" alt="1950s pebble-dash terrace in Limerick"></a>
+          <a href="location.html?id=student_galway" title="Bohermore Student House-Share, Galway"><img src="img/loc/student_galway_2.jpg" alt="Student living room in Galway"></a>
+          <a href="location.html?id=thatch_clare" title="Ballyvaughan Thatched Cottage, Co. Clare"><img src="img/loc/thatch_clare_1.jpg" alt="Thatched cottage in Clare"></a>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
           <button class="btn btn-primary btn-lg" id="cta-quiz">Take the free quiz →</button>
-          <button class="btn" data-go="search" id="cta-find">I'm a production: find a location</button>
+          <button class="btn" data-go="search" id="cta-find">I'm a production: browse 30 locations</button>
         </div>
       </div>
       <div class="card quiz" id="quiz" aria-live="polite"></div>
@@ -339,8 +334,8 @@ main{position:relative;overflow-x:clip}
 
   <div class="section"><div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-      <div><div class="eyebrow">Featured locations</div><h2>Homes productions are booking now.</h2></div>
-      <button class="btn" data-go="search" id="see-all">See all locations</button>
+      <div><div class="eyebrow">Scouted across Ireland</div><h2>From cliff houses and estates to student flats.</h2><div class="muted" style="font-size:14px;margin-top:4px">Every kind of Irish home gets booked — click any listing to explore every room.</div></div>
+      <button class="btn" data-go="search" id="see-all">See all 30 locations →</button>
     </div>
     <div class="loc-grid" id="featured" style="margin-top:24px"></div>
   </div></div>
@@ -356,19 +351,25 @@ main{position:relative;overflow-x:clip}
     </div>
   </div></div>
 
-  <footer><div class="wrap muted">Django: clickable prototype. All data is simulated and photos are AI-generated. · <button class="linkbtn" data-go="policies" id="foot-policies">Policies &amp; cancellations</button></div></footer>
+  <footer><div class="wrap muted">Django: clickable prototype curated with Sprout the Scout. All data is simulated and photos are AI-generated. · <button class="linkbtn" data-go="policies" id="foot-policies">Policies &amp; cancellations</button></div></footer>
 </section>
 
 <!-- ============ SEARCH ============ -->
 <section class="view" id="view-search"><div class="wrap">
   <div class="apphead">
-    <div><div class="eyebrow">For productions</div><h2>Find a location</h2><div class="muted" style="font-size:13px">Real Irish homes, ready to book. Contracts and insurance checks included.</div></div>
+    <div><div class="eyebrow">For productions · Curated by Sprout the Scout</div><h2>Find a location across Ireland</h2><div class="muted" id="searchSub" style="font-size:13px">30 Irish homes across 19 counties — cliffs, period houses, modest terraces, regular flats, student shares &amp; new builds.</div></div>
   </div>
   <div class="toolbar">
     <div class="chips" id="styleChips"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <select id="countySel" aria-label="County"><option value="">All counties</option></select>
-      <input type="text" id="q" placeholder="Search e.g. kitchen, coastal…" aria-label="Search locations">
+      <select id="countySel" aria-label="County"><option value="">All 19 counties</option></select>
+      <select id="sortSel" aria-label="Sort locations">
+        <option value="featured">Sort: Scout mix</option>
+        <option value="low">Lowest hourly rate</option>
+        <option value="high">Highest hourly rate</option>
+        <option value="crew">Largest crew capacity</option>
+      </select>
+      <input type="text" id="q" placeholder="Search cliff, student, 1970s, bedsit, Aga…" aria-label="Search locations">
     </div>
   </div>
   <div class="loc-grid" id="results" style="margin-bottom:40px"></div>
@@ -525,30 +526,11 @@ main{position:relative;overflow-x:clip}
   </div>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalCard"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="listings.js"></script>
 <script>
-const IMG = {"georgian": "img/georgian.jpg", "estate": "img/estate.jpg", "modern": "img/modern.jpg", "cottage": "img/cottage.jpg", "farmhouse": "img/farmhouse.jpg", "terrace": "img/terrace.jpg"};
 const $ = s => document.querySelector(s);
-const fmt = n => '€' + Math.round(n).toLocaleString('en-IE');
-const OWNER_FEE = 0.10, PROD_FEE = 0.15, MIN_FEE = 75, MIN_HOURS = 3;
-const ownerGets = v => v * (1 - OWNER_FEE);
-const serviceFee = v => Math.max(MIN_FEE, v * PROD_FEE);
-const djangoTake = v => v * OWNER_FEE + serviceFee(v);
-const tierOf = (v, days) => (days >= 2 || v > 2500) ? 'Large / Multi-Day' : 'Standard';
-const durTxt = (days, hrs) => days > 1 ? `${days}d × ${hrs}h (${days * hrs}h)` : `${hrs} hrs`;
-
-const LISTINGS = [
-  { id:'georgian',  name:'Merrion Georgian Drawing Room', area:'Dublin 2',    county:'Dublin',   style:'Period',  film:240, stills:110, host:'Siobhán B.', rooms:'Drawing room, dining room, 2 bedrooms, walled garden', crew:30, parking:'Council permits for 2 trucks', power:'3-phase available', tags:['Georgian','Period drama','City centre'] },
-  { id:'estate',    name:'Castlecomer Country House',     area:'Castlecomer', county:'Kilkenny', style:'Estate',  film:450, stills:200, host:'Declan R. (estate manager)', rooms:'12 period rooms, ballroom, 40-acre grounds', crew:80, parking:'Unit base for 20+ vehicles', power:'3-phase + unit base hook-up', tags:['Period','Grand','Grounds'] },
-  { id:'modern',    name:'Glencree Glass House',          area:'Enniskerry',  county:'Wicklow',  style:'Modern',  film:280, stills:130, host:'Ciara & Tom', rooms:'Open-plan living, kitchen, 4 bedrooms, woodland', crew:35, parking:'Private drive for 4 trucks', power:'3-phase available', tags:['Contemporary','Forest','40 min from Dublin'] },
-  { id:'cottage',   name:'Atlantic Cottage',              area:'Malin Head',  county:'Donegal',  style:'Coastal', film:120, stills:65,  host:'Pádraig M.', rooms:'Whole cottage + 3 acres of coastline', crew:25, parking:'Field parking for 6 vehicles', power:'Generator access', tags:['Coastal','Rural','Wild Atlantic Way'] },
-  { id:'farmhouse', name:'Ballinhassig Farmhouse',        area:'Ballinhassig',county:'Cork',     style:'Rural',   film:110, stills:60,  host:'Mairéad O.', rooms:'Farmhouse kitchen, parlour, yard, outbuildings', crew:30, parking:'Farmyard for 8 vehicles', power:'Single-phase + generator space', tags:['Rural','Period','Kitchen'] },
-  { id:'terrace',   name:'Portobello Red-Brick Terrace',  area:'Dublin 8',    county:'Dublin',   style:'Urban',   film:150, stills:75,  host:'Aoife K.', rooms:'Victorian terrace interior + street frontage', crew:20, parking:'Street permits via council', power:'Single-phase', tags:['Victorian','Street','City'] },
-];
-const L = id => LISTINGS.find(l => l.id === id);
-const rateOf = (l, kind) => kind === 'Stills' ? l.stills : l.film;
 
 let seq = 100;
 const B = (listing, production, kind, days, hrs, status, when, month) => {
@@ -557,25 +539,38 @@ const B = (listing, production, kind, days, hrs, status, when, month) => {
 };
 const BOOKINGS = [
   B('terrace','Kestrel Studio','Stills',1,4,'completed','Jan 2026',0),
+  B('council_limerick','Element North','TV drama',2,10,'completed','Jan 2026',0),
   B('modern','Kestrel Studio','Stills',1,6,'completed','Feb 2026',1),
+  B('student_galway','Corrib Indie Films','Feature film',2,8,'completed','Feb 2026',1),
   B('georgian','Harbour Lane Pictures','Feature film',3,10,'completed','Mar 2026',2),
   B('estate','Harbour Lane Pictures','TV drama',2,10,'completed','Apr 2026',3),
+  B('cliff_clare','Atlantic Light Films','Feature film',3,10,'completed','Apr 2026',3),
   B('cottage','Saltwater TV','TV drama',4,10,'completed','May 2026',4),
+  B('newbuild_kildare','Dunnes / Clover Ads','Stills',1,8,'completed','May 2026',4),
   B('georgian','Kestrel Studio','Stills',1,3,'completed','Jun 2026',5),
+  B('apt_docklands','Liffey Commercials','TV drama',1,10,'completed','Jun 2026',5),
   B('cottage','Greenroom Films','Feature film',3,10,'completed','Jul 2026',6),
+  B('thatch_clare','Burren Heritage Pics','Feature film',3,10,'completed','Jul 2026',6),
   B('modern','Northlight Productions','TV drama',2,10,'completed','Aug 2026',7),
   B('estate','Greenroom Films','Feature film',5,10,'completed','Sep 2026',8),
   B('georgian','Northlight Productions','TV drama',2,10,'completed','Oct 2026',9),
   B('farmhouse','Kestrel Studio','Stills',1,5,'completed','Oct 2026',9),
+  B('bedsit_dublin','Phibsboro Short Film','Feature film',2,8,'completed','Nov 2026',10),
   B('terrace','Saltwater TV','TV drama',2,10,'completed','Nov 2026',10),
   B('estate','Saltwater TV','TV drama',3,10,'completed','Dec 2026',11),
+  B('dalkey_villa','Vico Bay Studio','Stills',1,8,'completed','Dec 2026',11),
   B('georgian','Saltwater TV','TV drama',2,10,'confirmed','14–15 Jan 2027'),
   B('estate','Northlight Productions','Feature film',4,10,'confirmed','3–6 Feb 2027'),
+  B('cliff_clare','Harbour Lane Pictures','Feature film',3,10,'confirmed','18–20 Feb 2027'),
   B('georgian','Greenroom Films','Feature film',3,10,'requested','20–22 Feb 2027'),
   B('georgian','Kestrel Studio','Stills',1,4,'requested','28 Jan 2027'),
   B('cottage','Harbour Lane Pictures','TV drama',3,10,'requested','9–11 Mar 2027'),
   B('modern','Saltwater TV','TV drama',2,10,'requested','17–18 Feb 2027'),
+  B('student_galway','West Coast Drama','TV drama',2,8,'requested','25–26 Feb 2027'),
+  B('council_limerick','Shannon Screen','TV drama',3,10,'requested','4–6 Mar 2027'),
 ];
+loadExtraBookings().forEach(b => { if (L(b.listing) && !BOOKINGS.some(x => x.id === b.id)) BOOKINGS.push(b); });
+
 const CHECK_T = [
   ['Upload 20+ photos of every room', '+35% enquiries'],
   ['Add crew parking details', '+15% enquiries'],
@@ -589,31 +584,24 @@ LISTINGS.forEach((l, i) => CHECK[l.id] = CHECK_T.map((c, j) => ({ t:c[0], boost:
 let hostId = 'georgian', styleF = 'All', bookF = 'all';
 
 /* ---------- helpers ---------- */
-const initials = s => s.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice(0, 2).toUpperCase();
 const statusBadge = s => ({
   requested:'<span class="badge b-warn">Awaiting host</span>',
   confirmed:'<span class="badge b-pri">Confirmed</span>',
   completed:'<span class="badge b-ok">Paid out</span>',
   declined:'<span class="badge b-neutral">Declined</span>' }[s]);
-function range(start, days){
-  const s = new Date(start + 'T12:00'), e = new Date(s); e.setDate(s.getDate() + days - 1);
-  const m = d => d.toLocaleDateString('en-IE', { month:'short' });
-  if (days === 1) return `${s.getDate()} ${m(s)} ${s.getFullYear()}`;
-  if (s.getMonth() === e.getMonth()) return `${s.getDate()}–${e.getDate()} ${m(s)} ${e.getFullYear()}`;
-  return `${s.getDate()} ${m(s)} – ${e.getDate()} ${m(e)} ${e.getFullYear()}`;
-}
 function card(l){
-  return `<button class="card loc" data-loc="${l.id}" id="loc-${l.id}">
-    <div class="ph"><img src="${IMG[l.id]}" alt="${l.name}" loading="lazy"><span class="tag">${l.style}</span></div>
-    <div class="body"><div class="t">${l.name}</div><div class="muted" style="font-size:13px">${l.area}, Co. ${l.county}</div>
+  return `<a class="card loc" href="location.html?id=${encodeURIComponent(l.id)}" id="loc-${l.id}">
+    <div class="ph"><img src="${l.photos[0].src}" alt="${esc(l.name)}" loading="lazy"><span class="tag">${esc(l.style)}</span><span class="cnt">${l.photos.length} photos</span></div>
+    <div class="body"><div class="t">${esc(l.name)}</div><div class="muted" style="font-size:13px">${esc(l.area)}, Co. ${esc(l.county)}</div>
+    <div class="era">${esc(l.era)}</div>
     <div class="meta"><span><b class="num" style="font-size:16px">${fmt(l.stills)}–${fmt(l.film)}</b><span class="muted" style="font-size:12px"> / hr · min 3h</span></span><span class="muted" style="font-size:12px">Up to ${l.crew} crew</span></div></div>
-  </button>`;
+  </a>`;
 }
 
 /* ---------- website ---------- */
 function renderSite(){
-  document.querySelectorAll('[data-img]').forEach(i => i.src = IMG[i.dataset.img]);
-  $('#featured').innerHTML = ['estate', 'modern', 'cottage'].map(id => card(L(id))).join('');
+  $('#featured').innerHTML = ['cliff_clare', 'estate', 'council_limerick', 'student_galway', 'apt_docklands', 'thatch_clare'].map(id => card(L(id))).join('');
   renderQuiz();
 }
 
@@ -757,72 +745,45 @@ $('#quiz').addEventListener('submit', e => {
 });
 
 /* ---------- search ---------- */
-function renderSearch(){
-  const styles = ['All', ...new Set(LISTINGS.map(l => l.style))];
-  $('#styleChips').innerHTML = styles.map(s => `<button class="chip ${s === styleF ? 'on' : ''}" data-style="${s}">${s}</button>`).join('');
-  const county = $('#countySel').value, q = $('#q').value.trim().toLowerCase();
-  const res = LISTINGS.filter(l => (styleF === 'All' || l.style === styleF) && (!county || l.county === county) &&
-    (!q || [l.name, l.area, l.county, l.rooms, ...l.tags].join(' ').toLowerCase().includes(q)));
-  $('#results').innerHTML = res.length ? res.map(card).join('') : '<div class="empty" style="grid-column:1/-1">No locations match. Try another style or county.</div>';
-}
-$('#countySel').innerHTML += [...new Set(LISTINGS.map(l => l.county))].sort().map(c => `<option>${c}</option>`).join('');
-$('#countySel').addEventListener('change', renderSearch);
-$('#q').addEventListener('input', renderSearch);
+const SCOUT_MIX = (() => {
+  const buckets = {};
+  LISTINGS.forEach(l => (buckets[l.style] = buckets[l.style] || []).push(l));
+  const keys = Object.keys(buckets), out = [];
+  for (let i = 0; out.length < LISTINGS.length; i++){
+    for (const k of keys) if (buckets[k][i]) out.push(buckets[k][i].id);
+  }
+  return out;
+})();
 
-/* ---------- location modal / booking ---------- */
-let mState = {};
-function openLoc(id){
-  mState = { id, kind:'Feature film', days:1, hrs:3, start:'2027-02-10', prod:'' };
-  renderModal(); $('#modal').classList.add('on');
+function renderSearch(){
+  const saved = loadShortlist();
+  const counts = {};
+  LISTINGS.forEach(l => counts[l.style] = (counts[l.style] || 0) + 1);
+  const styles = ['All', ...Object.keys(counts)];
+  $('#styleChips').innerHTML = styles.map(s => {
+    const c = s === 'All' ? LISTINGS.length : counts[s];
+    return `<button class="chip ${s === styleF ? 'on' : ''}" data-style="${s}">${esc(s)} <span style="opacity:.65;font-weight:500">${c}</span></button>`;
+  }).join('') + (saved.length ? `<button class="chip ${styleF === 'Shortlist' ? 'on' : ''}" data-style="Shortlist">♥ Shortlist <span style="opacity:.75">${saved.length}</span></button>` : '');
+
+  const county = $('#countySel').value, sort = $('#sortSel').value, q = $('#q').value.trim().toLowerCase();
+  let res = LISTINGS.filter(l =>
+    (styleF === 'All' || (styleF === 'Shortlist' ? saved.includes(l.id) : l.style === styleF)) &&
+    (!county || l.county === county) &&
+    (!q || [l.name, l.area, l.county, l.province, l.style, l.era, l.rooms, l.summary, ...l.tags].join(' ').toLowerCase().includes(q))
+  );
+  if (sort === 'low') res = res.slice().sort((a, b) => a.stills - b.stills || a.film - b.film);
+  else if (sort === 'high') res = res.slice().sort((a, b) => b.film - a.film);
+  else if (sort === 'crew') res = res.slice().sort((a, b) => b.crew - a.crew);
+  else res = res.slice().sort((a, b) => SCOUT_MIX.indexOf(a.id) - SCOUT_MIX.indexOf(b.id));
+
+  const nCounties = new Set(res.map(l => l.county)).size;
+  $('#searchSub').textContent = `Showing ${res.length} of ${LISTINGS.length} scouted Irish homes across ${nCounties || 19} ${nCounties === 1 ? 'county' : 'counties'} · Click any listing to open its full multi-photo page.`;
+  $('#results').innerHTML = res.length ? res.map(card).join('') : '<div class="empty" style="grid-column:1/-1">No locations match. Try another style, county or search word.</div>';
 }
-function renderModal(){
-  const l = L(mState.id), r = rateOf(l, mState.kind), total = r * mState.days * mState.hrs;
-  const fee = serviceFee(total), tier = tierOf(total, mState.days);
-  const away = Math.round((new Date(mState.start) - new Date(new Date().toDateString())) / 864e5);
-  $('#modalCard').innerHTML = `<div class="mgrid">
-    <div class="ph"><img src="${IMG[l.id]}" alt="${l.name}"></div>
-    <div class="info">
-      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
-        <div><div class="eyebrow">${l.style} · Co. ${l.county}</div><h3 style="font-size:20px;margin-top:4px">${l.name}</h3><div class="muted" style="font-size:13px">${l.area} · Hosted by ${l.host}</div></div>
-        <button class="btn btn-sm" id="mClose" aria-label="Close">✕</button>
-      </div>
-      <div class="facts">
-        <div>Spaces<b>${l.rooms}</b></div><div>Max crew<b>${l.crew} people</b></div>
-        <div>Parking<b>${l.parking}</b></div><div>Power<b>${l.power}</b></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <div class="toggle" id="kindToggle">${['Feature film', 'TV drama', 'Stills'].map(k => `<button data-kind="${k}" class="${k === mState.kind ? 'on' : ''}">${k}</button>`).join('')}</div>
-        <span><b class="num">${fmt(r)}</b><span class="muted"> / hr · min 3h</span></span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px">
-        <div><label class="f" for="mStart">Start date</label><input type="date" id="mStart" value="${mState.start}" style="width:100%"></div>
-        <div><label class="f" for="mHrs">Hours / day (min 3)</label><select id="mHrs" style="width:100%">${[3,4,5,6,8,10,12].map(h => `<option value="${h}" ${h === mState.hrs ? 'selected' : ''}>${h} hrs${h === 3 ? ' (min)' : ''}</option>`).join('')}</select></div>
-        <div><label class="f" for="mDays">Shoot days</label><select id="mDays" style="width:100%">${[1,2,3,4,5,6,7].map(d => `<option value="${d}" ${d === mState.days ? 'selected' : ''}>${d} day${d > 1 ? 's' : ''}</option>`).join('')}</select></div>
-      </div>
-      <div style="margin-top:10px"><label class="f" for="mProd">Production company</label><input type="text" id="mProd" placeholder="e.g. Lighthouse Films" value="${mState.prod}" style="width:100%"></div>
-      <div style="margin-top:14px">
-        <div class="payline"><span class="muted">Location fee · ${fmt(r)}/hr × ${durTxt(mState.days, mState.hrs)} · ${range(mState.start, mState.days)}</span><span class="num">${fmt(total)}</span></div>
-        <div class="payline"><span class="muted">Django service fee (15%, min €75)</span><span class="num">${fmt(fee)}</span></div>
-        <div class="payline"><span class="muted">Contract, insurance check &amp; on-set host</span><span>Included</span></div>
-        <div class="payline total"><span>Total you pay</span><span class="num">${fmt(total + fee)}</span></div>
-      </div>
-      <div class="qnote">
-        <div><span class="badge ${tier === 'Standard' ? 'b-ok' : 'b-pri'}">${tier} shoot</span> <span class="muted">cancellation rules apply</span></div>
-        <div class="muted" style="margin-top:6px">${away > 7 ? 'Free 48-hour cooling-off: we only place a hold on your card and charge it at hour 48. Cancel before then and you pay €0.' : 'Your shoot is within 7 days, so your card is charged as soon as the host accepts.'}</div>
-        <button class="linkbtn" data-go="policies" id="mPolicy">See the full cancellation policy →</button>
-      </div>
-      <button class="btn btn-primary" style="width:100%;margin-top:12px" id="mBook">Request booking</button>
-      <div class="muted" style="font-size:12px;margin-top:8px;text-align:center">Nothing is charged until the host accepts.</div>
-    </div></div>`;
-}
-document.addEventListener('input', e => {
-  if (e.target.id === 'mStart'){ mState.start = e.target.value || mState.start; renderModalKeep(); }
-  if (e.target.id === 'mHrs'){ mState.hrs = Math.max(MIN_HOURS, +e.target.value); renderModalKeep(); }
-  if (e.target.id === 'mDays'){ mState.days = +e.target.value; renderModalKeep(); }
-  if (e.target.id === 'mProd'){ mState.prod = e.target.value; }
-});
-function renderModalKeep(){ const f = document.activeElement && document.activeElement.id; renderModal(); if (f && $('#' + f)) $('#' + f).focus(); }
-function closeModal(){ $('#modal').classList.remove('on'); }
+$('#countySel').innerHTML += [...new Set(LISTINGS.map(l => l.county))].sort().map(c => `<option value="${c}">Co. ${c}</option>`).join('');
+$('#countySel').addEventListener('change', renderSearch);
+$('#sortSel').addEventListener('change', renderSearch);
+$('#q').addEventListener('input', renderSearch);
 
 /* ---------- host dashboard ---------- */
 function renderHost(){
@@ -960,37 +921,36 @@ document.addEventListener('click', e => {
   renderPolicies();
 });
 /* ---------- navigation & events ---------- */
-function go(v){
+const VIEWS = { site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:() => { renderPolicies(); if (window.playPolicyMascot) window.playPolicyMascot(); } };
+function go(v, keepHash){
+  if (!VIEWS[v]) v = 'site';
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-' + v));
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  if (!keepHash && history.replaceState) history.replaceState(null, '', v === 'site' ? location.pathname : '#' + v);
   window.scrollTo({ top:0 });
-  ({ site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:() => { renderPolicies(); if (window.playPolicyMascot) window.playPolicyMascot(); } })[v]();
+  VIEWS[v]();
   if (window.resetFilmClimber) window.resetFilmClimber();
 }
 let toastT;
 function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800); }
 
+function syncExtraStatus(id, status){
+  const list = loadExtraBookings();
+  const hit = list.find(x => x.id === id);
+  if (hit){ hit.status = status; try { localStorage.setItem(EXTRA_BOOKINGS_KEY, JSON.stringify(list)); } catch(_){} }
+}
+
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-go],[data-loc],[data-style],[data-kind],[data-accept],[data-decline],[data-check],[data-bf],#mClose,#mBook');
-  if (e.target.id === 'modal') return closeModal();
+  const el = e.target.closest('[data-go],[data-style],[data-accept],[data-decline],[data-check],[data-bf]');
   if (!el) return;
-  if (el.dataset.go){ closeModal(); go(el.dataset.go); }
-  else if (el.dataset.loc) openLoc(el.dataset.loc);
+  if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.style){ styleF = el.dataset.style; renderSearch(); }
-  else if (el.dataset.kind){ mState.kind = el.dataset.kind; renderModal(); }
-  else if (el.id === 'mClose') closeModal();
-  else if (el.id === 'mBook'){
-    const prod = mState.prod.trim() || 'Lighthouse Films';
-    const b = B(mState.id, prod, mState.kind, mState.days, mState.hrs, 'requested', range(mState.start, mState.days));
-    BOOKINGS.push(b); closeModal();
-    toast(`Request sent to ${L(mState.id).host}. Hosts usually reply within 24 hours.`);
-  }
   else if (el.dataset.accept){
-    const b = BOOKINGS.find(x => x.id === +el.dataset.accept); b.status = 'confirmed'; renderHost();
+    const b = BOOKINGS.find(x => x.id === +el.dataset.accept); b.status = 'confirmed'; syncExtraStatus(b.id, 'confirmed'); renderHost();
     toast(`Booking confirmed: ${fmt(ownerGets(b.value))} will be sent the morning after the shoot`);
   }
   else if (el.dataset.decline){
-    const b = BOOKINGS.find(x => x.id === +el.dataset.decline); b.status = 'declined'; renderHost();
+    const b = BOOKINGS.find(x => x.id === +el.dataset.decline); b.status = 'declined'; syncExtraStatus(b.id, 'declined'); renderHost();
     toast(`Declined. ${b.production} has been notified.`);
   }
   else if (el.dataset.check !== undefined){
@@ -1004,11 +964,20 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.check !== undefined){ e.preventDefault(); e.target.click(); }
 });
 
-renderSite();
+(function initRoute(){
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('host') && L(qp.get('host'))) hostId = qp.get('host');
+  const h = (location.hash || '').replace(/^#/, '');
+  if (h && VIEWS[h]) go(h, true);
+  else renderSite();
+})();
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').replace(/^#/, '');
+  if (VIEWS[h]) go(h, true);
+});
 
 /* ---------- mascot: crank 4 turns, then stop ---------- */
 (function(){

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location Details — Django Ireland</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="description" content="Detailed Irish film, TV and photo shoot location dossier on Django — photos of every room, crew parking, power, sound notes and hourly booking rates.">
+<style>
+:root{color-scheme:light;--background:#FAF7F2;--foreground:#1E1A16;--card:#FFFFFF;--border:#E6DFD4;--muted-foreground:#6E655B;--primary:#D9480F;--primary-foreground:#FFFFFF;--success:#2B8A3E;--warning:#D97706;--error:#C92A2A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.18;letter-spacing:-.02em}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted-foreground)}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.up{color:var(--success)}
+
+/* Header (matches index.html) */
+.topbar{position:sticky;top:0;z-index:25;background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:9px;font-weight:700;flex:none}
+.brand .name{font-size:22px;letter-spacing:-.02em}
+.brand:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:6px}
+.seg{display:flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--card);overflow-x:auto;margin-left:auto;min-width:0}
+.seg a{text-decoration:none;cursor:pointer;padding:6px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted-foreground);white-space:nowrap;transition:background .15s,color .15s}
+.seg a:hover{color:var(--foreground)}
+.seg a.on{background:var(--primary);color:var(--primary-foreground)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 0 color-mix(in srgb,var(--foreground) 4%,transparent),0 12px 32px -20px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--border);background:var(--card);color:var(--foreground);padding:9px 15px;border-radius:10px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;transition:transform .12s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--foreground) 5%,var(--card))}
+.btn:active{transform:none}
+.btn-primary{background:var(--primary);border-color:transparent;color:var(--primary-foreground);box-shadow:0 6px 16px -8px var(--primary)}
+.btn-primary:hover{background:color-mix(in srgb,var(--primary) 88%,var(--foreground))}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.saved{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--card))}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
+.b-pri{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+.b-neutral{background:color-mix(in srgb,var(--foreground) 7%,transparent);color:var(--muted-foreground)}
+select,input[type=text],input[type=date],textarea{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:100%}
+textarea{resize:vertical;min-height:64px}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--muted-foreground);margin-bottom:5px}
+
+/* Breadcrumb & Header */
+.crumbbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 14px}
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted-foreground)}
+.crumbs a{text-decoration:none;font-weight:600;color:var(--foreground)}
+.crumbs a:hover{color:var(--primary)}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.loc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.loc-head h1{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.03em;margin-top:6px}
+.loc-sub{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:14px;color:var(--muted-foreground)}
+.loc-sub b{color:var(--foreground)}
+.price-pill{text-align:right}
+.price-pill .big{font-size:26px;font-weight:750;letter-spacing:-.02em}
+
+/* Multi-Photo Bento Gallery */
+.gallery{position:relative;display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:225px 225px;gap:10px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--card)}
+.g-item{all:unset;position:relative;overflow:hidden;cursor:pointer;display:block;background:#e9e3d8}
+.g-item:first-child{grid-row:1 / span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.g-item:hover img{transform:scale(1.035)}
+.g-item:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.g-lbl{position:absolute;left:12px;bottom:12px;background:rgba(20,17,14,.72);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
+.g-all{position:absolute;right:14px;bottom:14px;z-index:3;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
+
+/* Quick stats strip */
+.stat-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.stat-box{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.stat-box .k{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
+.stat-box .v{font-size:14.5px;font-weight:700;margin-top:3px}
+
+/* Main two-column layout */
+.detail-grid{display:grid;grid-template-columns:1.48fr 1fr;gap:26px;align-items:start;margin-top:26px}
+.dossier{display:grid;gap:22px}
+.block{padding:22px 24px}
+.block h2{font-size:19px;margin-bottom:10px}
+.summary-p{font-size:15.5px;line-height:1.65;color:var(--foreground)}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag-pill{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary)}
+
+/* Room-by-room photo & dimension breakdown */
+.room-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.room-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--background);display:flex;flex-direction:column}
+.room-card .r-ph{all:unset;cursor:pointer;display:block;aspect-ratio:3/2;overflow:hidden;position:relative}
+.room-card .r-ph img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.room-card .r-ph:hover img{transform:scale(1.04)}
+.room-card .r-ph span{position:absolute;top:9px;right:9px;background:rgba(20,17,14,.68);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.room-card .r-b{padding:11px 13px;font-size:13px}
+.room-card .r-t{font-weight:700;font-size:14px;margin-bottom:3px}
+
+/* Specs table */
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.spec{padding:12px 14px;border-radius:11px;background:var(--background);border:1px solid var(--border)}
+.spec .sk{font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-foreground)}
+.spec .sv{font-size:13.5px;font-weight:600;margin-top:3px;line-height:1.45}
+
+/* Rules list */
+.rule-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.rule-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.8px;line-height:1.5;padding:10px 12px;border-radius:10px;background:var(--background);border:1px solid var(--border)}
+.rule-list li i{font-style:normal;font-weight:700;color:var(--primary);flex:none}
+
+/* Host card */
+.host-row{display:flex;gap:14px;align-items:center}
+.host-av{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:750;font-size:18px;flex:none;background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)}
+.trust-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.trust-mini div{padding:9px 11px;border-radius:10px;background:var(--background);border:1px solid var(--border);font-size:12.5px}
+.trust-mini b{display:block;color:var(--foreground);margin-bottom:2px}
+.trust-mini b::before{content:"✓ ";color:var(--success)}
+
+/* Sticky Booking Card */
+.book-card{position:sticky;top:82px;padding:22px}
+.toggle{display:flex;padding:3px;border:1px solid var(--border);border-radius:10px;gap:2px;background:var(--background)}
+.toggle button{all:unset;flex:1;text-align:center;cursor:pointer;padding:6px 10px;border-radius:7px;font-size:12.5px;font-weight:650;color:var(--muted-foreground);transition:.15s}
+.toggle button.on{background:var(--foreground);color:var(--background)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.paybox{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--background);border:1px solid var(--border)}
+.payline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px;border-bottom:1px dashed var(--border)}
+.payline:last-child{border-bottom:0}
+.payline.total{font-weight:750;font-size:15.5px;padding-top:10px;border-bottom:0}
+.qnote{margin-top:12px;padding:11px 13px;border:1px solid var(--border);border-radius:11px;background:color-mix(in srgb,var(--primary) 6%,var(--card));font-size:12.5px}
+.linkbtn{all:unset;cursor:pointer;color:var(--primary);font-size:12.5px;font-weight:650;text-decoration:underline}
+
+/* Related locations */
+.more-sec{margin:46px 0 44px;padding-top:34px;border-top:1px solid var(--border)}
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.loc{display:block;text-decoration:none;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:left;padding:0;color:inherit}
+.loc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(0,0,0,.5)}
+.loc .ph{aspect-ratio:3/2;overflow:hidden;position:relative}
+.loc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.loc:hover .ph img{transform:scale(1.04)}
+.loc .ph .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.64);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.loc .ph .cnt{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.loc .body{padding:14px 16px 16px}
+.loc .t{font-weight:650;font-size:15px}
+.loc .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+
+/* Fullscreen Photo Lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(16,14,12,.94);color:#FAF7F2;display:none;flex-direction:column;justify-content:space-between;padding:18px 22px}
+.lb.on{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:12px 0}
+.lb-stage img{max-width:min(1080px,90vw);max-height:68vh;width:auto;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.65);object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(30,26,22,.75);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lb-nav:hover{background:var(--primary);border-color:var(--primary)}
+.lb-prev{left:8px}
+.lb-next{right:8px}
+.lb-cap{text-align:center;max-width:760px;margin:0 auto 10px;font-size:14px;color:#dfd8cd}
+.lb-cap b{color:#fff}
+.lb-strip{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding-bottom:4px}
+.lb-th{all:unset;cursor:pointer;width:82px;height:55px;border-radius:8px;overflow:hidden;opacity:.48;border:2px solid transparent;flex:none;transition:.15s}
+.lb-th.on,.lb-th:hover{opacity:1;border-color:var(--primary)}
+.lb-th img{width:100%;height:100%;object-fit:cover}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,16px);opacity:0;background:var(--foreground);color:var(--background);padding:10px 16px;border-radius:10px;font-weight:600;font-size:13px;transition:.25s;z-index:90;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--border);padding:24px 0;font-size:13px}
+
+/* Film rail mascot (consistent across Django) */
+main{position:relative;overflow-x:clip}
+@media(min-width:980px) and (max-width:1430px){main{padding-right:118px}}
+.film-rail{position:fixed;top:68px;bottom:14px;right:14px;width:132px;pointer-events:none;z-index:15}
+.film-strip{position:absolute;top:20px;bottom:6px;left:50%;width:15.2%;transform:translateX(-50%);background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36' viewBox='0 0 28 36'%3E%3Crect width='28' height='36' fill='%23161412'/%3E%3Crect x='5.8' y='3' width='16.4' height='30' rx='2' fill='%23F7F3E8'/%3E%3Crect x='7.8' y='5.5' width='4.2' height='1.8' rx='0.6' fill='%23D9480F'/%3E%3Crect x='1.4' y='2' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='1.4' y='11' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='1.4' y='20' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='1.4' y='29' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='2' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='11' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='20' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3Crect x='23.6' y='29' width='3' height='4.4' rx='0.8' fill='%23FAF7F2'/%3E%3C/svg%3E") center top/100% auto repeat-y;z-index:2}
+.film-reel{position:absolute;top:0;left:50%;width:34px;height:34px;margin-left:-17px;z-index:4;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='20.5' fill='%23161412'/%3E%3Ccircle cx='22' cy='22' r='17' fill='none' stroke='%23FAF7F2' stroke-width='2.2'/%3E%3Ccircle cx='22' cy='11.2' r='4.3' fill='%23FAF7F2'/%3E%3Ccircle cx='31.4' cy='27.4' r='4.3' fill='%23FAF7F2'/%3E%3Ccircle cx='12.6' cy='27.4' r='4.3' fill='%23FAF7F2'/%3E%3Ccircle cx='22' cy='22' r='5.2' fill='%23D9480F' stroke='%23FAF7F2' stroke-width='1.8'/%3E%3Ccircle cx='22' cy='22' r='1.7' fill='%23161412'/%3E%3C/svg%3E") center/contain no-repeat;will-change:transform}
+.film-floor{position:absolute;bottom:0;left:14%;right:6%;height:6px;background:#161412;border-radius:99px;z-index:2}
+.film-floor::after{content:"";position:absolute;left:24%;width:24%;top:1px;bottom:1px;background:#D9480F;border-radius:99px}
+.film-dog-back,.film-dog-front{position:absolute;top:16px;left:0;width:100%;aspect-ratio:1}
+.film-dog-back{z-index:1}
+.film-dog-front{z-index:3}
+.film-dog-back img,.film-dog-front img{position:absolute;inset:0;width:100%;height:100%;display:block;visibility:hidden}
+.film-dog-back img.on,.film-dog-front img.on{visibility:visible}
+@media(max-width:1149px){.film-rail{right:4px;width:114px}.film-reel{width:30px;height:30px;margin-left:-15px}}
+@media(max-width:979px){
+  .film-rail{display:none}
+  .detail-grid{grid-template-columns:1fr}
+  .book-card{position:static}
+  .stat-strip{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:240px 150px 150px}
+  .g-item:first-child{grid-column:1 / -1;grid-row:1}
+  .room-cards,.specs-grid,.trust-mini{grid-template-columns:1fr}
+  .price-pill{text-align:left}
+}
+@media(max-width:520px){
+  .stat-strip{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html" id="brand-home" aria-label="Django homepage">
+    <span class="name">Django</span>
+  </a>
+  <nav class="seg" aria-label="Site navigation">
+    <a href="index.html#site" id="nav-site">Website</a>
+    <a href="index.html#search" class="on" id="nav-search">Find a location</a>
+    <a href="index.html#host" id="nav-host">Host dashboard</a>
+    <a href="index.html#console" id="nav-console">Your console</a>
+    <a href="index.html#policies" id="nav-policies">Policies</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="wrap" id="pageRoot"></div>
+
+  <footer><div class="wrap muted">Django location dossier · Example Irish showcase curated by Sprout the Scout (AI-visualised reference homes; hourly rates follow Django's 90% homeowner / +15% production policy). · <a href="index.html#policies" style="color:var(--primary);font-weight:600">Policies &amp; cancellations</a></div></footer>
+
+  <div class="film-rail" id="film-rail" aria-hidden="true">
+    <div class="film-reel" id="film-reel"></div>
+    <div class="film-dog-back" id="film-dog-back">
+      <img id="fd-s7" src="img/film_s7.webp" alt="" width="396" height="396">
+      <img id="fd-s8" src="img/film_s8.webp" alt="" width="396" height="396">
+      <img id="fd-s9" src="img/film_s9.webp" alt="" width="396" height="396">
+    </div>
+    <div class="film-strip" id="film-strip"></div>
+    <div class="film-floor" id="film-floor"></div>
+    <div class="film-dog-front" id="film-dog-front">
+      <img id="fd-c1" class="on" src="img/film_climb_1.webp" alt="" width="396" height="396">
+      <img id="fd-c2" src="img/film_climb_2.webp" alt="" width="396" height="396">
+      <img id="fd-s0" src="img/film_s0.webp" alt="" width="396" height="396">
+      <img id="fd-s1" src="img/film_s1.webp" alt="" width="396" height="396">
+      <img id="fd-s2" src="img/film_s2.webp" alt="" width="396" height="396">
+      <img id="fd-s3" src="img/film_s3.webp" alt="" width="396" height="396">
+      <img id="fd-s4" src="img/film_s4.webp" alt="" width="396" height="396">
+      <img id="fd-s5" src="img/film_s5.webp" alt="" width="396" height="396">
+      <img id="fd-s6" src="img/film_s6.webp" alt="" width="396" height="396">
+      <img id="fd-jump" src="img/film_jump.webp" alt="" width="396" height="396">
+      <img id="fd-land" src="img/film_thumbsup.webp" alt="" width="396" height="396">
+    </div>
+  </div>
+</main>
+
+<!-- Full-screen photo viewer -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery viewer">
+  <div class="lb-top">
+    <div><b id="lbTitle"></b> <span class="muted" id="lbCount" style="color:#b8b0a4;margin-left:8px"></span></div>
+    <button class="btn btn-sm" id="lbClose" type="button">Close ✕</button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div>
+    <div class="lb-cap" id="lbCap"></div>
+    <div class="lb-strip" id="lbStrip"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="listings.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const locId = params.get('id') || 'cliff_clare';
+const loc = L(locId) || LISTINGS[0];
+const idx = LISTINGS.indexOf(loc);
+const prevLoc = LISTINGS[(idx - 1 + LISTINGS.length) % LISTINGS.length];
+const nextLoc = LISTINGS[(idx + 1) % LISTINGS.length];
+
+document.title = `${loc.name} (${loc.area}, Co. ${loc.county}) — Django Locations`;
+
+const state = {
+  kind: 'Feature film',
+  start: '2027-02-16',
+  hrs: 8,
+  days: 1,
+  prepHrs: 0,
+  crew: Math.min(18, loc.crew),
+  prod: '',
+  notes: '',
+  submitted: null
+};
+
+let toastT;
+function toast(m){
+  const t = $('#toast'); t.textContent = m; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2800);
+}
+const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice(0, 2).toUpperCase();
+function rangeTxt(start, days){
+  const s = new Date(start + 'T12:00'), e = new Date(s); e.setDate(s.getDate() + days - 1);
+  const m = d => d.toLocaleDateString('en-IE', { month:'short' });
+  if (days === 1) return `${s.getDate()} ${m(s)} ${s.getFullYear()}`;
+  if (s.getMonth() === e.getMonth()) return `${s.getDate()}–${e.getDate()} ${m(s)} ${e.getFullYear()}`;
+  return `${s.getDate()} ${m(s)} – ${e.getDate()} ${m(e)} ${e.getFullYear()}`;
+}
+function relCard(l){
+  return `<a class="card loc" href="location.html?id=${encodeURIComponent(l.id)}" id="rel-${l.id}">
+    <div class="ph">
+      <img src="${l.photos[0].src}" alt="${esc(l.name)}" loading="lazy">
+      <span class="tag">${esc(l.style)}</span>
+      <span class="cnt">${l.photos.length} photos</span>
+    </div>
+    <div class="body">
+      <div class="t">${esc(l.name)}</div>
+      <div class="muted" style="font-size:13px">${esc(l.area)}, Co. ${esc(l.county)}</div>
+      <div class="meta">
+        <span><b class="num" style="font-size:16px">${fmt(l.stills)}–${fmt(l.film)}</b><span class="muted" style="font-size:12px"> / hr · min 3h</span></span>
+        <span class="muted" style="font-size:12px">Up to ${l.crew} crew</span>
+      </div>
+    </div>
+  </a>`;
+}
+
+function renderPage(){
+  const isSaved = loadShortlist().includes(loc.id);
+  const bento = loc.photos.slice(0, 5);
+  // Ensure 5 slots look balanced: if 4 photos, top-right spans 2 cols; if 5 photos, 1 big + 2x2 right grid
+  const fourGrid = loc.photos.length === 4;
+  const related = LISTINGS.filter(x => x.id !== loc.id)
+    .sort((a, b) => ((b.style === loc.style) * 3 + (b.province === loc.province)) - ((a.style === loc.style) * 3 + (a.province === loc.province)))
+    .slice(0, 4);
+
+  $('#pageRoot').innerHTML = `
+    <div class="crumbbar">
+      <div class="crumbs">
+        <a href="index.html#search" id="back-all">← All ${LISTINGS.length} Irish locations</a>
+        <span>·</span>
+        <span>${esc(loc.province)}</span>
+        <span>·</span>
+        <span>Co. ${esc(loc.county)}</span>
+        <span>·</span>
+        <span class="badge b-pri">${esc(loc.style)}</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-sm" href="location.html?id=${encodeURIComponent(prevLoc.id)}" title="${esc(prevLoc.name)}" id="prev-loc">‹ Prev home</a>
+        <a class="btn btn-sm" href="location.html?id=${encodeURIComponent(nextLoc.id)}" title="${esc(nextLoc.name)}" id="next-loc">Next home ›</a>
+        <button class="btn btn-sm ${isSaved ? 'saved' : ''}" type="button" id="btnShortlist">${isSaved ? '♥ Shortlisted' : '♡ Save to shortlist'}</button>
+        <button class="btn btn-sm" type="button" id="btnShare">Copy scout link</button>
+      </div>
+    </div>
+
+    <div class="loc-head">
+      <div>
+        <div class="eyebrow">${esc(loc.era)} · Location ID #IE-${String(idx + 1).padStart(2, '0')}</div>
+        <h1>${esc(loc.name)}</h1>
+        <div class="loc-sub">
+          <span>📍 <b>${esc(loc.area)}, Co. ${esc(loc.county)}</b></span>
+          <span>·</span>
+          <span>🎬 <b>${esc(loc.nearby)}</b></span>
+          <span>·</span>
+          <span>👤 Hosted by <b>${esc(loc.host)}</b></span>
+        </div>
+      </div>
+      <div class="price-pill">
+        <div class="num big">${fmt(loc.stills)}–${fmt(loc.film)} <span class="muted" style="font-size:14px;font-weight:500">/ hr</span></div>
+        <div class="muted" style="font-size:12.5px">3-hour minimum · Stills ${fmt(loc.stills)}/hr · Film/TV ${fmt(loc.film)}/hr</div>
+      </div>
+    </div>
+
+    <div class="gallery" style="${fourGrid ? 'grid-template-columns:1.35fr 1fr 1fr' : ''}">
+      ${bento.map((p, i) => {
+        const spanStyle = (fourGrid && i === 1) ? 'grid-column:2 / span 2' : '';
+        return `<button class="g-item" type="button" data-photo="${i}" style="${spanStyle}" aria-label="Open photo ${i + 1}: ${esc(p.label)}">
+          <img src="${p.src}" alt="${esc(loc.name)} — ${esc(p.label)}" ${i === 0 ? '' : 'loading="lazy"'}>
+          <span class="g-lbl">${esc(p.label)}</span>
+        </button>`;
+      }).join('')}
+      <button class="btn g-all" type="button" data-photo="0" id="btnAllPhotos">View all ${loc.photos.length} photos</button>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-box"><div class="k">Floor area</div><div class="v num">${loc.sqm} m²</div></div>
+      <div class="stat-box"><div class="k">Bedrooms</div><div class="v num">${loc.beds} ${loc.beds === 1 ? 'bed' : 'beds'}</div></div>
+      <div class="stat-box"><div class="k">Ceilings</div><div class="v">${esc(loc.ceilings.split('·')[0].trim())}</div></div>
+      <div class="stat-box"><div class="k">Max crew</div><div class="v num">Up to ${loc.crew}</div></div>
+      <div class="stat-box"><div class="k">Power</div><div class="v">${loc.power.includes('3-phase') ? '3-phase on site' : (loc.power.includes('Off-grid') ? 'Generator pad' : 'Single-phase')}</div></div>
+      <div class="stat-box"><div class="k">Shoot window</div><div class="v">8am – 7pm</div></div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="dossier">
+        <!-- Scout overview -->
+        <section class="card block">
+          <div class="eyebrow">Sprout the Scout's notes</div>
+          <h2 style="margin-top:4px">Why productions shoot here</h2>
+          <p class="summary-p">${esc(loc.summary)}</p>
+          <div class="tag-row">${loc.tags.map(t => `<span class="tag-pill">${esc(t)}</span>`).join('')}</div>
+        </section>
+
+        <!-- Every photographed space -->
+        <section class="card block">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+            <div>
+              <div class="eyebrow">Photographed spaces</div>
+              <h2 style="margin-top:4px">Every angle of ${esc(loc.name)}</h2>
+            </div>
+            <button class="linkbtn" type="button" data-photo="0">Open full-screen contact sheet →</button>
+          </div>
+          <div class="room-cards">
+            ${loc.photos.map((p, i) => {
+              const rs = loc.roomSpecs && loc.roomSpecs[i];
+              return `<div class="room-card">
+                <button class="r-ph" type="button" data-photo="${i}">
+                  <img src="${p.src}" alt="${esc(p.label)}" loading="lazy">
+                  <span>Photo ${i + 1} of ${loc.photos.length}${rs ? ' · ' + esc(rs[1]) : ''}</span>
+                </button>
+                <div class="r-b">
+                  <div class="r-t">${esc(p.label)}</div>
+                  <div class="muted">${esc(p.caption)}</div>
+                  ${rs ? `<div style="margin-top:6px;font-size:12px;color:var(--foreground)"><b>Camera note:</b> ${esc(rs[2])}</div>` : ''}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Technical crew specs -->
+        <section class="card block">
+          <div class="eyebrow">Technical recce sheet</div>
+          <h2 style="margin-top:4px">Crew, power, sound &amp; load-in</h2>
+          <div class="specs-grid">
+            <div class="spec"><div class="sk">Shootable spaces</div><div class="sv">${esc(loc.rooms)}</div></div>
+            <div class="spec"><div class="sk">Ceiling heights</div><div class="sv">${esc(loc.ceilings)}</div></div>
+            <div class="spec"><div class="sk">Parking &amp; unit base</div><div class="sv">${esc(loc.parking)}</div></div>
+            <div class="spec"><div class="sk">Electrical power</div><div class="sv">${esc(loc.power)}</div></div>
+            <div class="spec"><div class="sk">Load-in &amp; access</div><div class="sv">${esc(loc.access)}</div></div>
+            <div class="spec"><div class="sk">Sound profile</div><div class="sv">${esc(loc.sound)}</div></div>
+            <div class="spec"><div class="sk">Natural light &amp; aspect</div><div class="sv">${esc(loc.light)}</div></div>
+            <div class="spec"><div class="sk">Studio &amp; hub distance</div><div class="sv">${esc(loc.nearby)}</div></div>
+          </div>
+        </section>
+
+        <!-- House rules & Policy Jack shoot terms -->
+        <section class="card block">
+          <div class="eyebrow">House rules &amp; rates</div>
+          <h2 style="margin-top:4px">What to know before calling action</h2>
+          <ul class="rule-list">
+            <li><i>01</i><span><b>3-hour minimum, 8:00 AM – 7:00 PM daytime window:</b> hours count from first crew arrival to final wrap walkthrough. Early calls before 8am or night shoots past 7pm need homeowner sign-off upfront.</span></li>
+            <li><i>02</i><span><b>Prep &amp; strike at 50% hourly rate:</b> set-up, pre-light and pack-down hours cost half the standard hourly rate (3-hour minimum, no filming).</span></li>
+            <li><i>03</i><span><b>Overtime at 1.5× hourly rate:</b> 15-minute wrap grace period included, then billed in fair 30-minute blocks.</span></li>
+            ${(loc.rules || []).map((r, i) => `<li><i>0${i + 4}</i><span>${esc(r)}</span></li>`).join('')}
+          </ul>
+        </section>
+
+        <!-- Homeowner & protection -->
+        <section class="card block">
+          <div class="host-row">
+            <div class="host-av">${esc(initials(loc.host))}</div>
+            <div>
+              <div class="eyebrow">Homeowner host</div>
+              <h2 style="margin:2px 0">${esc(loc.host)}</h2>
+              <div class="muted" style="font-size:13px">${esc(loc.hostRole)} · <span class="up" style="font-weight:600">${esc(loc.responseTime)}</span></div>
+            </div>
+          </div>
+          <div class="trust-mini">
+            <div><b>Public liability checked</b>Django verifies every production's insurance certificate before the shoot date.</div>
+            <div><b>${fmt(loc.deposit)} damage deposit</b>Held separately by Django and released within 48h after post-wrap check.</div>
+            <div><b>Standard Location Agreement</b>Plain-English Irish shoot contract covering rooms, hours and restoration.</div>
+            <div><b>Homeowner keeps 90%</b>Payout is sent the morning after your shoot wraps. Street number stays private until confirmed.</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Booking Calculator -->
+      <aside class="card book-card" id="bookAside"></aside>
+    </div>
+
+    <section class="more-sec">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="eyebrow">Keep scouting across Ireland</div>
+          <h2 style="font-size:24px;margin-top:4px">Similar &amp; nearby locations</h2>
+        </div>
+        <a class="btn" href="index.html#search">Browse all ${LISTINGS.length} locations →</a>
+      </div>
+      <div class="loc-grid">${related.map(relCard).join('')}</div>
+    </section>
+  `;
+  renderBookingBox();
+}
+
+function renderBookingBox(){
+  const box = $('#bookAside');
+  const r = rateOf(loc, state.kind);
+  const filmTotal = r * state.days * state.hrs;
+  const prepTotal = state.prepHrs ? (r * 0.5 * state.prepHrs) : 0;
+  const locFee = filmTotal + prepTotal;
+  const fee = serviceFee(locFee);
+  const tier = tierOf(locFee, state.days);
+  const away = Math.round((new Date(state.start) - new Date(new Date().toDateString())) / 864e5);
+
+  if (state.submitted){
+    const b = state.submitted;
+    box.innerHTML = `
+      <div class="badge b-ok">✓ Booking request sent</div>
+      <h3 style="font-size:20px;margin-top:10px">Enquiry #DJ-${b.id} is with ${esc(loc.host)}</h3>
+      <p class="muted" style="margin-top:6px;font-size:13.5px">${esc(loc.responseTime)}. Nothing is charged until the homeowner approves your shoot dates and crew size.</p>
+      <div class="paybox">
+        <div class="payline"><span class="muted">Production</span><b>${esc(b.production)}</b></div>
+        <div class="payline"><span class="muted">Shoot type &amp; dates</span><span>${esc(b.kind)} · ${esc(b.when)}</span></div>
+        <div class="payline"><span class="muted">Booked hours</span><span class="num">${esc(durTxt(b.days, b.hrs))}${state.prepHrs ? ` + ${state.prepHrs}h prep` : ''}</span></div>
+        <div class="payline"><span class="muted">Location fee + 15% Django fee</span><span class="num"><b>${fmt(b.value + serviceFee(b.value))}</b></span></div>
+        <div class="payline"><span class="muted">Homeowner receives (90%)</span><span class="num up"><b>${fmt(ownerGets(b.value))}</b></span></div>
+      </div>
+      <div style="display:grid;gap:8px;margin-top:14px">
+        <a class="btn btn-primary" href="index.html?host=${encodeURIComponent(loc.id)}#host" id="viewInHost">Preview in Host Dashboard →</a>
+        <button class="btn" type="button" id="resetBook">Price another shoot date</button>
+      </div>
+    `;
+    return;
+  }
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+      <div><span class="num" style="font-size:26px;font-weight:750">${fmt(r)}</span> <span class="muted">/ hour</span></div>
+      <span class="badge b-neutral">Min 3 hrs</span>
+    </div>
+    <div class="muted" style="font-size:12.5px;margin:4px 0 12px">Overtime ${fmt(r * 1.5)}/hr (1.5×) · Prep/strike ${fmt(r * 0.5)}/hr (50%)</div>
+
+    <div class="toggle" id="kindToggle" role="tablist" aria-label="Production type">
+      ${['Feature film', 'TV drama', 'Stills'].map(k => `<button type="button" data-kind="${k}" class="${k === state.kind ? 'on' : ''}">${k}</button>`).join('')}
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label class="f" for="bStart">Shoot start date</label>
+        <input type="date" id="bStart" value="${state.start}">
+      </div>
+      <div>
+        <label class="f" for="bDays">Shoot days</label>
+        <select id="bDays">${[1,2,3,4,5,6,7].map(d => `<option value="${d}" ${d === state.days ? 'selected' : ''}>${d} day${d > 1 ? 's' : ''}</option>`).join('')}</select>
+      </div>
+      <div>
+        <label class="f" for="bHrs">Filming hrs / day</label>
+        <select id="bHrs">${[3,4,5,6,8,10,12].map(h => `<option value="${h}" ${h === state.hrs ? 'selected' : ''}>${h} hrs${h === 3 ? ' (min)' : (h === 10 ? ' (full day)' : '')}</option>`).join('')}</select>
+      </div>
+      <div>
+        <label class="f" for="bPrep">Prep / strike (50%)</label>
+        <select id="bPrep">${[[0,'None'],[3,'3 hrs (+50% rate)'],[5,'5 hrs (+50% rate)'],[8,'8 hrs (+50% rate)']].map(([h, lbl]) => `<option value="${h}" ${h === state.prepHrs ? 'selected' : ''}>${lbl}</option>`).join('')}</select>
+      </div>
+    </div>
+
+    <div class="form-grid" style="margin-top:10px">
+      <div>
+        <label class="f" for="bCrew">Crew &amp; cast on site</label>
+        <select id="bCrew">${[5,10,15,20,25,30,40,60,80].filter(n => n <= loc.crew || n === 5).concat(loc.crew).filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b).map(n => `<option value="${n}" ${n === state.crew ? 'selected' : ''}>Up to ${n} people${n === loc.crew ? ' (max)' : ''}</option>`).join('')}</select>
+      </div>
+      <div>
+        <label class="f" for="bProd">Production company</label>
+        <input type="text" id="bProd" placeholder="e.g. Element / Lighthouse" value="${esc(state.prod)}">
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <label class="f" for="bNotes">Scenes &amp; rooms needed (optional)</label>
+      <textarea id="bNotes" placeholder="e.g. Kitchen &amp; exterior arrival scene, 2 cameras, LED lighting only…">${esc(state.notes)}</textarea>
+    </div>
+
+    <div class="paybox">
+      <div class="payline"><span class="muted">Filming · ${fmt(r)}/hr × ${durTxt(state.days, state.hrs)}</span><span class="num">${fmt(filmTotal)}</span></div>
+      ${prepTotal ? `<div class="payline"><span class="muted">Prep / strike · ${fmt(r * 0.5)}/hr × ${state.prepHrs}h</span><span class="num">${fmt(prepTotal)}</span></div>` : ''}
+      <div class="payline"><span class="muted">Django service fee (15%, min €75)</span><span class="num">${fmt(fee)}</span></div>
+      <div class="payline"><span class="muted">Contract &amp; insurance check</span><span>Included</span></div>
+      <div class="payline total"><span>Total shoot cost</span><span class="num">${fmt(locFee + fee)}</span></div>
+      <div class="payline" style="font-size:12px;color:var(--muted-foreground)"><span>Refundable damage deposit (held separately)</span><span class="num">${fmt(loc.deposit)}</span></div>
+    </div>
+
+    <div class="qnote">
+      <div><span class="badge ${tier === 'Standard' ? 'b-ok' : 'b-pri'}">${tier} shoot</span> <span class="muted">cancellation band</span></div>
+      <div class="muted" style="margin-top:5px">${away > 7 ? '48-hour free grace period: we only place a hold on your card and capture at hour 48. Cancel inside 48h for €0.' : 'Shoot is within 7 days, so payment captures immediately once the host accepts.'}</div>
+      <a href="index.html#policies" style="display:inline-block;margin-top:5px;color:var(--primary);font-weight:650">Check full refund table →</a>
+    </div>
+
+    <button class="btn btn-primary" type="button" style="width:100%;margin-top:14px;padding:12px 18px;font-size:14.5px" id="btnRequestBook">Send booking request to ${esc(loc.host.split(' ')[0])}</button>
+    <div class="muted" style="font-size:12px;margin-top:7px;text-align:center">No charge until ${esc(loc.host.split(' ')[0])} approves · Homeowner keeps ${fmt(ownerGets(locFee))} (90%)</div>
+  `;
+}
+
+/* Lightbox logic */
+let lbIdx = 0;
+function openLightbox(i){
+  lbIdx = (i + loc.photos.length) % loc.photos.length;
+  const p = loc.photos[lbIdx];
+  $('#lbTitle').textContent = `${loc.name} — ${p.label}`;
+  $('#lbCount').textContent = `${lbIdx + 1} / ${loc.photos.length}`;
+  $('#lbImg').src = p.src;
+  $('#lbImg').alt = `${loc.name} — ${p.label}`;
+  $('#lbCap').innerHTML = `<b>${esc(p.label)}:</b> ${esc(p.caption)}`;
+  $('#lbStrip').innerHTML = loc.photos.map((x, k) => `<button class="lb-th ${k === lbIdx ? 'on' : ''}" type="button" data-lb="${k}" aria-label="${esc(x.label)}"><img src="${x.src}" alt=""></button>`).join('');
+  $('#lightbox').classList.add('on');
+}
+function closeLightbox(){ $('#lightbox').classList.remove('on'); }
+
+document.addEventListener('click', e => {
+  const ph = e.target.closest('[data-photo]');
+  if (ph) return openLightbox(+ph.dataset.photo);
+  const lb = e.target.closest('[data-lb]');
+  if (lb) return openLightbox(+lb.dataset.lb);
+  if (e.target.id === 'lbClose' || e.target.id === 'lightbox') return closeLightbox();
+  if (e.target.id === 'lbPrev') return openLightbox(lbIdx - 1);
+  if (e.target.id === 'lbNext') return openLightbox(lbIdx + 1);
+
+  const kt = e.target.closest('[data-kind]');
+  if (kt){ state.kind = kt.dataset.kind; return renderBookingBox(); }
+
+  if (e.target.id === 'btnShortlist'){
+    const on = toggleShortlist(loc.id);
+    e.target.classList.toggle('saved', on);
+    e.target.textContent = on ? '♥ Shortlisted' : '♡ Save to shortlist';
+    return toast(on ? `Saved ${loc.name} to your scout shortlist` : 'Removed from shortlist');
+  }
+  if (e.target.id === 'btnShare'){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).catch(() => {});
+    return toast('Scout dossier link copied to clipboard');
+  }
+  if (e.target.id === 'btnRequestBook'){
+    const r = rateOf(loc, state.kind);
+    const val = r * state.days * state.hrs + (state.prepHrs ? r * 0.5 * state.prepHrs : 0);
+    const prod = state.prod.trim() || 'Lighthouse Pictures';
+    const b = saveExtraBooking({
+      id: Math.floor(200 + Math.random() * 790),
+      listing: loc.id,
+      production: prod,
+      kind: state.kind,
+      days: state.days,
+      hrs: state.hrs,
+      status: 'requested',
+      when: rangeTxt(state.start, state.days),
+      value: val
+    });
+    state.submitted = b;
+    renderBookingBox();
+    return toast(`Enquiry sent to ${loc.host}!`);
+  }
+  if (e.target.id === 'resetBook'){
+    state.submitted = null;
+    return renderBookingBox();
+  }
+});
+
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'bStart'){ state.start = e.target.value || state.start; renderBookingKeep(id); }
+  else if (id === 'bDays'){ state.days = +e.target.value; renderBookingKeep(id); }
+  else if (id === 'bHrs'){ state.hrs = Math.max(MIN_HOURS, +e.target.value); renderBookingKeep(id); }
+  else if (id === 'bPrep'){ state.prepHrs = +e.target.value; renderBookingKeep(id); }
+  else if (id === 'bCrew'){ state.crew = +e.target.value; }
+  else if (id === 'bProd'){ state.prod = e.target.value; }
+  else if (id === 'bNotes'){ state.notes = e.target.value; }
+});
+function renderBookingKeep(id){ renderBookingBox(); const el = $('#' + id); if (el) el.focus(); }
+
+document.addEventListener('keydown', e => {
+  if (!$('#lightbox').classList.contains('on')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+  if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+});
+
+renderPage();
+
+/* Film-strip climber on right rail */
+(function(){
+  const rail = document.getElementById('film-rail'), frontBox = document.getElementById('film-dog-front'), backBox = document.getElementById('film-dog-back'), reel = document.getElementById('film-reel');
+  if (!rail || !frontBox || !backBox) return;
+  const im = { c1:document.getElementById('fd-c1'), c2:document.getElementById('fd-c2'), jump:document.getElementById('fd-jump'), land:document.getElementById('fd-land') };
+  for (let i = 0; i < 10; i++) im['s' + i] = document.getElementById('fd-s' + i);
+  let activeKey = 'c1', lastP = 0;
+  function showOnly(k){ if (k === activeKey) return; im[activeKey]?.classList.remove('on'); im[k]?.classList.add('on'); activeKey = k; }
+  function onScroll(){
+    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.max(0, Math.min(1, window.scrollY / maxS));
+    const dogH = frontBox.offsetHeight || 132;
+    const travel = Math.max(0, rail.clientHeight - 16 - dogH * 0.953);
+    const tf = `translate(0,${Math.round(p * travel)}px)`;
+    frontBox.style.transform = tf; backBox.style.transform = tf;
+    if (reel) reel.style.transform = `rotate(${(p * 540).toFixed(1)}deg)`;
+    if (p >= 0.985) showOnly('land');
+    else if (p >= lastP) showOnly('s' + (Math.floor(p * 20) % 10));
+    else showOnly(Math.floor((p * travel) / 30) % 2 ? 'c2' : 'c1');
+    lastP = p;
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', onScroll, { passive:true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
