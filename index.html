@@ -841,7 +841,7 @@ loadExtraBookings().forEach(b => { if (L(b.listing) && !BOOKINGS.some(x => x.id 
 })();
 
 const CHECK_T = [
-  ['Upload 20+ photos of every room', '+35% enquiries'],
+  ['Upload 5 photos of your main rooms', '+35% enquiries'],
   ['Add crew parking details', '+15% enquiries'],
   ['Add power supply info', '+10% enquiries'],
   ['Set your availability calendar', '+20% enquiries'],
@@ -1234,12 +1234,11 @@ const LH_RULES = [
   'Daytime shoots only (8:00 AM – 7:00 PM)',
 ];
 const LH_SLOTS = [
-  ['Exterior / Setting', 'Street front, garden or view'],
+  ['Exterior / Street View', 'Front, garden or setting'],
   ['Main Living Room', 'Wide shot from corner'],
   ['Kitchen & Dining', 'Show island or table'],
-  ['Bedroom / Hall / Yard', 'Best 2nd angle'],
-  ['Extra Angle 5', 'Optional bonus room'],
-  ['Extra Angle 6', 'Optional detail / parking'],
+  ['Main Bedroom', 'Natural daylight angle'],
+  ['Hall / Stairs / Yard', '5th angle or crew parking'],
 ];
 
 function resizeImageFile(file, maxW = 920, quality = 0.76){
@@ -1392,8 +1391,8 @@ async function handleLHFiles(fileList){
   const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
   if (!files.length) return;
   for (const f of files){
-    if (LH.photos.length >= 6) break;
-    const slotLbl = (LH_SLOTS[LH.photos.length] || ['Extra Room'])[0];
+    if (LH.photos.length >= 5) break;
+    const slotLbl = (LH_SLOTS[LH.photos.length] || ['Room Angle'])[0];
     const dataUrl = await resizeImageFile(f, 860, 0.76);
     if (dataUrl) LH.photos.push({ src: dataUrl, label: slotLbl, caption: `${slotLbl} uploaded by homeowner.` });
   }
@@ -1708,13 +1707,13 @@ function renderOnboard(){
       <div class="lh-sec lh-pmodes">
         <button type="button" class="lh-pm ${LH.photoMode === 'upload' ? 'on' : ''}" data-lh-pmode="upload">
           <span class="badge b-pri" style="width:max-content">Fastest enquiries</span>
-          <span class="pt">📱 Upload phone photos now</span>
-          <span class="ps">4 horizontal daylight snaps (outside, living room, kitchen, bedroom/yard).</span>
+          <span class="pt">📱 Upload 5 phone photos now</span>
+          <span class="ps">5 horizontal daylight snaps (outside, living room, kitchen, bedroom &amp; hall/yard).</span>
         </button>
         <button type="button" class="lh-pm ${LH.photoMode === 'later' ? 'on' : ''}" data-lh-pmode="later">
           <span class="badge b-neutral" style="width:max-content">Zero hassle tonight</span>
           <span class="pt">💬 Add later in dashboard / WhatsApp</span>
-          <span class="ps">Create your listing &amp; account in 30 seconds now; upload photos whenever suits.</span>
+          <span class="ps">Create your listing &amp; account in 30 seconds now; snap 5 photos whenever suits.</span>
         </button>
         <button type="button" class="lh-pm ${LH.photoMode === 'visit' ? 'on' : ''}" data-lh-pmode="visit" ${inBelt ? '' : 'style="opacity:.58"'}>
           <span class="badge ${inBelt ? 'b-ok' : 'b-neutral'}" style="width:max-content">${inBelt ? 'Free in Co. ' + esc(LH.county) : 'Dublin / Wicklow / Kildare'}</span>
@@ -1727,8 +1726,8 @@ function renderOnboard(){
         <div class="lh-drop" id="lhDrop" role="button" tabindex="0" aria-label="Upload room photos">
           <input type="file" id="lhFiles" accept="image/*" multiple hidden>
           <div style="font-size:26px">📷</div>
-          <div style="font-weight:700;font-size:15px;margin-top:4px">Tap to pick photos or drag &amp; drop here</div>
-          <div class="muted" style="font-size:12.5px;margin-top:3px">Up to 6 photos · Resized automatically in your browser · Landscape (sideways) phone photos look best</div>
+          <div style="font-weight:700;font-size:15px;margin-top:4px">Tap to pick 5 room photos or drag &amp; drop here</div>
+          <div class="muted" style="font-size:12.5px;margin-top:3px">5 photos (one per main space, not 20!) · Resized automatically · Landscape (sideways) phone snaps look best</div>
         </div>
         <div class="lh-slots">
           ${LH_SLOTS.map(([lbl, hint], idx) => {
@@ -1741,7 +1740,7 @@ function renderOnboard(){
       ` : LH.photoMode === 'visit' ? `
         <div class="lh-sec lh-ratebox">
           <div style="font-weight:700;font-size:14.5px">✓ Free 25-minute photo visit in Co. ${esc(LH.county)}</div>
-          <p class="muted" style="font-size:13px;margin-top:4px">We shoot 5 wide daylight angles (exterior, living room, kitchen, second room &amp; crew parking approach) and measure ceiling height for you — zero cost and zero exclusivity.</p>
+          <p class="muted" style="font-size:13px;margin-top:4px">We shoot 5 wide daylight angles (exterior, living room, kitchen, bedroom &amp; hall/yard) and measure ceiling height for you — zero cost and zero exclusivity.</p>
           <div class="lh-lbl" style="margin-top:12px"><span>When usually suits best?</span></div>
           <div class="lh-chips">
             ${['Weekday morning (9am–12pm)','Weekday daytime (Tue–Thu)','Saturday morning (10am–1pm)'].map(w => `<button type="button" class="lh-chip ${LH.visitSlot === w ? 'on' : ''}" data-lh-visit="${esc(w)}">${esc(w)}</button>`).join('')}
@@ -1749,8 +1748,8 @@ function renderOnboard(){
         </div>
       ` : `
         <div class="lh-sec lh-ratebox">
-          <div style="font-weight:700;font-size:14.5px">✓ Publish your specs now — upload 4 daylight room photos anytime</div>
-          <p class="muted" style="font-size:13px;margin-top:4px">Your private homeowner dashboard includes a 1-click photo uploader with Sprout the Scout's 4-shot checklist (1. Front/setting · 2. Living room · 3. Kitchen · 4. Bedroom or yard).</p>
+          <div style="font-weight:700;font-size:14.5px">✓ Publish your specs now — upload 5 daylight room photos anytime</div>
+          <p class="muted" style="font-size:13px;margin-top:4px">Your private homeowner dashboard includes a 1-click photo uploader with Sprout the Scout's 5-shot checklist (1. Outside · 2. Living room · 3. Kitchen · 4. Bedroom · 5. Hall or yard).</p>
         </div>
       `}`;
   } else {
@@ -2082,7 +2081,7 @@ function renderFounderMasterBar(filterText = ''){
 
 function computeListingStrength(l, ownerAcc){
   const checks = [
-    { done: (l.photos && l.photos.length >= 3), t: `3+ clear room photos (${(l.photos || []).length} uploaded)`, boost: '+35% enquiries', goTab: 'edit' },
+    { done: (l.photos && l.photos.length >= 5), t: `5 room photos (${(l.photos || []).length}/5 uploaded)`, boost: '+35% enquiries', goTab: 'edit' },
     { done: !!(l.parking && l.parking.length > 8), t: 'Crew van parking details added', boost: '+15% enquiries', goTab: 'edit' },
     { done: !!(l.power && l.power.length > 8), t: 'Electrical power supply specified', boost: '+10% enquiries', goTab: 'edit' },
     { done: !!(l.rules && l.rules.length >= 2), t: 'House rules & off-limits rooms set', boost: '+15% enquiries', goTab: 'edit' },
