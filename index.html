@@ -39,6 +39,8 @@ img{display:block;max-width:100%}
 .btn:disabled{opacity:.6;cursor:default;transform:none}
 .btn-primary{background:var(--primary);border-color:transparent;color:var(--primary-foreground);box-shadow:0 6px 16px -8px var(--primary)}
 .btn-primary:hover{background:color-mix(in srgb,var(--primary) 88%,var(--foreground))}
+.btn-ok{background:var(--success);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px var(--success)}
+.btn-ok:hover{background:color-mix(in srgb,var(--success) 88%,var(--foreground))}
 .btn-sm{padding:6px 11px;font-size:12px;border-radius:8px}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .b-ok{background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)}
@@ -611,7 +613,7 @@ function updateNavInbox(){
 const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice(0, 2).toUpperCase();
 const statusBadge = s => ({
   requested:'<span class="badge b-warn">New in your inbox</span>',
-  talking:'<span class="badge b-pri">Spoke to owner</span>',
+  talking:'<span class="badge b-ok">✓ Spoke to owner</span>',
   confirmed:'<span class="badge b-ok">Confirmed</span>',
   completed:'<span class="badge b-ok">Paid out</span>',
   declined:'<span class="badge b-neutral">Declined</span>' }[s]);
@@ -830,7 +832,7 @@ function renderHost(){
       <div class="av">DJ</div>
       <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(b.kind)} · ${esc(b.when)} · ${durTxt(b.days, b.hrs)}</div><div class="muted" style="font-size:12px">Vetted by Django (${esc(b.production)})${b.crew ? ' · Up to ' + b.crew + ' crew' : ''}</div>
       <div style="font-size:12px;margin-top:2px">Your 90% payout: <b class="up num">${fmt(ownerGets(b.value))}</b> · <span class="muted">Django contacts you personally to confirm</span></div></div>
-      <span class="badge ${b.status === 'talking' ? 'b-pri' : 'b-neutral'}">${b.status === 'talking' ? 'Django spoke with you' : 'Django reviewing'}</span>
+      <span class="badge ${b.status === 'talking' ? 'b-ok' : 'b-neutral'}">${b.status === 'talking' ? '✓ Django spoke with you' : 'Django reviewing'}</span>
     </div>`).join('') : '<div class="empty">No open enquiries right now. Django calls or messages you directly whenever a vetted shoot comes in.</div>';
   $('#upcoming').innerHTML = up.length ? up.map(b => `<div class="req">
       <div class="av">${initials(b.production)}</div>
@@ -913,7 +915,7 @@ function renderConsole(){
         </div>
         <div class="inbox-script">${esc(pitch)}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
-          <button class="btn btn-sm" type="button" data-talk="${b.id}">${b.status === 'talking' ? '✓ Spoke to owner' : 'Mark spoke to owner'}</button>
+          <button class="btn btn-sm ${b.status === 'talking' ? 'btn-ok' : ''}" type="button" data-talk="${b.id}">${b.status === 'talking' ? '✓ Spoke to owner' : 'Mark spoke to owner'}</button>
           <button class="btn btn-sm btn-primary" type="button" data-accept="${b.id}">Owner said yes — Confirm</button>
           <button class="btn btn-sm" type="button" data-decline="${b.id}">Decline</button>
         </div>
