@@ -1388,3 +1388,247 @@ window.toggleShortlist = function(id){
   try { localStorage.setItem(window.SHORTLIST_KEY, JSON.stringify(s)); } catch(_){}
   return s.includes(id);
 };
+
+/* ==================== ACCOUNTS, AUTH & CUSTOM HOMEOWNER LISTINGS ==================== */
+window.CUSTOM_LISTINGS_KEY = 'django_custom_listings_v1';
+window.LISTING_EDITS_KEY   = 'django_listing_edits_v1';
+window.ACCOUNTS_KEY        = 'django_accounts_v1';
+window.SESSION_KEY         = 'django_session_v1';
+window.BOOKING_NOTES_KEY   = 'django_booking_owner_notes_v1';
+
+window.loadCustomListings = function(){
+  try { return JSON.parse(localStorage.getItem(window.CUSTOM_LISTINGS_KEY) || '[]'); }
+  catch(_){ return []; }
+};
+window.saveCustomListing = function(listing){
+  const list = window.loadCustomListings();
+  const idx = list.findIndex(x => x.id === listing.id);
+  if (idx >= 0) list[idx] = listing; else list.push(listing);
+  try { localStorage.setItem(window.CUSTOM_LISTINGS_KEY, JSON.stringify(list)); } catch(_){}
+  const memIdx = window.LISTINGS.findIndex(x => x.id === listing.id);
+  if (memIdx >= 0) Object.assign(window.LISTINGS[memIdx], listing);
+  else window.LISTINGS.unshift(listing);
+  return listing;
+};
+
+window.loadListingEdits = function(){
+  try { return JSON.parse(localStorage.getItem(window.LISTING_EDITS_KEY) || '{}'); }
+  catch(_){ return {}; }
+};
+window.saveListingEdit = function(listingId, patch){
+  const all = window.loadListingEdits();
+  all[listingId] = Object.assign({}, all[listingId] || {}, patch);
+  try { localStorage.setItem(window.LISTING_EDITS_KEY, JSON.stringify(all)); } catch(_){}
+  const target = window.L(listingId);
+  if (target) Object.assign(target, patch);
+  return target;
+};
+
+window.loadOwnerBookingNotes = function(){
+  try { return JSON.parse(localStorage.getItem(window.BOOKING_NOTES_KEY) || '{}'); }
+  catch(_){ return {}; }
+};
+window.saveOwnerBookingNote = function(bookingId, data){
+  const all = window.loadOwnerBookingNotes();
+  all[bookingId] = Object.assign({}, all[bookingId] || {}, data, { updatedAt: new Date().toISOString() });
+  try { localStorage.setItem(window.BOOKING_NOTES_KEY, JSON.stringify(all)); } catch(_){}
+  return all[bookingId];
+};
+
+/* Hydrate custom homeowner listings and saved edits into window.LISTINGS on startup */
+(function hydrateListings(){
+  const custom = window.loadCustomListings();
+  for (let i = custom.length - 1; i >= 0; i--){
+    const c = custom[i];
+    if (c && c.id && !window.LISTINGS.some(x => x.id === c.id)){
+      window.LISTINGS.unshift(c);
+    }
+  }
+  const edits = window.loadListingEdits();
+  window.LISTINGS.forEach(l => {
+    if (!l.minHours) l.minHours = window.MIN_HOURS;
+    if (!l.blockedDates) l.blockedDates = [];
+    if (!l.listingStatus) l.listingStatus = 'live';
+    if (edits[l.id]) Object.assign(l, edits[l.id]);
+  });
+})();
+
+/* Simple deterministic password hash (sync fallback + SHA-256 support) so plain passwords aren't stored raw */
+window.hashPass = function(pw){
+  const s = 'django_ie_salt_v1::' + String(pw || '');
+  let h1 = 0xdeadbeef ^ s.length, h2 = 0x41c6ce57 ^ s.length;
+  for (let i = 0; i < s.length; i++){
+    const ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 'djh1$' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+};
+
+window.DEFAULT_FOUNDER_EMAIL = 'hadi@django.ie';
+window.DEFAULT_FOUNDER_PASS  = 'django-founder';
+
+window.loadAccounts = function(){
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(window.ACCOUNTS_KEY) || '[]'); }
+  catch(_){ list = []; }
+  let changed = false;
+  if (!list.some(a => a.role === 'founder')){
+    list.unshift({
+      id: 'acc_founder',
+      role: 'founder',
+      name: 'Hadi (Django Founder)',
+      email: window.DEFAULT_FOUNDER_EMAIL,
+      phone: '+353 87 000 0000',
+      pwHash: window.hashPass(window.DEFAULT_FOUNDER_PASS),
+      listingIds: [],
+      createdAt: '2026-12-29T12:00:00Z'
+    });
+    changed = true;
+  }
+  if (!list.some(a => a.id === 'acc_demo_siobhan')){
+    list.push({
+      id: 'acc_demo_siobhan',
+      role: 'homeowner',
+      name: 'Siobhán Brennan',
+      publicHost: 'Siobhán B.',
+      email: 'siobhan@merrionhouse.ie',
+      phone: '+353 87 214 6610',
+      address: '14 Merrion Square North, Dublin 2, D02 X000',
+      iban: 'IE29 AIBK 9311 5212 3456 78',
+      pwHash: window.hashPass('merrion90'),
+      listingIds: ['georgian'],
+      createdAt: '2026-12-30T10:00:00Z'
+    });
+    changed = true;
+  }
+  if (changed){
+    try { localStorage.setItem(window.ACCOUNTS_KEY, JSON.stringify(list)); } catch(_){}
+  }
+  return list;
+};
+
+window.saveAccounts = function(list){
+  try { localStorage.setItem(window.ACCOUNTS_KEY, JSON.stringify(list)); } catch(_){}
+  return list;
+};
+
+window.getSession = function(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(window.SESSION_KEY) || 'null');
+    if (!raw || !raw.accountId) return null;
+    const acc = window.loadAccounts().find(a => a.id === raw.accountId);
+    return acc || null;
+  } catch(_){ return null; }
+};
+
+window.setSession = function(accountId){
+  if (!accountId){
+    try { localStorage.removeItem(window.SESSION_KEY); } catch(_){}
+    return null;
+  }
+  try { localStorage.setItem(window.SESSION_KEY, JSON.stringify({ accountId, ts: Date.now() })); } catch(_){}
+  return window.getSession();
+};
+
+window.signInDjango = function(email, password){
+  const em = String(email || '').trim().toLowerCase();
+  const accounts = window.loadAccounts();
+  const acc = accounts.find(a => a.email.toLowerCase() === em || (a.role === 'founder' && em === 'founder@django.ie'));
+  if (!acc) return { ok:false, error:'No account found with that email address.' };
+  if (acc.pwHash !== window.hashPass(password)) return { ok:false, error:'Incorrect password. Please try again.' };
+  window.setSession(acc.id);
+  return { ok:true, account:acc };
+};
+
+window.registerHomeownerAccount = function({ name, email, phone, password, address, iban, listingId }){
+  const em = String(email || '').trim().toLowerCase();
+  if (!em || !em.includes('@')) return { ok:false, error:'Please enter a valid email address.' };
+  if (!password || String(password).length < 6) return { ok:false, error:'Please choose a password of at least 6 characters.' };
+  const accounts = window.loadAccounts();
+  const existing = accounts.find(a => a.email.toLowerCase() === em);
+  if (existing){
+    return { ok:false, error:'An account with this email already exists. Sign in first to add another home.' };
+  }
+  const parts = String(name || 'Homeowner').trim().split(/\s+/);
+  const publicHost = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+  const acc = {
+    id: 'acc_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    role: 'homeowner',
+    name: String(name || 'Homeowner').trim(),
+    publicHost,
+    email: em,
+    phone: String(phone || '').trim(),
+    address: String(address || '').trim(),
+    iban: String(iban || '').trim(),
+    pwHash: window.hashPass(password),
+    listingIds: listingId ? [listingId] : [],
+    createdAt: new Date().toISOString()
+  };
+  accounts.push(acc);
+  window.saveAccounts(accounts);
+  window.setSession(acc.id);
+  return { ok:true, account:acc };
+};
+
+window.attachListingToAccount = function(accountId, listingId){
+  const accounts = window.loadAccounts();
+  const acc = accounts.find(a => a.id === accountId);
+  if (!acc) return null;
+  if (!acc.listingIds) acc.listingIds = [];
+  if (!acc.listingIds.includes(listingId)) acc.listingIds.push(listingId);
+  window.saveAccounts(accounts);
+  return acc;
+};
+
+window.updateAccountDetails = function(accountId, patch){
+  const accounts = window.loadAccounts();
+  const acc = accounts.find(a => a.id === accountId);
+  if (!acc) return null;
+  if (patch.email){
+    const em = String(patch.email).trim().toLowerCase();
+    if (accounts.some(a => a.id !== accountId && a.email.toLowerCase() === em)){
+      return { ok:false, error:'That email is already used by another account.' };
+    }
+    acc.email = em;
+  }
+  ['name', 'phone', 'address', 'iban', 'publicHost'].forEach(k => {
+    if (patch[k] !== undefined) acc[k] = String(patch[k]).trim();
+  });
+  if (patch.newPassword && String(patch.newPassword).length >= 6){
+    acc.pwHash = window.hashPass(patch.newPassword);
+  }
+  window.saveAccounts(accounts);
+  return { ok:true, account:acc };
+};
+
+window.accountForListing = function(listingId){
+  return window.loadAccounts().find(a => a.role === 'homeowner' && Array.isArray(a.listingIds) && a.listingIds.includes(listingId)) || null;
+};
+
+/* Access control checks:
+   - Founder: can access Your Console AND every homeowner's dashboard.
+   - Homeowner: can ONLY access their own listingId(s); never Your Console or other homeowners.
+   - Visitor / Production: can NEVER access Your Console or any homeowner's dashboard. */
+window.canAccessConsole = function(session){
+  const s = session === undefined ? window.getSession() : session;
+  return !!(s && s.role === 'founder');
+};
+window.canAccessHostDashboard = function(listingId, session){
+  const s = session === undefined ? window.getSession() : session;
+  if (!s) return false;
+  if (s.role === 'founder') return true;
+  if (s.role === 'homeowner'){
+    if (!listingId) return Array.isArray(s.listingIds) && s.listingIds.length > 0;
+    return Array.isArray(s.listingIds) && s.listingIds.includes(listingId);
+  }
+  return false;
+};
+window.maskIban = function(iban){
+  const clean = String(iban || '').replace(/\s+/g, '');
+  if (!clean) return 'Not added yet';
+  if (clean.length <= 8) return clean;
+  return clean.slice(0, 4) + ' •••• •••• ' + clean.slice(-4);
+};

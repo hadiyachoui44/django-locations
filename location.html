@@ -202,12 +202,12 @@ main{position:relative;overflow-x:clip}
   <a class="brand" href="index.html" id="brand-home" aria-label="Django homepage">
     <span class="name">Django</span>
   </a>
-  <nav class="seg" aria-label="Site navigation">
+  <nav class="seg" id="locNav" aria-label="Site navigation">
     <a href="index.html#site" id="nav-site">Website</a>
     <a href="index.html#search" class="on" id="nav-search">Find a location</a>
-    <a href="index.html#host" id="nav-host">Host dashboard</a>
-    <a href="index.html#console" id="nav-console">Your console</a>
     <a href="index.html#policies" id="nav-policies">Policies</a>
+    <a href="index.html#onboard" id="nav-onboard" style="color:var(--primary);font-weight:650">List your home</a>
+    <a href="index.html?signin=1" id="nav-signin">Sign in</a>
   </nav>
 </div></header>
 
@@ -260,7 +260,7 @@ main{position:relative;overflow-x:clip}
 
 <div class="toast" id="toast"></div>
 
-<script src="listings.js?v=1843"></script>
+<script src="listings.js?v=1845"></script>
 <script>
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -271,6 +271,17 @@ const prevLoc = LISTINGS[(idx - 1 + LISTINGS.length) % LISTINGS.length];
 const nextLoc = LISTINGS[(idx + 1) % LISTINGS.length];
 
 document.title = `${loc.name} (${loc.area}, Co. ${loc.county}) — Django Locations`;
+(function syncLocNav(){
+  const sess = window.getSession ? window.getSession() : null;
+  const nav = document.getElementById('locNav');
+  if (!nav) return;
+  if (sess && sess.role === 'founder'){
+    nav.innerHTML = `<a href="index.html#site">Website</a><a href="index.html#search" class="on">Find a location</a><a href="index.html?host=${encodeURIComponent(loc.id)}#host">Owner dashboard (Founder)</a><a href="index.html#console">Your console</a><a href="index.html#policies">Policies</a>`;
+  } else if (sess && sess.role === 'homeowner'){
+    const isMine = (sess.listingIds || []).includes(loc.id);
+    nav.innerHTML = `<a href="index.html#site">Website</a><a href="index.html#search" class="on">Find a location</a><a href="index.html#policies">Policies</a><a href="index.html#host">${isMine ? 'Edit my home' : 'My dashboard'}</a>`;
+  }
+})();
 
 const state = {
   kind: 'Feature film',
@@ -358,7 +369,7 @@ function renderPage(){
       </div>
       <div class="price-pill">
         <div class="num big">${fmt(loc.stills)}–${fmt(loc.film)} <span class="muted" style="font-size:14px;font-weight:500">/ hr</span></div>
-        <div class="muted" style="font-size:12.5px">3-hour minimum · Stills ${fmt(loc.stills)}/hr · Film/TV ${fmt(loc.film)}/hr</div>
+        <div class="muted" style="font-size:12.5px">${loc.minHours || 3}-hour minimum · Stills ${fmt(loc.stills)}/hr · Film/TV ${fmt(loc.film)}/hr</div>
       </div>
     </div>
 
@@ -440,7 +451,7 @@ function renderPage(){
           <div class="eyebrow">House rules &amp; rates</div>
           <h2 style="margin-top:4px">What to know before calling action</h2>
           <ul class="rule-list">
-            <li><i>01</i><span><b>3-hour minimum, 8:00 AM – 7:00 PM daytime window:</b> hours count from first crew arrival to final wrap walkthrough. Early calls before 8am or night shoots past 7pm need homeowner sign-off upfront.</span></li>
+            <li><i>01</i><span><b>${loc.minHours || 3}-hour minimum, 8:00 AM – 7:00 PM daytime window:</b> hours count from first crew arrival to final wrap walkthrough. Early calls before 8am or night shoots past 7pm need homeowner sign-off upfront.</span></li>
             <li><i>02</i><span><b>Prep &amp; strike at 50% hourly rate:</b> set-up, pre-light and pack-down hours cost half the standard hourly rate (3-hour minimum, no filming).</span></li>
             <li><i>03</i><span><b>Overtime at 1.5× hourly rate:</b> 15-minute wrap grace period included, then billed in fair 30-minute blocks.</span></li>
             ${(loc.rules || []).map((r, i) => `<li><i>0${i + 4}</i><span>${esc(r)}</span></li>`).join('')}
@@ -510,17 +521,22 @@ function renderBookingBox(){
         <div class="payline"><span class="muted">Estimated shoot total</span><span class="num"><b>${fmt(b.value + serviceFee(b.value))}</b></span></div>
       </div>
       <div style="display:grid;gap:8px;margin-top:14px">
-        <a class="btn btn-primary" href="index.html#console" id="viewInConsole">Open Your Console (Founder Inbox) →</a>
+        ${(window.canAccessConsole && canAccessConsole())
+          ? `<a class="btn btn-primary" href="index.html#console" id="viewInConsole">Open Your Console (Founder Inbox) →</a>`
+          : `<a class="btn btn-primary" href="index.html#search" id="backToSearch">Browse more Irish locations →</a>`}
         <button class="btn" type="button" id="resetBook">Price another shoot date</button>
       </div>
     `;
     return;
   }
 
+  const minH = loc.minHours || 3;
+  if (state.hrs < minH) state.hrs = minH;
+
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
       <div><span class="num" style="font-size:26px;font-weight:750">${fmt(r)}</span> <span class="muted">/ hour</span></div>
-      <span class="badge b-neutral">Min 3 hrs</span>
+      <span class="badge b-neutral">Min ${minH} hrs</span>
     </div>
     <div class="muted" style="font-size:12.5px;margin:4px 0 12px">Overtime ${fmt(r * 1.5)}/hr (1.5×) · Prep/strike ${fmt(r * 0.5)}/hr (50%)</div>
 
@@ -539,7 +555,7 @@ function renderBookingBox(){
       </div>
       <div>
         <label class="f" for="bHrs">Filming hrs / day</label>
-        <select id="bHrs">${[3,4,5,6,8,10,12].map(h => `<option value="${h}" ${h === state.hrs ? 'selected' : ''}>${h} hrs${h === 3 ? ' (min)' : (h === 10 ? ' (full day)' : '')}</option>`).join('')}</select>
+        <select id="bHrs">${[3,4,5,6,8,10,12].filter(h => h >= minH).map(h => `<option value="${h}" ${h === state.hrs ? 'selected' : ''}>${h} hrs${h === minH ? ' (min)' : (h === 10 ? ' (full day)' : '')}</option>`).join('')}</select>
       </div>
       <div>
         <label class="f" for="bPrep">Prep / strike (50%)</label>

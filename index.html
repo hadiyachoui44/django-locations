@@ -307,6 +307,67 @@ main{position:relative;overflow-x:clip}
 }
 @media(max-width:1149px){.film-rail{right:4px;width:114px}.film-reel{width:30px;height:30px;margin-left:-15px}}
 @media(max-width:979px){.film-rail{display:none}}
+
+/* ==================== AUTH, ONBOARDING & OPTIMIZED HOMEOWNER DASHBOARD ==================== */
+.seg .nav-cta{color:var(--primary);font-weight:650}
+.seg .nav-user{border-left:1px solid var(--border);border-radius:0 7px 7px 0;padding-left:12px}
+input[type=email],input[type=tel],input[type=password],input[type=number],textarea{font:inherit;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:8px 12px;max-width:100%}
+textarea{resize:vertical;min-height:74px;width:100%}
+
+/* Auth modal */
+.auth-modal{position:fixed;inset:0;z-index:55;background:rgba(20,17,14,.52);backdrop-filter:blur(4px);display:none;place-items:center;padding:18px}
+.auth-modal.on{display:grid;animation:fade .2s ease}
+.auth-card{width:100%;max-width:430px;padding:24px}
+.auth-err{padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--error) 12%,var(--card));color:var(--error);font-size:12.5px;font-weight:600;margin-top:10px;display:none}
+.auth-err.on{display:block}
+
+/* 3-Step Onboarding Wizard */
+.ob-wrap{max-width:880px;margin:0 auto;padding:28px 0 54px}
+.ob-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 20px}
+.ob-step{padding:11px 14px;border-radius:11px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--muted-foreground)}
+.ob-step .sn{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:750;background:color-mix(in srgb,var(--foreground) 8%,transparent);color:var(--muted-foreground);flex:none}
+.ob-step.on{border-color:var(--primary);color:var(--foreground);background:color-mix(in srgb,var(--primary) 6%,var(--card))}
+.ob-step.on .sn{background:var(--primary);color:#fff}
+.ob-step.done .sn{background:var(--success);color:#fff}
+.ob-card{padding:24px}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fgrid2 input,.fgrid2 select,.fgrid3 input,.fgrid3 select,.fw{width:100%}
+.priv-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:650;color:var(--success);background:color-mix(in srgb,var(--success) 12%,transparent);padding:1px 7px;border-radius:999px;margin-left:6px}
+.ph-drop{border:1.5px dashed var(--border);border-radius:12px;padding:16px;text-align:center;background:var(--background)}
+.ph-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.ph-thumb{position:relative;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--card)}
+.ph-thumb img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.ph-thumb input{border:0;border-top:1px solid var(--border);border-radius:0;padding:6px 8px;font-size:11.5px;width:100%}
+.ph-thumb .ph-rm{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:999px;border:0;background:rgba(20,17,14,.72);color:#fff;cursor:pointer;font-size:12px;display:grid;place-items:center}
+.pay-prev{padding:16px;border-radius:12px;background:color-mix(in srgb,var(--primary) 7%,var(--card));border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border))}
+.rule-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.rchip{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;border:1px solid var(--border);font-size:12px;font-weight:600;background:var(--background);color:var(--muted-foreground)}
+.rchip.on{background:color-mix(in srgb,var(--primary) 13%,var(--card));border-color:var(--primary);color:var(--primary)}
+
+/* Founder Master Switcher & Optimized Host Dashboard */
+.founder-bar{margin-top:20px;padding:13px 16px;border-radius:13px;background:#1E1A16;color:#FAF7F2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.founder-bar select,.founder-bar input{background:#2C2620;color:#FAF7F2;border-color:#433A31;font-size:13px;padding:7px 11px}
+.founder-bar .muted{color:#BFB6AA}
+.host-hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 0 16px}
+.host-id{display:flex;gap:14px;align-items:center;min-width:0}
+.host-thumb{width:76px;height:58px;border-radius:11px;object-fit:cover;border:1px solid var(--border);flex:none}
+.htabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 14px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.htab{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-size:13px;font-weight:650;color:var(--muted-foreground);border:1px solid transparent}
+.htab:hover{color:var(--foreground);background:color-mix(in srgb,var(--foreground) 4%,transparent)}
+.htab.on{background:var(--foreground);color:var(--background)}
+.hsec{display:none}
+.hsec.on{display:block;animation:fade .22s ease}
+.enq-card{padding:15px;border:1px solid var(--border);border-radius:12px;background:var(--background);margin-bottom:10px}
+.enq-card:last-child{margin-bottom:0}
+.enq-card.ans-yes{border-color:color-mix(in srgb,var(--success) 45%,var(--border));background:color-mix(in srgb,var(--success) 7%,var(--card))}
+.enq-card.ans-no{border-color:color-mix(in srgb,var(--error) 40%,var(--border));background:color-mix(in srgb,var(--error) 5%,var(--card))}
+.priv-split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.priv-box{padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--background);font-size:13px}
+.blk-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--background);margin-top:8px;font-size:13px}
+@media(max-width:740px){
+  .ob-steps,.fgrid2,.fgrid3,.priv-split{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -315,12 +376,12 @@ main{position:relative;overflow-x:clip}
   <button type="button" class="brand" data-go="site" id="brand-home" aria-label="Django homepage">
     <span class="name">Django</span>
   </button>
-  <nav class="seg" id="nav" aria-label="Prototype views">
-    <button data-go="site" class="on" id="nav-site">Website</button>
-    <button data-go="search" id="nav-search">Find a location</button>
-    <button data-go="host" id="nav-host">Host dashboard</button>
-    <button data-go="console" id="nav-console">Your console<span class="nav-cnt" id="navInboxCnt"></span></button>
-    <button data-go="policies" id="nav-policies">Policies</button>
+  <nav class="seg" id="nav" aria-label="Site navigation">
+    <button type="button" data-go="site" class="on" id="nav-site">Website</button>
+    <button type="button" data-go="search" id="nav-search">Find a location</button>
+    <button type="button" data-go="policies" id="nav-policies">Policies</button>
+    <button type="button" data-go="onboard" class="nav-cta" id="nav-onboard">List your home</button>
+    <button type="button" data-open-signin="1" id="nav-signin">Sign in</button>
   </nav>
 </div></header>
 
@@ -344,7 +405,8 @@ main{position:relative;overflow-x:clip}
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
           <button class="btn btn-primary btn-lg" id="cta-quiz">Take the free quiz →</button>
-          <button class="btn" data-go="search" id="cta-find">I'm a production: browse 30 locations</button>
+          <button class="btn btn-lg" data-go="onboard" id="cta-list-home">List your home →</button>
+          <button class="btn" data-go="search" id="cta-find">I'm a production: browse locations</button>
         </div>
       </div>
       <div class="card quiz" id="quiz" aria-live="polite"></div>
@@ -404,32 +466,72 @@ main{position:relative;overflow-x:clip}
   <div class="loc-grid" id="results" style="margin-bottom:40px"></div>
 </div></section>
 
-<!-- ============ HOST DASHBOARD ============ -->
-<section class="view" id="view-host"><div class="wrap">
-  <div class="apphead">
-    <div><div class="eyebrow">Homeowner summary (managed by Django)</div><h2 id="hostTitle"></h2><div class="muted" id="hostSub" style="font-size:13px"></div></div>
-    <select id="hostSel" aria-label="Viewing as host"></select>
-  </div>
-  <div class="kpis" id="hkpis"></div>
-  <div class="grid2">
-    <div class="card panel">
-      <div class="panel-h"><h3>Enquiries Django is checking with you</h3><span class="muted" id="reqCount" style="font-size:13px"></span></div>
-      <div id="requests"></div>
-      <div class="panel-h" style="margin:22px 0 14px"><h3>Upcoming shoots</h3></div>
-      <div id="upcoming"></div>
+<!-- ============ LIST YOUR HOME & CREATE ACCOUNT ============ -->
+<section class="view" id="view-onboard"><div class="wrap"><div class="ob-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow">Homeowner onboarding</div>
+      <h2 style="font-size:28px;margin-top:4px">Put your home on Django</h2>
+      <p class="muted" style="margin-top:4px;font-size:14px">Free to list · Keep 90% of every shoot fee · Create your private homeowner account as you list.</p>
     </div>
-    <div style="display:grid;gap:14px;align-content:start">
-      <div class="card panel" id="payCard"></div>
+    <button class="linkbtn" type="button" id="obSignInLink">Already have an account? Sign in →</button>
+  </div>
+  <div class="ob-steps" id="obSteps"></div>
+  <div class="card ob-card" id="obCard"></div>
+</div></div></section>
+
+<!-- ============ OPTIMIZED HOMEOWNER DASHBOARD (CONNECTED TO ACCOUNT) ============ -->
+<section class="view" id="view-host"><div class="wrap">
+  <div id="founderMasterBar"></div>
+  <div class="host-hero" id="hostHero"></div>
+  <div class="kpis" id="hkpis"></div>
+  <div class="htabs" id="hostTabs" role="tablist">
+    <button type="button" class="htab on" data-htab="overview">Overview &amp; shoots</button>
+    <button type="button" class="htab" data-htab="edit">Edit home, rates &amp; photos</button>
+    <button type="button" class="htab" data-htab="dates">Availability &amp; blocked dates</button>
+    <button type="button" class="htab" data-htab="account">Account &amp; private payouts</button>
+  </div>
+
+  <!-- TAB 1: OVERVIEW & SHOOTS -->
+  <div class="hsec on" id="hsec-overview">
+    <div class="grid2">
       <div class="card panel">
-        <div class="panel-h"><h3>Listing strength</h3><span class="num" id="strengthPct" style="font-weight:700"></span></div>
-        <div class="bar" style="margin:0 0 10px"><i id="strengthBar"></i></div>
-        <div id="checklist"></div>
+        <div class="panel-h">
+          <div><h3>Vetted shoot enquiries from Django</h3><div class="muted" style="font-size:12px;margin-top:2px">Productions never get your phone or address. Tell Django below if the dates suit you.</div></div>
+          <span class="badge b-pri" id="reqCount"></span>
+        </div>
+        <div id="requests"></div>
+        <div class="panel-h" style="margin:24px 0 12px"><h3>Upcoming confirmed shoots</h3></div>
+        <div id="upcoming"></div>
+      </div>
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="card panel" id="payCard"></div>
+        <div class="card panel">
+          <div class="panel-h"><h3>Listing strength</h3><span class="num" id="strengthPct" style="font-weight:750"></span></div>
+          <div class="bar" style="margin:0 0 10px"><i id="strengthBar"></i></div>
+          <div id="checklist"></div>
+        </div>
       </div>
     </div>
+    <div class="card panel" style="margin:14px 0 40px">
+      <div class="panel-h"><h3>Past shoots &amp; payouts</h3></div>
+      <div class="tablewrap"><table id="pastTable"></table></div>
+    </div>
   </div>
-  <div class="card panel" style="margin:14px 0 40px">
-    <div class="panel-h"><h3>Past shoots</h3></div>
-    <div class="tablewrap"><table id="pastTable"></table></div>
+
+  <!-- TAB 2: EDIT HOME, RATES & PHOTOS -->
+  <div class="hsec" id="hsec-edit">
+    <div class="card panel" id="hostEditPanel" style="margin-bottom:40px"></div>
+  </div>
+
+  <!-- TAB 3: AVAILABILITY & BLOCKED DATES -->
+  <div class="hsec" id="hsec-dates">
+    <div class="card panel" id="hostDatesPanel" style="margin-bottom:40px"></div>
+  </div>
+
+  <!-- TAB 4: ACCOUNT & PRIVATE PAYOUTS -->
+  <div class="hsec" id="hsec-account">
+    <div class="card panel" id="hostAccountPanel" style="margin-bottom:40px"></div>
   </div>
 </div></section>
 
@@ -449,6 +551,16 @@ main{position:relative;overflow-x:clip}
       <span class="badge b-pri" id="inboxBadge"></span>
     </div>
     <div class="inbox-list" id="founderInbox"></div>
+  </div>
+  <div class="card panel" style="margin-top:14px" id="founderOwnersPanel">
+    <div class="panel-h">
+      <div>
+        <h3>Homeowner accounts &amp; houses — Founder master access</h3>
+        <div class="muted" style="font-size:12.5px;margin-top:2px">Only you can open every homeowner's dashboard, see private contacts/Eircodes, and check blocked dates.</div>
+      </div>
+      <input type="text" id="ownerDirSearch" placeholder="Search homeowner, email, county, home…" style="width:260px" aria-label="Search homeowner accounts">
+    </div>
+    <div class="tablewrap"><table id="ownerDirTable"></table></div>
   </div>
   <div class="grid2">
     <div class="card panel"><div class="panel-h"><h3>Your commission by month</h3></div><div id="monthChart"></div></div>
@@ -574,9 +686,37 @@ main{position:relative;overflow-x:clip}
   </div>
 </main>
 
+<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="card auth-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div>
+        <div class="eyebrow">Private account access</div>
+        <h3 id="authTitle" style="font-size:21px;margin-top:4px">Sign in to Django</h3>
+      </div>
+      <button class="btn btn-sm" type="button" id="authClose" aria-label="Close sign in">✕</button>
+    </div>
+    <p class="muted" id="authReason" style="font-size:13px;margin-top:6px">Sign in to open your connected homeowner dashboard. Production companies and visitors cannot view homeowner accounts.</p>
+    <form id="authForm" style="display:grid;gap:11px;margin-top:14px">
+      <div>
+        <label class="f" for="authEmail">Email address</label>
+        <input type="email" id="authEmail" class="fw" placeholder="you@example.ie" required autocomplete="username">
+      </div>
+      <div>
+        <label class="f" for="authPass">Password</label>
+        <input type="password" id="authPass" class="fw" placeholder="Your password" required autocomplete="current-password">
+      </div>
+      <div class="auth-err" id="authErr"></div>
+      <button class="btn btn-primary" type="submit" style="width:100%;padding:11px">Sign in →</button>
+    </form>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px">
+      <span class="muted">Putting your house on Django?</span>
+      <button class="linkbtn" type="button" id="authToOnboard" style="margin:0">List your home &amp; create account →</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
-<script src="listings.js?v=1843"></script>
+<script src="listings.js?v=1845"></script>
 <script>
 const $ = s => document.querySelector(s);
 
@@ -753,13 +893,14 @@ function renderQuiz(){
         <div class="outrow"><span class="muted">Most likely to be booked for</span><span style="text-align:right">${r.fit}</span></div>
       </div>
       <form id="leadForm" class="leadform">
-        <div style="font-weight:650;font-size:14px">Get your full estimate and list for free</div>
-        <input type="text" id="ldName" placeholder="Your first name" required autocomplete="given-name">
-        <input type="email" id="ldEmail" placeholder="Email address" required autocomplete="email">
-        <input type="tel" id="ldPhone" placeholder="Mobile (optional)" autocomplete="tel">
-        <button class="btn btn-primary" type="submit" id="ldSubmit">Send me my estimate</button>
+        <div style="font-weight:650;font-size:14px">Ready to put your home on Django?</div>
+        <div class="muted" style="font-size:12.5px;margin-top:-2px">Carry this ${fmt(r.hr)}/hr estimate straight into your listing &amp; create your private homeowner account.</div>
+        <input type="text" id="ldName" placeholder="Your full name (surname stays private)" required autocomplete="name">
+        <input type="email" id="ldEmail" placeholder="Email address (for your homeowner account)" required autocomplete="email">
+        <input type="tel" id="ldPhone" placeholder="Mobile / WhatsApp (private to Django)" autocomplete="tel">
+        <button class="btn btn-primary" type="submit" id="ldSubmit">Continue to list my home &amp; create account →</button>
       </form>
-      <div class="muted" style="font-size:11px;margin-top:8px">Estimate only, based on typical Irish and UK location fees (3-hour minimum). Actual demand depends on your home's look, access and the productions filming nearby.</div>`;
+      <div class="muted" style="font-size:11px;margin-top:8px">Estimate based on Irish &amp; UK hourly location fees (3-hour minimum). Your dashboard is private to your account — visitors and productions never see it.</div>`;
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 $('#quiz').addEventListener('click', e => {
@@ -799,9 +940,12 @@ $('#cta-quiz').addEventListener('click', () => {
 });
 $('#quiz').addEventListener('submit', e => {
   e.preventDefault();
-  QA.name = $('#ldName').value.trim(); QA.email = $('#ldEmail').value.trim();
-  quizGo(() => { qLead = true; });
-  toast('New homeowner lead captured. You would see this in your console.');
+  QA.name = $('#ldName').value.trim();
+  QA.email = $('#ldEmail').value.trim();
+  QA.phone = ($('#ldPhone') && $('#ldPhone').value.trim()) || '';
+  prefillOnboardFromQuiz();
+  go('onboard');
+  toast('Estimate carried over — finish your home details & create your password!');
 });
 
 /* ---------- search ---------- */
@@ -826,7 +970,9 @@ function renderSearch(){
   }).join('') + (saved.length ? `<button class="chip ${styleF === 'Shortlist' ? 'on' : ''}" data-style="Shortlist">♥ Shortlist <span style="opacity:.75">${saved.length}</span></button>` : '');
 
   const county = $('#countySel').value, sort = $('#sortSel').value, q = $('#q').value.trim().toLowerCase();
+  const isFounder = canAccessConsole();
   let res = LISTINGS.filter(l =>
+    (isFounder || l.listingStatus !== 'paused') &&
     (styleF === 'All' || (styleF === 'Shortlist' ? saved.includes(l.id) : l.style === styleF)) &&
     (!county || l.county === county) &&
     (!q || [l.name, l.area, l.county, l.province, l.style, l.era, l.rooms, l.summary, ...l.tags].join(' ').toLowerCase().includes(q))
@@ -845,54 +991,855 @@ $('#countySel').addEventListener('change', renderSearch);
 $('#sortSel').addEventListener('change', renderSearch);
 $('#q').addEventListener('input', renderSearch);
 
-/* ---------- host dashboard (homeowner view: Django handles crews) ---------- */
+/* ---------- role-gated navigation & sign-in modal ---------- */
+let pendingRouteAfterAuth = null;
+
+function renderAuthNav(activeView){
+  const session = getSession();
+  const nav = $('#nav');
+  if (!nav) return;
+  const cur = activeView || ([...document.querySelectorAll('.view.on')][0]?.id.replace('view-', '') || 'site');
+  const openInb = BOOKINGS.filter(isPending).length;
+
+  let html = `
+    <button type="button" data-go="site" class="${cur === 'site' ? 'on' : ''}" id="nav-site">Website</button>
+    <button type="button" data-go="search" class="${cur === 'search' ? 'on' : ''}" id="nav-search">Find a location</button>
+    <button type="button" data-go="policies" class="${cur === 'policies' ? 'on' : ''}" id="nav-policies">Policies</button>`;
+
+  if (!session){
+    // Website visitors & production companies: NO Host dashboard, NO Your console!
+    html += `
+      <button type="button" data-go="onboard" class="nav-cta ${cur === 'onboard' ? 'on' : ''}" id="nav-onboard">List your home</button>
+      <button type="button" data-open-signin="1" id="nav-signin">Sign in</button>`;
+  } else if (session.role === 'homeowner'){
+    // Signed-in Homeowner: ONLY their own connected dashboard (never Your console or other homeowners!)
+    const myPending = BOOKINGS.filter(b => (session.listingIds || []).includes(b.listing) && isPending(b)).length;
+    const firstName = esc(session.name.split(' ')[0]);
+    html += `
+      <button type="button" data-go="host" class="${cur === 'host' ? 'on' : ''}" id="nav-host">My dashboard${myPending ? `<span class="nav-cnt">${myPending}</span>` : ''}</button>
+      <button type="button" class="nav-user" data-signout="1" id="nav-signout" title="Signed in as ${esc(session.email)}">Sign out (${firstName})</button>`;
+  } else if (session.role === 'founder'){
+    // Founder (You and ONLY you!): full access to every homeowner's dashboard + Your Console!
+    html += `
+      <button type="button" data-go="host" class="${cur === 'host' ? 'on' : ''}" id="nav-host">Homeowner dashboards</button>
+      <button type="button" data-go="console" class="${cur === 'console' ? 'on' : ''}" id="nav-console">Your console<span class="nav-cnt" id="navInboxCnt" style="display:${openInb ? 'inline-grid' : 'none'}">${openInb || ''}</span></button>
+      <button type="button" class="nav-user" data-signout="1" id="nav-signout" title="Founder master session (${esc(session.email)})">Sign out (Founder)</button>`;
+  }
+  nav.innerHTML = html;
+}
+
+function openAuthModal(reason, nextView){
+  pendingRouteAfterAuth = nextView || null;
+  if (reason) $('#authReason').textContent = reason;
+  else $('#authReason').textContent = 'Sign in to open your connected homeowner dashboard. Visitors and production companies cannot view homeowner accounts.';
+  $('#authErr').classList.remove('on');
+  $('#authModal').classList.add('on');
+  setTimeout(() => $('#authEmail') && $('#authEmail').focus(), 40);
+}
+function closeAuthModal(){
+  $('#authModal').classList.remove('on');
+}
+
+$('#authClose').addEventListener('click', closeAuthModal);
+$('#authModal').addEventListener('click', e => { if (e.target.id === 'authModal') closeAuthModal(); });
+$('#authToOnboard').addEventListener('click', () => { closeAuthModal(); go('onboard'); });
+$('#obSignInLink').addEventListener('click', () => openAuthModal('Sign in to access your homeowner dashboard or add another home.', 'host'));
+
+$('#authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const res = signInDjango($('#authEmail').value, $('#authPass').value);
+  if (!res.ok){
+    const err = $('#authErr');
+    err.textContent = res.error;
+    err.classList.add('on');
+    return;
+  }
+  $('#authPass').value = '';
+  closeAuthModal();
+  const acc = res.account;
+  if (acc.role === 'founder'){
+    toast('Welcome back! Founder master access unlocked across all homeowner dashboards & console.');
+    go(pendingRouteAfterAuth === 'host' ? 'host' : 'console');
+  } else {
+    hostId = (acc.listingIds && acc.listingIds[0]) || hostId;
+    toast(`Welcome back, ${acc.name.split(' ')[0]}! Showing your private homeowner dashboard.`);
+    go('host');
+  }
+  pendingRouteAfterAuth = null;
+});
+
+/* ---------- 3-step "List your home & create account" onboarding ---------- */
+const IRISH_COUNTIES = ['Antrim','Armagh','Carlow','Cavan','Clare','Cork','Derry','Donegal','Down','Dublin','Fermanagh','Galway','Kerry','Kildare','Kilkenny','Laois','Leitrim','Limerick','Longford','Louth','Mayo','Meath','Monaghan','Offaly','Roscommon','Sligo','Tipperary','Tyrone','Waterford','Westmeath','Wexford','Wicklow'];
+
+const STYLE_PRESETS = {
+  'Period & Heritage': ['img/georgian.jpg', 'img/loc/georgian_2.jpg', 'img/loc/georgian_3.jpg'],
+  'Modern & Architectural': ['img/modern.jpg', 'img/loc/modern_2.jpg', 'img/loc/modern_3.jpg'],
+  'Cliff & Coastal': ['img/loc/cliff_clare_1.jpg', 'img/loc/cliff_clare_2.jpg', 'img/loc/cliff_clare_3.jpg'],
+  'Country Estates': ['img/estate.jpg', 'img/loc/estate_2.jpg', 'img/loc/estate_3.jpg'],
+  'Rural & Traditional': ['img/farmhouse.jpg', 'img/cottage.jpg'],
+  'Everyday & Modest Irish': ['img/terrace.jpg', 'img/loc/council_limerick_1.jpg'],
+  'Apartments & Flats': ['img/loc/apt_docklands_1.jpg', 'img/loc/apt_docklands_2.jpg']
+};
+
+const COMMON_RULES = [
+  'Main bedroom and personal wardrobes are off-limits.',
+  'Protective felt pads / rubber cups under all tripods and lighting stands.',
+  'Shoe covers indoors on wet days; no smoking or vaping on site.',
+  'Daytime shoots 8:00 AM – 7:00 PM unless agreed in advance.'
+];
+
+let obStep = 1;
+const OB = {
+  title: '', area: '', county: 'Dublin', style: 'Period & Heritage',
+  era: '', beds: 3, sqm: 145, rooms: '',
+  parking: 'Private driveway for 2–3 crew vans', power: 'Standard domestic single-phase (13A sockets throughout)',
+  privateAddress: '',
+  photos: [],
+  film: 180, stills: 95, minHours: 3, crew: 22, deposit: 1000,
+  pickedRules: [COMMON_RULES[0], COMMON_RULES[1]], customRule: '',
+  name: '', email: '', phone: '', iban: '', pass: '', pass2: ''
+};
+
+function prefillOnboardFromQuiz(){
+  if (QA.area){
+    const cMap = { dublin:'Dublin', belt:'Wicklow', city:'Cork', rural:'Galway' };
+    OB.county = cMap[QA.area] || 'Dublin';
+  }
+  if (QA.type){
+    const sMap = {
+      apt:'Apartments & Flats', terr:'Everyday & Modest Irish', semi:'Everyday & Modest Irish',
+      modern:'Modern & Architectural', period:'Period & Heritage', farm:'Rural & Traditional', estate:'Country Estates'
+    };
+    OB.style = sMap[QA.type] || 'Period & Heritage';
+  }
+  if (QA.size){
+    OB.beds = QA.size === 's' ? 2 : (QA.size === 'l' ? 5 : 3);
+    OB.sqm  = QA.size === 's' ? 85 : (QA.size === 'l' ? 260 : 145);
+  }
+  if (QA.park){
+    OB.parking = QA.park === 'big' ? 'Private driveway or yard for 3+ tech vans' : (QA.park === 'small' ? 'Off-street space for 1–2 vehicles + street parking' : 'On-street residential parking');
+  }
+  if (QA.area && QA.type && QA.size && QA.park && QA.days){
+    const r = quizResult();
+    OB.film = r.hr;
+    OB.stills = Math.max(45, Math.round(r.hr * 0.55 / 5) * 5);
+  }
+  if (QA.name) OB.name = QA.name;
+  if (QA.email) OB.email = QA.email;
+  if (QA.phone) OB.phone = QA.phone;
+  obStep = 1;
+}
+
+function resizeImageFile(file, maxW = 920, quality = 0.76){
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxW / Math.max(1, img.width));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => resolve(null);
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderOnboard(){
+  const session = getSession();
+  const labels = ['1. Your home & photos', '2. Hourly rates & rules', '3. Create your account'];
+  if (session && session.role === 'homeowner') labels[2] = '3. Confirm & publish';
+  $('#obSteps').innerHTML = labels.map((t, idx) => {
+    const n = idx + 1;
+    const cls = n === obStep ? 'on' : (n < obStep ? 'done' : '');
+    return `<div class="ob-step ${cls}"><span class="sn">${n < obStep ? '✓' : n}</span><span>${t.replace(/^\d\.\s*/, '')}</span></div>`;
+  }).join('');
+
+  const el = $('#obCard');
+  if (obStep === 1){
+    el.innerHTML = `
+      <h3 style="font-size:20px">Tell us about your home</h3>
+      <p class="muted" style="font-size:13.5px;margin-top:4px">Productions only see your general area and rooms. Your exact street address and surname stay private to Django.</p>
+      <div class="fgrid2" style="margin-top:16px">
+        <div><label class="f" for="obTitle">Listing headline *</label><input type="text" id="obTitle" placeholder="e.g. Ranelagh Victorian Red-Brick" value="${esc(OB.title)}" required></div>
+        <div><label class="f" for="obStyle">Home style *</label><select id="obStyle">${Object.keys(STYLE_PRESETS).map(st => `<option ${OB.style === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></div>
+        <div><label class="f" for="obArea">Town or neighbourhood (shown publicly) *</label><input type="text" id="obArea" placeholder="e.g. Ranelagh, Dublin 6" value="${esc(OB.area)}" required></div>
+        <div><label class="f" for="obCounty">County *</label><select id="obCounty">${IRISH_COUNTIES.map(c => `<option ${OB.county === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      </div>
+      <div class="fgrid3" style="margin-top:12px">
+        <div><label class="f" for="obEra">Era / look</label><input type="text" id="obEra" placeholder="e.g. 1890s Victorian / 1970s retro" value="${esc(OB.era)}"></div>
+        <div><label class="f" for="obBeds">Bedrooms</label><input type="number" id="obBeds" min="0" max="30" value="${OB.beds}"></div>
+        <div><label class="f" for="obSqm">Approx. floor size (m²)</label><input type="number" id="obSqm" min="20" max="3000" value="${OB.sqm}"></div>
+      </div>
+      <div style="margin-top:12px">
+        <label class="f" for="obRooms">Main rooms &amp; features crews can shoot in *</label>
+        <input type="text" class="fw" id="obRooms" placeholder="e.g. Bay-window drawing room, large island kitchen, walled garden, original fireplace" value="${esc(OB.rooms)}">
+      </div>
+      <div class="fgrid2" style="margin-top:12px">
+        <div><label class="f" for="obParking">Crew parking</label><input type="text" id="obParking" value="${esc(OB.parking)}"></div>
+        <div><label class="f" for="obPower">Power supply</label><input type="text" id="obPower" value="${esc(OB.power)}"></div>
+      </div>
+      <div style="margin-top:12px">
+        <label class="f" for="obAddress">Full street address &amp; Eircode <span class="priv-tag">🔒 Private to Django founder</span></label>
+        <input type="text" class="fw" id="obAddress" placeholder="Never shown on the website — shared only after you approve a shoot" value="${esc(OB.privateAddress)}">
+      </div>
+      <div style="margin-top:16px">
+        <label class="f">Room photos <span class="muted" style="font-weight:400">(upload from your phone/computer — or add more later in your dashboard)</span></label>
+        <div class="ph-drop">
+          <input type="file" id="obPhotoInput" accept="image/*" multiple style="display:none">
+          <button type="button" class="btn btn-sm" id="obPhotoBtn">📷 Choose room photos</button>
+          <span class="muted" style="font-size:12.5px;margin-left:8px">${OB.photos.length ? `${OB.photos.length} photo${OB.photos.length > 1 ? 's' : ''} ready` : 'JPG, PNG or WebP · automatically resized'}</span>
+          ${OB.photos.length ? `<div class="ph-thumbs">${OB.photos.map((p, idx) => `
+            <div class="ph-thumb">
+              <img src="${p.src}" alt="${esc(p.label)}">
+              <button type="button" class="ph-rm" data-ob-rmphoto="${idx}" aria-label="Remove photo">✕</button>
+              <input type="text" data-ob-phlbl="${idx}" value="${esc(p.label)}" placeholder="Room name">
+            </div>`).join('')}</div>` : ''}
+        </div>
+      </div>
+      <div class="auth-err" id="obErr"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
+        <button type="button" class="btn" data-go="site">Cancel</button>
+        <button type="button" class="btn btn-primary" id="obNext1">Next: Rates &amp; house rules →</button>
+      </div>`;
+    return;
+  }
+
+  if (obStep === 2){
+    const minPay = ownerGets(OB.film * OB.minHours);
+    const dayPay = ownerGets(OB.film * 10);
+    el.innerHTML = `
+      <h3 style="font-size:20px">Set your hourly rates &amp; house rules</h3>
+      <p class="muted" style="font-size:13.5px;margin-top:4px">You keep <b>90%</b> of your location fee, sent the morning after your shoot wraps. You can edit these anytime in your dashboard.</p>
+      <div class="fgrid2" style="margin-top:16px">
+        <div>
+          <label class="f" for="obFilm">Film &amp; TV drama rate (€ / hour) *</label>
+          <input type="number" id="obFilm" min="30" step="5" value="${OB.film}">
+        </div>
+        <div>
+          <label class="f" for="obStills">Photo / stills shoot rate (€ / hour) *</label>
+          <input type="number" id="obStills" min="25" step="5" value="${OB.stills}">
+        </div>
+        <div>
+          <label class="f" for="obMinHrs">Minimum booking length</label>
+          <select id="obMinHrs">${[3,4,6,8].map(h => `<option value="${h}" ${+OB.minHours === h ? 'selected' : ''}>${h} hours minimum${h === 3 ? ' (Django standard)' : ''}</option>`).join('')}</select>
+        </div>
+        <div>
+          <label class="f" for="obCrew">Maximum crew size comfortable indoors</label>
+          <input type="number" id="obCrew" min="3" max="150" value="${OB.crew}">
+        </div>
+      </div>
+      <div class="pay-prev" id="obPayPreview" style="margin-top:14px">
+        <div style="font-weight:700;font-size:13.5px">Your 90% homeowner payout preview (Film/TV at ${fmt(OB.film)}/hr)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px;font-size:13px">
+          <div>Minimum ${OB.minHours}h shoot: <b class="num up" style="font-size:16px">${fmt(minPay)}</b> <span class="muted">to you</span></div>
+          <div>Full 10h shoot day: <b class="num up" style="font-size:16px">${fmt(dayPay)}</b> <span class="muted">to you</span></div>
+          <div>Overtime after 15m grace: <b class="num">${fmt(ownerGets(OB.film * 1.5))}/hr</b> <span class="muted">(1.5×)</span></div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <label class="f">House rules &amp; off-limits spaces <span class="muted" style="font-weight:400">(tap to include)</span></label>
+        <div class="rule-chips">${COMMON_RULES.map((r, i) => `<button type="button" class="rchip ${OB.pickedRules.includes(r) ? 'on' : ''}" data-ob-rule="${i}">${OB.pickedRules.includes(r) ? '✓ ' : '+ '}${esc(r)}</button>`).join('')}</div>
+        <input type="text" class="fw" id="obCustomRule" style="margin-top:10px" placeholder="Optional extra rule (e.g. No crew vehicles on lawn; dog friendly)" value="${esc(OB.customRule)}">
+      </div>
+      <div class="auth-err" id="obErr"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
+        <button type="button" class="btn" id="obBack2">← Back</button>
+        <button type="button" class="btn btn-primary" id="obNext2">${session && session.role === 'homeowner' ? 'Next: Review & publish →' : 'Next: Create your homeowner account →'}</button>
+      </div>`;
+    return;
+  }
+
+  // Step 3: Account creation (connected directly to this home's dashboard!)
+  if (session && (session.role === 'homeowner' || session.role === 'founder')){
+    el.innerHTML = `
+      <h3 style="font-size:20px">Publish "${esc(OB.title || 'Your home')}" to your account</h3>
+      <p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <b>${esc(session.name)}</b> (${esc(session.email)}). This home will connect straight to your dashboard.</p>
+      <div class="pay-prev" style="margin-top:14px;font-size:13.5px">
+        <b>${esc(OB.title)}</b> · ${esc(OB.area)}, Co. ${esc(OB.county)}<br>
+        <span class="muted">${esc(OB.style)} · ${fmt(OB.stills)}/hr stills · ${fmt(OB.film)}/hr film/TV · ${OB.minHours}h min · Up to ${OB.crew} crew</span>
+      </div>
+      <div class="auth-err" id="obErr"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
+        <button type="button" class="btn" id="obBack3">← Back</button>
+        <button type="button" class="btn btn-primary" id="obPublishSigned">Publish home &amp; open my dashboard →</button>
+      </div>`;
+    return;
+  }
+
+  el.innerHTML = `
+    <h3 style="font-size:20px">Create your private homeowner account</h3>
+    <p class="muted" style="font-size:13.5px;margin-top:4px">Your dashboard connects exclusively to your account. Only you and Django's founder can see it — never production companies, visitors or other homeowners.</p>
+    <div class="fgrid2" style="margin-top:16px">
+      <div>
+        <label class="f" for="obName">Your full name * <span class="priv-tag">🔒 Surname stays private</span></label>
+        <input type="text" id="obName" placeholder="e.g. Aoife Murphy" value="${esc(OB.name)}" autocomplete="name">
+      </div>
+      <div>
+        <label class="f" for="obPhone">Mobile / WhatsApp * <span class="priv-tag">🔒 Only Django calls you</span></label>
+        <input type="tel" id="obPhone" placeholder="e.g. +353 87 123 4567" value="${esc(OB.phone)}" autocomplete="tel">
+      </div>
+      <div>
+        <label class="f" for="obEmail">Email address (your login) *</label>
+        <input type="email" id="obEmail" placeholder="you@example.ie" value="${esc(OB.email)}" autocomplete="email">
+      </div>
+      <div>
+        <label class="f" for="obIban">Irish IBAN for morning-after payouts <span class="muted" style="font-weight:400">(optional now)</span></label>
+        <input type="text" id="obIban" placeholder="IE00 AIBK 9311 5200 0000 00" value="${esc(OB.iban)}">
+      </div>
+      <div>
+        <label class="f" for="obPass">Create password (6+ characters) *</label>
+        <input type="password" id="obPass" placeholder="At least 6 characters" autocomplete="new-password">
+      </div>
+      <div>
+        <label class="f" for="obPass2">Confirm password *</label>
+        <input type="password" id="obPass2" placeholder="Repeat password" autocomplete="new-password">
+      </div>
+    </div>
+    <div class="auth-err" id="obErr"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn" id="obBack3">← Back</button>
+      <button type="button" class="btn btn-primary" id="obCreateBtn">Create account &amp; open my homeowner dashboard →</button>
+    </div>`;
+}
+
+function showObErr(msg){
+  const e = $('#obErr');
+  if (e){ e.textContent = msg; e.classList.add('on'); }
+}
+
+function buildListingFromOB(publicHostName){
+  const id = 'home_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const presetImgs = STYLE_PRESETS[OB.style] || STYLE_PRESETS['Period & Heritage'];
+  const photos = OB.photos.length
+    ? OB.photos.map((p, i) => ({ src:p.src, label:p.label || `Space ${i + 1}`, caption:`${p.label || 'Shoot space'} at ${OB.title} (${OB.area}, Co. ${OB.county}).` }))
+    : presetImgs.map((src, i) => ({ src, label: i === 0 ? 'Main Exterior / Living' : `Interior Angle ${i + 1}`, caption:`Starter reference photo — upload your own room photos anytime in your dashboard.` }));
+  const rules = [...OB.pickedRules];
+  if (OB.customRule.trim()) rules.push(OB.customRule.trim());
+  const provMap = {
+    Dublin:'Leinster',Wicklow:'Leinster',Kildare:'Leinster',Meath:'Leinster',Louth:'Leinster',Wexford:'Leinster',Kilkenny:'Leinster',Carlow:'Leinster',Laois:'Leinster',Offaly:'Leinster',Westmeath:'Leinster',Longford:'Leinster',
+    Cork:'Munster',Kerry:'Munster',Limerick:'Munster',Clare:'Munster',Tipperary:'Munster',Waterford:'Munster',
+    Galway:'Connacht',Mayo:'Connacht',Sligo:'Connacht',Leitrim:'Connacht',Roscommon:'Connacht',
+    Donegal:'Ulster',Cavan:'Ulster',Monaghan:'Ulster',Antrim:'Ulster',Armagh:'Ulster',Down:'Ulster',Fermanagh:'Ulster',Derry:'Ulster',Tyrone:'Ulster'
+  };
+  return {
+    id,
+    isCustomOwner: true,
+    listingStatus: 'live',
+    name: OB.title.trim(),
+    area: OB.area.trim(),
+    county: OB.county,
+    province: provMap[OB.county] || 'Ireland',
+    style: OB.style,
+    era: OB.era.trim() || `${OB.beds}-bed ${OB.style.split('&')[0].trim()} home`,
+    sqm: +OB.sqm || 140,
+    beds: +OB.beds || 3,
+    ceilings: 'Standard residential ceiling height',
+    film: Math.max(30, +OB.film || 150),
+    stills: Math.max(25, +OB.stills || 85),
+    minHours: +OB.minHours || 3,
+    deposit: +OB.deposit || 1000,
+    host: publicHostName,
+    hostRole: 'Homeowner (verified account)',
+    responseTime: 'Managed personally via Django desk',
+    rooms: OB.rooms.trim(),
+    crew: Math.max(3, +OB.crew || 20),
+    parking: OB.parking.trim() || 'Residential parking',
+    power: OB.power.trim() || 'Domestic single-phase supply',
+    access: 'Standard residential front & rear access; coordinated via Django.',
+    sound: 'Residential setting — sound profile confirmed on recce.',
+    light: 'Natural daylight across main living spaces.',
+    nearby: `Co. ${OB.county} · Managed by Django Ireland`,
+    tags: [OB.style.split(' ')[0], `Co. ${OB.county}`, `${OB.beds} beds`],
+    summary: `${OB.title.trim()} in ${OB.area.trim()}, Co. ${OB.county}. Shootable spaces include: ${OB.rooms.trim()}. Listed directly by the homeowner and managed personally through Django.`,
+    photos,
+    roomSpecs: photos.slice(0, 3).map(p => [p.label, `${OB.sqm || 140} m² home`, 'Natural residential proportions ready for recce']),
+    rules,
+    blockedDates: []
+  };
+}
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'obPhotoBtn'){ $('#obPhotoInput').click(); }
+  else if (e.target.dataset && e.target.dataset.obRmphoto !== undefined){
+    OB.photos.splice(+e.target.dataset.obRmphoto, 1);
+    renderOnboard();
+  }
+  else if (e.target.dataset && e.target.dataset.obRule !== undefined){
+    const r = COMMON_RULES[+e.target.dataset.obRule];
+    const idx = OB.pickedRules.indexOf(r);
+    if (idx >= 0) OB.pickedRules.splice(idx, 1); else OB.pickedRules.push(r);
+    OB.customRule = ($('#obCustomRule') && $('#obCustomRule').value) || OB.customRule;
+    renderOnboard();
+  }
+  else if (e.target.id === 'obNext1'){
+    OB.title = $('#obTitle').value.trim();
+    OB.style = $('#obStyle').value;
+    OB.area  = $('#obArea').value.trim();
+    OB.county = $('#obCounty').value;
+    OB.era   = $('#obEra').value.trim();
+    OB.beds  = +$('#obBeds').value || 3;
+    OB.sqm   = +$('#obSqm').value || 140;
+    OB.rooms = $('#obRooms').value.trim();
+    OB.parking = $('#obParking').value.trim();
+    OB.power   = $('#obPower').value.trim();
+    OB.privateAddress = $('#obAddress').value.trim();
+    if (!OB.title || !OB.area || !OB.rooms) return showObErr('Please fill in your home headline, town/neighbourhood, and shootable rooms.');
+    obStep = 2; renderOnboard(); window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  else if (e.target.id === 'obBack2'){ obStep = 1; renderOnboard(); }
+  else if (e.target.id === 'obNext2'){
+    OB.film = Math.max(30, +$('#obFilm').value || 150);
+    OB.stills = Math.max(25, +$('#obStills').value || 85);
+    OB.minHours = +$('#obMinHrs').value || 3;
+    OB.crew = Math.max(3, +$('#obCrew').value || 20);
+    OB.customRule = $('#obCustomRule').value.trim();
+    obStep = 3; renderOnboard(); window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  else if (e.target.id === 'obBack3'){ obStep = 2; renderOnboard(); }
+  else if (e.target.id === 'obPublishSigned'){
+    const sess = getSession();
+    if (!sess) return;
+    const listing = buildListingFromOB(sess.publicHost || sess.name.split(' ')[0]);
+    saveCustomListing(listing);
+    attachListingToAccount(sess.id, listing.id);
+    hostId = listing.id;
+    hostTab = 'overview';
+    obStep = 1; OB.title = ''; OB.rooms = ''; OB.photos = [];
+    toast(`"${listing.name}" is now live and connected to your dashboard!`);
+    go('host');
+  }
+  else if (e.target.id === 'obCreateBtn'){
+    OB.name  = $('#obName').value.trim();
+    OB.phone = $('#obPhone').value.trim();
+    OB.email = $('#obEmail').value.trim();
+    OB.iban  = $('#obIban').value.trim();
+    const pw1 = $('#obPass').value, pw2 = $('#obPass2').value;
+    if (!OB.name || !OB.phone || !OB.email) return showObErr('Please enter your name, mobile/WhatsApp number, and email address.');
+    if (pw1.length < 6) return showObErr('Please choose a password of at least 6 characters.');
+    if (pw1 !== pw2) return showObErr('Passwords do not match — please check both boxes.');
+    const parts = OB.name.split(/\s+/);
+    const pubHost = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+    const listing = buildListingFromOB(pubHost);
+    const reg = registerHomeownerAccount({
+      name: OB.name, email: OB.email, phone: OB.phone, password: pw1,
+      address: OB.privateAddress, iban: OB.iban, listingId: listing.id
+    });
+    if (!reg.ok) return showObErr(reg.error);
+    saveCustomListing(listing);
+    hostId = listing.id;
+    hostTab = 'overview';
+    obStep = 1; OB.title = ''; OB.rooms = ''; OB.photos = [];
+    toast(`Account created! Welcome to your private homeowner dashboard, ${reg.account.name.split(' ')[0]}.`);
+    go('host');
+  }
+});
+
+document.addEventListener('change', async e => {
+  if (e.target.id === 'obPhotoInput'){
+    const files = [...(e.target.files || [])].slice(0, 8);
+    for (const f of files){
+      const dataUrl = await resizeImageFile(f);
+      if (dataUrl) OB.photos.push({ src:dataUrl, label:f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') || `Room ${OB.photos.length + 1}` });
+    }
+    renderOnboard();
+  }
+  else if (e.target.id === 'hdPhotoInput'){
+    const l = L(hostId);
+    if (!l) return;
+    const files = [...(e.target.files || [])].slice(0, 6);
+    const nextPhotos = [...(l.photos || [])];
+    for (const f of files){
+      const dataUrl = await resizeImageFile(f);
+      if (dataUrl) nextPhotos.push({ src:dataUrl, label:f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') || `Room ${nextPhotos.length + 1}`, caption:`Uploaded by homeowner for ${l.name}.` });
+    }
+    saveListingEdit(l.id, { photos: nextPhotos });
+    toast(`Added ${files.length} photo${files.length > 1 ? 's' : ''} to ${l.name}!`);
+    renderHost();
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.dataset && e.target.dataset.obPhlbl !== undefined){
+    const idx = +e.target.dataset.obPhlbl;
+    if (OB.photos[idx]) OB.photos[idx].label = e.target.value;
+  }
+  else if (e.target.id === 'obFilm' || e.target.id === 'obMinHrs'){
+    OB.film = Math.max(30, +($('#obFilm') && $('#obFilm').value) || OB.film);
+    OB.minHours = +($('#obMinHrs') && $('#obMinHrs').value) || OB.minHours;
+    const box = $('#obPayPreview');
+    if (box){
+      box.innerHTML = `<div style="font-weight:700;font-size:13.5px">Your 90% homeowner payout preview (Film/TV at ${fmt(OB.film)}/hr)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px;font-size:13px">
+          <div>Minimum ${OB.minHours}h shoot: <b class="num up" style="font-size:16px">${fmt(ownerGets(OB.film * OB.minHours))}</b> <span class="muted">to you</span></div>
+          <div>Full 10h shoot day: <b class="num up" style="font-size:16px">${fmt(ownerGets(OB.film * 10))}</b> <span class="muted">to you</span></div>
+          <div>Overtime after 15m grace: <b class="num">${fmt(ownerGets(OB.film * 1.5))}/hr</b> <span class="muted">(1.5×)</span></div>
+        </div>`;
+    }
+  }
+  else if (e.target.id === 'founderHostFilter'){
+    renderFounderMasterBar(e.target.value);
+  }
+  else if (e.target.id === 'ownerDirSearch'){
+    renderFounderOwnersTable();
+  }
+});
+
+/* ---------- OPTIMIZED HOMEOWNER DASHBOARD (strictly locked to owner OR Founder) ---------- */
+let hostTab = 'overview';
+
+function setHostTab(tab){
+  hostTab = tab;
+  document.querySelectorAll('#hostTabs .htab').forEach(b => b.classList.toggle('on', b.dataset.htab === tab));
+  document.querySelectorAll('#view-host .hsec').forEach(sec => sec.classList.toggle('on', sec.id === 'hsec-' + tab));
+}
+
+function renderFounderMasterBar(filterText = ''){
+  const session = getSession();
+  const bar = $('#founderMasterBar');
+  if (!bar) return;
+  if (!session || session.role !== 'founder'){
+    bar.innerHTML = '';
+    return;
+  }
+  const q = filterText.trim().toLowerCase();
+  const matches = LISTINGS.filter(l => {
+    if (!q) return true;
+    const acc = accountForListing(l.id);
+    return `${l.name} ${l.area} ${l.county} ${l.host} ${acc ? acc.email + ' ' + acc.name + ' ' + acc.phone : ''}`.toLowerCase().includes(q);
+  });
+  const ownerAcc = accountForListing(hostId);
+  bar.innerHTML = `<div class="founder-bar">
+    <div>
+      <div style="font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#FFA94D">🔒 Founder Master View — Only you can access all homeowner dashboards</div>
+      <div style="font-size:12.5px;margin-top:3px" class="muted">
+        ${ownerAcc
+          ? `Connected account: <b style="color:#fff">${esc(ownerAcc.name)}</b> · ${esc(ownerAcc.email)} · ${esc(ownerAcc.phone || 'No phone')} · IBAN: ${esc(maskIban(ownerAcc.iban))}`
+          : `Scouted showcase home (${esc(L(hostId)?.host || '')}) · No external login attached — private to your Founder account`}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <input type="text" id="founderHostFilter" placeholder="Filter 30+ homes/owners…" value="${esc(filterText)}" style="width:185px" aria-label="Filter homeowner dashboards">
+      <select id="founderHostSel" aria-label="Switch homeowner dashboard">
+        ${(matches.length ? matches : [L(hostId)]).filter(Boolean).map(l => {
+          const acc = accountForListing(l.id);
+          return `<option value="${esc(l.id)}" ${l.id === hostId ? 'selected' : ''}>${acc ? '★ ' : ''}${esc(l.name)} (Co. ${esc(l.county)} — ${esc(acc ? acc.name : l.host)})</option>`;
+        }).join('')}
+      </select>
+      <button type="button" class="btn btn-sm" data-go="console" style="background:#FAF7F2;color:#1E1A16;border:0">← Back to Console</button>
+    </div>
+  </div>`;
+  const sel = $('#founderHostSel');
+  if (sel){
+    sel.addEventListener('change', ev => { hostId = ev.target.value; renderHost(); });
+  }
+}
+
+function computeListingStrength(l, ownerAcc){
+  const checks = [
+    { done: (l.photos && l.photos.length >= 3), t: `3+ clear room photos (${(l.photos || []).length} uploaded)`, boost: '+35% enquiries', goTab: 'edit' },
+    { done: !!(l.parking && l.parking.length > 8), t: 'Crew van parking details added', boost: '+15% enquiries', goTab: 'edit' },
+    { done: !!(l.power && l.power.length > 8), t: 'Electrical power supply specified', boost: '+10% enquiries', goTab: 'edit' },
+    { done: !!(l.rules && l.rules.length >= 2), t: 'House rules & off-limits rooms set', boost: '+15% enquiries', goTab: 'edit' },
+    { done: !!(ownerAcc && ownerAcc.iban && ownerAcc.iban.replace(/\s+/g, '').length >= 14), t: 'Bank IBAN ready for morning-after payouts', boost: 'Fast payout', goTab: 'account' },
+    { done: !!(ownerAcc && ownerAcc.address && ownerAcc.address.length >= 6), t: 'Private street address / Eircode on file for Django', boost: 'Recce ready', goTab: 'account' }
+  ];
+  const pct = Math.round(checks.filter(c => c.done).length / checks.length * 100);
+  return { checks, pct };
+}
+
 function renderHost(){
-  const l = L(hostId), mine = BOOKINGS.filter(b => b.listing === hostId);
-  const done = mine.filter(b => b.status === 'completed'), up = mine.filter(b => b.status === 'confirmed'), req = mine.filter(isPending);
+  const session = getSession();
+  if (!session){
+    openAuthModal('Please sign in to access your homeowner dashboard.', 'host');
+    return;
+  }
+  // Enforce strict homeowner isolation: a homeowner can ONLY ever view their own listingIds!
+  if (session.role === 'homeowner'){
+    const allowed = session.listingIds || [];
+    if (!allowed.length){
+      toast('Add your home first to activate your homeowner dashboard.');
+      go('onboard');
+      return;
+    }
+    if (!allowed.includes(hostId)){
+      hostId = allowed[0];
+    }
+  }
+  if (!L(hostId)) hostId = LISTINGS[0].id;
+
+  const l = L(hostId);
+  const ownerAcc = (session.role === 'homeowner') ? session : accountForListing(hostId);
+  const mine = BOOKINGS.filter(b => b.listing === hostId);
+  const done = mine.filter(b => b.status === 'completed');
+  const up   = mine.filter(b => b.status === 'confirmed');
+  const req  = mine.filter(isPending);
   const earned = done.reduce((s, b) => s + ownerGets(b.value), 0);
-  $('#hostSel').value = hostId;
-  $('#hostTitle').textContent = l.name;
-  $('#hostSub').textContent = `${l.area}, Co. ${l.county} · ${fmt(l.stills)}–${fmt(l.film)}/hr (min 3h) · Homeowner: ${l.host} (private to Django)`;
+  const upTotal = up.reduce((s, b) => s + ownerGets(b.value), 0);
+  const minH = l.minHours || MIN_HOURS;
+  const isPaused = l.listingStatus === 'paused';
+  const notesMap = loadOwnerBookingNotes();
+
+  renderFounderMasterBar(($('#founderHostFilter') && $('#founderHostFilter').value) || '');
+
+  // Own multi-property switcher (if this homeowner owns 2+ properties under their own account)
+  const ownHomes = (session.role === 'homeowner' && (session.listingIds || []).length > 1)
+    ? `<select id="myOwnHomesSel" aria-label="Your homes">${session.listingIds.map(id => L(id)).filter(Boolean).map(x => `<option value="${esc(x.id)}" ${x.id === hostId ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`
+    : '';
+
+  $('#hostHero').innerHTML = `
+    <div class="host-id">
+      <img class="host-thumb" src="${(l.photos && l.photos[0] && l.photos[0].src) || 'img/georgian.jpg'}" alt="${esc(l.name)}">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="eyebrow">${session.role === 'founder' ? 'Homeowner dashboard (Founder view)' : `${esc(session.name.split(' ')[0])}'s Homeowner Account`}</span>
+          <span class="badge ${isPaused ? 'b-warn' : 'b-ok'}">${isPaused ? '⏸ Paused for shoots' : '● Live on Django'}</span>
+        </div>
+        <h2 style="font-size:24px;margin-top:3px">${esc(l.name)}</h2>
+        <div class="muted" style="font-size:13px;margin-top:2px">${esc(l.area)}, Co. ${esc(l.county)} · ${esc(l.style)} · Public host label: <b>${esc(l.host)}</b></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      ${ownHomes}
+      <button type="button" class="btn btn-sm" id="btnTogglePause">${isPaused ? '▶ Resume listing' : '⏸ Pause enquiries'}</button>
+      <a class="btn btn-sm" href="location.html?id=${encodeURIComponent(l.id)}">View public page ↗</a>
+      <button type="button" class="btn btn-sm btn-primary" data-go="onboard">+ Add another home</button>
+    </div>`;
+
+  const ownSel = $('#myOwnHomesSel');
+  if (ownSel) ownSel.addEventListener('change', ev => { hostId = ev.target.value; renderHost(); });
+
   $('#hkpis').innerHTML = [
-    ['Earned in 2026', fmt(earned), '<span class="muted">After Django\'s 10%</span>'],
-    ['Upcoming shoots', up.length, `<span class="muted">${fmt(up.reduce((s, b) => s + ownerGets(b.value), 0))} to come</span>`],
-    ['With Django desk', req.length, req.length ? '<span class="up">Django calls you directly</span>' : '<span class="muted">All caught up</span>'],
-    ['Hours hosted', done.reduce((s, b) => s + b.days * b.hrs, 0) + 'h', `<span class="muted">${done.length} productions</span>`],
+    ['Total earned (your 90%)', fmt(earned), `<span class="muted">${done.length} completed ${done.length === 1 ? 'shoot' : 'shoots'} · after Django's 10%</span>`],
+    ['Upcoming payouts', fmt(upTotal), up.length ? `<span class="up">${up.length} confirmed · paid morning after wrap</span>` : '<span class="muted">No confirmed shoots yet</span>'],
+    ['Enquiries with Django', req.length, req.length ? '<span class="up">Reply below so Django can confirm</span>' : '<span class="muted">Django alerts you when one lands</span>'],
+    ['Your hourly rates', `${fmt(l.stills)}–${fmt(l.film)}/hr`, `<span class="muted">${minH}h min · 90% = ${fmt(ownerGets(l.film * minH))}+ per film shoot</span>`],
   ].map(([a, v, d]) => `<div class="card kpi"><div class="l">${a}</div><div class="v num">${v}</div><div class="d">${d}</div></div>`).join('');
 
-  $('#reqCount').textContent = req.length ? `${req.length} active` : '';
-  $('#requests').innerHTML = req.length ? req.map(b => `<div class="req">
-      <div class="av">DJ</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(b.kind)} · ${esc(b.when)} · ${durTxt(b.days, b.hrs)}</div><div class="muted" style="font-size:12px">Vetted by Django (${esc(b.production)})${b.crew ? ' · Up to ' + b.crew + ' crew' : ''}</div>
-      <div style="font-size:12px;margin-top:2px">Your 90% payout: <b class="up num">${fmt(ownerGets(b.value))}</b> · <span class="muted">Django contacts you personally to confirm</span></div></div>
-      <span class="badge ${b.status === 'talking' ? 'b-ok' : 'b-neutral'}">${b.status === 'talking' ? '✓ Django spoke with you' : 'Django reviewing'}</span>
-    </div>`).join('') : '<div class="empty">No open enquiries right now. Django calls or messages you directly whenever a vetted shoot comes in.</div>';
+  setHostTab(hostTab);
+
+  // TAB 1: Enquiries, Upcoming, Pay breakdown, Strength, Past shoots
+  $('#reqCount').textContent = req.length ? `${req.length} awaiting you` : 'All caught up';
+  $('#requests').innerHTML = req.length ? req.map(b => {
+    const noteObj = notesMap[b.id] || {};
+    const ansCls = noteObj.answer === 'yes' ? 'ans-yes' : (noteObj.answer === 'no' ? 'ans-no' : '');
+    return `<div class="enq-card ${ansCls}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700;font-size:14.5px">${esc(b.kind)} · ${esc(b.when)} · ${durTxt(b.days, b.hrs)}${b.prepHrs ? ` + ${b.prepHrs}h prep` : ''}</div>
+          <div class="muted" style="font-size:12.5px;margin-top:2px">Ref ${esc(refTxt(b.id))} · Vetted by Django (${esc(b.production)})${b.crew ? ` · Up to ${b.crew} crew` : ''}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="num up" style="font-weight:750;font-size:16px">${fmt(ownerGets(b.value))}</div>
+          <div class="muted" style="font-size:11.5px">Your 90% payout</div>
+        </div>
+      </div>
+      ${b.notes ? `<div class="muted" style="margin-top:8px;font-size:12.5px;padding:8px 10px;background:var(--card);border-radius:8px;border:1px solid var(--border)"><b>Shoot brief:</b> ${esc(b.notes)}</div>` : ''}
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input type="text" id="hnote-${b.id}" placeholder="Optional note to Django (e.g. 8:30am arrival fine, study off-limits)" value="${esc(noteObj.note || '')}" style="flex:1;min-width:210px;font-size:12.5px;padding:7px 10px">
+        <button type="button" class="btn btn-sm ${noteObj.answer === 'yes' ? 'btn-ok' : ''}" data-owner-ans="yes" data-bid="${b.id}">✓ Dates work for me</button>
+        <button type="button" class="btn btn-sm ${noteObj.answer === 'no' ? 'btn-err' : ''}" data-owner-ans="no" data-bid="${b.id}">✕ Dates don't suit</button>
+      </div>
+      ${noteObj.answer ? `<div style="font-size:12px;margin-top:7px;font-weight:600" class="${noteObj.answer === 'yes' ? 'up' : 'down'}">${noteObj.answer === 'yes' ? '✓ Sent to Django desk: Dates work for you — Django will finalise contract & insurance.' : '✕ Sent to Django desk: Dates do not suit.'}</div>` : ''}
+    </div>`;
+  }).join('') : '<div class="empty">No open enquiries right now. Whenever a vetted production requests your home, it appears here and Django contacts you personally.</div>';
+
   $('#upcoming').innerHTML = up.length ? up.map(b => `<div class="req">
       <div class="av">${initials(b.production)}</div>
-      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(b.production)}</div><div class="muted" style="font-size:12px">${esc(b.kind)} · ${esc(b.when)} · ${durTxt(b.days, b.hrs)}</div></div>
-      <div style="text-align:right"><div class="num" style="font-weight:600">${fmt(ownerGets(b.value))}</div><span class="badge b-ok">Confirmed via Django</span></div>
-    </div>`).join('') : '<div class="empty">No shoots scheduled yet.</div>';
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:650">${esc(b.production)} <span class="muted" style="font-weight:400;font-size:12px">(${esc(refTxt(b.id))})</span></div>
+        <div class="muted" style="font-size:12.5px">${esc(b.kind)} · <b>${esc(b.when)}</b> · ${durTxt(b.days, b.hrs)} · ${fmt(l.deposit || 1000)} deposit held</div>
+      </div>
+      <div style="text-align:right"><div class="num up" style="font-weight:700;font-size:15px">${fmt(ownerGets(b.value))}</div><span class="badge b-ok">Confirmed · Paid morning after wrap</span></div>
+    </div>`).join('') : '<div class="empty">No upcoming confirmed shoots scheduled yet.</div>';
 
-  const ex = up[0] || req[0] || done[done.length - 1] || { value:l.film * 10, production:'Example production', days:1, hrs:10 };
-  $('#payCard').innerHTML = `<div class="panel-h"><h3>How your pay works</h3></div>
+  const ex = up[0] || req[0] || done[done.length - 1] || { value:l.film * 8, production:'Example 8-hour shoot', days:1, hrs:8 };
+  $('#payCard').innerHTML = `<div class="panel-h"><h3>How your morning-after payout works</h3></div>
     <div class="muted" style="font-size:12px;margin-bottom:6px">${esc(ex.production)} · ${durTxt(ex.days, ex.hrs)}</div>
-    <div class="payline"><span class="muted">Location fee paid by production</span><span class="num">${fmt(ex.value)}</span></div>
-    <div class="payline"><span class="muted">Django fee (10%)</span><span class="num">−${fmt(ex.value * OWNER_FEE)}</span></div>
-    <div class="payline total"><span>You receive</span><span class="num up">${fmt(ownerGets(ex.value))}</span></div>
-    <div class="muted" style="font-size:12px;margin-top:6px">Django handles all crew questions &amp; paperwork. Your 90% payout is sent the morning after your shoot wraps.</div>`;
+    <div class="payline"><span class="muted">Location fee</span><span class="num">${fmt(ex.value)}</span></div>
+    <div class="payline"><span class="muted">Django homeowner fee (10%)</span><span class="num">−${fmt(ex.value * OWNER_FEE)}</span></div>
+    <div class="payline total"><span>Sent to your bank (${esc(maskIban(ownerAcc && ownerAcc.iban))})</span><span class="num up">${fmt(ownerGets(ex.value))}</span></div>
+    <div class="muted" style="font-size:12px;margin-top:8px">Productions pay an extra 15% service fee on top, so you always keep <b>90%</b>. Django also holds a separate <b>${fmt(l.deposit || 1000)}</b> damage deposit for up to 48h after wrap.</div>`;
 
-  const items = CHECK[hostId], pct = Math.round(items.filter(i => i.done).length / items.length * 100);
+  const { checks, pct } = computeListingStrength(l, ownerAcc);
   $('#strengthPct').textContent = pct + '%';
   $('#strengthBar').style.width = pct + '%';
-  $('#checklist').innerHTML = items.map((c, i) => `<div class="check ${c.done ? 'done' : ''}" data-check="${i}" role="checkbox" aria-checked="${c.done}" tabindex="0">
-      <span class="box">${c.done ? '✓' : ''}</span><span class="lbl" style="flex:1">${c.t}</span>${c.done ? '' : `<span class="badge b-ok">${c.boost}</span>`}</div>`).join('');
+  $('#checklist').innerHTML = checks.map(c => `<div class="check ${c.done ? 'done' : ''}" data-jump-htab="${c.goTab}">
+      <span class="box">${c.done ? '✓' : ''}</span><span class="lbl" style="flex:1">${esc(c.t)}</span>${c.done ? '' : `<span class="badge b-pri">${esc(c.boost)} →</span>`}</div>`).join('');
 
-  $('#pastTable').innerHTML = `<thead><tr><th>Production</th><th>Type</th><th>When</th><th>Hours</th><th>Location fee</th><th>You received</th></tr></thead><tbody>` +
-    (done.length ? done.slice().reverse().map(b => `<tr><td style="font-weight:600">${esc(b.production)}</td><td>${esc(b.kind)}</td><td class="muted">${esc(b.when)}</td><td class="num">${durTxt(b.days, b.hrs)}</td><td class="num muted">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${fmt(ownerGets(b.value))}</td></tr>`).join('')
-      : '<tr><td colspan="6" class="muted" style="text-align:center;padding:20px">No past shoots yet.</td></tr>') + '</tbody>';
+  $('#pastTable').innerHTML = `<thead><tr><th>Ref</th><th>Production</th><th>Type</th><th>When</th><th>Hours</th><th>Location fee</th><th>You received (90%)</th></tr></thead><tbody>` +
+    (done.length ? done.slice().reverse().map(b => `<tr><td class="num muted">${esc(refTxt(b.id))}</td><td style="font-weight:600">${esc(b.production)}</td><td>${esc(b.kind)}</td><td class="muted">${esc(b.when)}</td><td class="num">${durTxt(b.days, b.hrs)}</td><td class="num muted">${fmt(b.value)}</td><td class="num up" style="font-weight:700">${fmt(ownerGets(b.value))}</td></tr>`).join('')
+      : '<tr><td colspan="7" class="muted" style="text-align:center;padding:20px">No past shoots yet — your completed payouts will appear here.</td></tr>') + '</tbody>';
+
+  // TAB 2: Edit Home, Rates, Rules & Photos
+  $('#hostEditPanel').innerHTML = `
+    <div class="panel-h">
+      <div><h3>Edit your home, hourly rates &amp; room photos</h3><div class="muted" style="font-size:12.5px;margin-top:2px">Changes update your listing immediately across Django.</div></div>
+      <a class="linkbtn" href="location.html?id=${encodeURIComponent(l.id)}" style="margin:0">Preview public listing ↗</a>
+    </div>
+    <form id="hostEditForm" style="display:grid;gap:14px">
+      <div class="fgrid2">
+        <div><label class="f" for="heName">Home headline</label><input type="text" id="heName" value="${esc(l.name)}" required></div>
+        <div><label class="f" for="heArea">Public town / area (Co. ${esc(l.county)})</label><input type="text" id="heArea" value="${esc(l.area)}" required></div>
+      </div>
+      <div class="fgrid3">
+        <div><label class="f" for="heFilm">Film &amp; TV rate (€ / hr)</label><input type="number" id="heFilm" min="30" step="5" value="${l.film}"></div>
+        <div><label class="f" for="heStills">Stills / photo rate (€ / hr)</label><input type="number" id="heStills" min="25" step="5" value="${l.stills}"></div>
+        <div><label class="f" for="heMinHrs">Minimum booking hours</label><select id="heMinHrs">${[3,4,6,8].map(h => `<option value="${h}" ${minH === h ? 'selected' : ''}>${h} hours minimum</option>`).join('')}</select></div>
+      </div>
+      <div class="fgrid3">
+        <div><label class="f" for="heCrew">Max crew size</label><input type="number" id="heCrew" min="3" max="150" value="${l.crew}"></div>
+        <div><label class="f" for="heDeposit">Damage deposit held by Django (€)</label><input type="number" id="heDeposit" min="250" step="50" value="${l.deposit || 1000}"></div>
+        <div class="pay-prev" style="padding:9px 12px;display:flex;flex-direction:column;justify-content:center">
+          <span class="muted" style="font-size:11px">Your 90% on 10h film day</span>
+          <b class="num up" style="font-size:16px">${fmt(ownerGets(l.film * 10))}</b>
+        </div>
+      </div>
+      <div><label class="f" for="heRooms">Shootable rooms &amp; features</label><input type="text" class="fw" id="heRooms" value="${esc(l.rooms)}"></div>
+      <div class="fgrid2">
+        <div><label class="f" for="heParking">Crew parking</label><input type="text" id="heParking" value="${esc(l.parking)}"></div>
+        <div><label class="f" for="hePower">Electrical power</label><input type="text" id="hePower" value="${esc(l.power)}"></div>
+      </div>
+      <div>
+        <label class="f" for="heRules">House rules &amp; off-limits spaces (one rule per line)</label>
+        <textarea id="heRules">${esc((l.rules || []).join('\n'))}</textarea>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <label class="f" style="margin:0">Room photos (${(l.photos || []).length})</label>
+          <div>
+            <input type="file" id="hdPhotoInput" accept="image/*" multiple style="display:none">
+            <button type="button" class="btn btn-sm" id="hdAddPhotoBtn">+ Upload room photos</button>
+          </div>
+        </div>
+        <div class="ph-thumbs">
+          ${(l.photos || []).map((p, idx) => `<div class="ph-thumb">
+            <img src="${p.src}" alt="${esc(p.label)}">
+            ${(l.photos || []).length > 1 ? `<button type="button" class="ph-rm" data-hd-rmphoto="${idx}" title="Remove photo">✕</button>` : ''}
+            <div style="padding:5px 8px;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.label)}</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div><button type="submit" class="btn btn-primary">Save listing changes</button></div>
+    </form>`;
+
+  // TAB 3: Availability & Blocked Dates
+  const blocks = l.blockedDates || [];
+  $('#hostDatesPanel').innerHTML = `
+    <div class="panel-h">
+      <div><h3>Availability &amp; blocked dates</h3><div class="muted" style="font-size:12.5px;margin-top:2px">Block family holidays or busy weeks so Django never disturbs you on dates that don't work.</div></div>
+    </div>
+    <form id="hostBlockForm" class="fgrid3" style="align-items:end">
+      <div><label class="f" for="hbStart">Unavailable from</label><input type="date" id="hbStart" value="2027-03-15" required></div>
+      <div><label class="f" for="hbEnd">Until</label><input type="date" id="hbEnd" value="2027-03-20" required></div>
+      <div><label class="f" for="hbNote">Private note (optional)</label><div style="display:flex;gap:8px"><input type="text" id="hbNote" placeholder="e.g. Family holiday" style="flex:1"><button type="submit" class="btn btn-primary" style="white-space:nowrap">Block dates</button></div></div>
+    </form>
+    <div style="margin-top:16px">
+      ${blocks.length ? blocks.map((bl, idx) => `<div class="blk-row">
+        <div><b>${esc(bl.from)} → ${esc(bl.to)}</b>${bl.note ? ` <span class="muted">· ${esc(bl.note)}</span>` : ''}</div>
+        <button type="button" class="btn btn-sm" data-rm-block="${idx}">Remove</button>
+      </div>`).join('') : '<div class="empty">No blocked dates set — your calendar is open for Django enquiries (you still approve every shoot personally).</div>'}
+    </div>`;
+
+  // TAB 4: Account & Private Payout Details
+  $('#hostAccountPanel').innerHTML = `
+    <div class="panel-h">
+      <div><h3>Account privacy &amp; morning-after payout details</h3><div class="muted" style="font-size:12.5px;margin-top:2px">Visible only to you and Django's founder — never shown to production companies or other homeowners.</div></div>
+    </div>
+    <div class="priv-split" style="margin-bottom:18px">
+      <div class="priv-box">
+        <div class="eyebrow" style="color:var(--primary)">🌐 Shown on your public page</div>
+        <ul style="margin:8px 0 0 18px;padding:0;line-height:1.65">
+          <li>Home title: <b>${esc(l.name)}</b></li>
+          <li>General area: <b>${esc(l.area)}, Co. ${esc(l.county)}</b></li>
+          <li>First name + initial: <b>${esc(l.host)}</b></li>
+          <li>Room photos, specs &amp; hourly rates</li>
+        </ul>
+      </div>
+      <div class="priv-box">
+        <div class="eyebrow" style="color:var(--success)">🔒 Kept 100% private to Django</div>
+        <ul style="margin:8px 0 0 18px;padding:0;line-height:1.65">
+          <li>Full name: <b>${esc(ownerAcc ? ownerAcc.name : l.host)}</b></li>
+          <li>Email &amp; phone: <b>${esc(ownerAcc ? `${ownerAcc.email} · ${ownerAcc.phone || 'Not set'}` : 'Managed offline by Founder')}</b></li>
+          <li>Street address / Eircode: <b>${esc((ownerAcc && ownerAcc.address) || 'On file with Django')}</b></li>
+          <li>Payout IBAN: <b>${esc(maskIban(ownerAcc && ownerAcc.iban))}</b></li>
+        </ul>
+      </div>
+    </div>
+    ${ownerAcc ? `<form id="hostAccForm" style="display:grid;gap:12px">
+      <div class="fgrid2">
+        <div><label class="f" for="haName">Full name (private)</label><input type="text" id="haName" value="${esc(ownerAcc.name)}" required></div>
+        <div><label class="f" for="haEmail">Login email</label><input type="email" id="haEmail" value="${esc(ownerAcc.email)}" required></div>
+        <div><label class="f" for="haPhone">Mobile / WhatsApp (for Django founder)</label><input type="tel" id="haPhone" value="${esc(ownerAcc.phone || '')}"></div>
+        <div><label class="f" for="haIban">Bank IBAN (for 90% morning-after payouts)</label><input type="text" id="haIban" placeholder="IE00 AIBK 9311 5200 0000 00" value="${esc(ownerAcc.iban || '')}"></div>
+      </div>
+      <div class="fgrid2">
+        <div><label class="f" for="haAddr">Private street address &amp; Eircode</label><input type="text" id="haAddr" value="${esc(ownerAcc.address || '')}"></div>
+        <div><label class="f" for="haPass">New password (leave blank to keep current)</label><input type="password" id="haPass" placeholder="6+ characters to change password" autocomplete="new-password"></div>
+      </div>
+      <div><button type="submit" class="btn btn-primary">Save private account details</button></div>
+    </form>` : `<div class="muted" style="font-size:13px">This is a Sprout showcase home without a separate external homeowner login. As Founder, you manage it directly.</div>`}`;
 }
-$('#hostSel').innerHTML = LISTINGS.map(l => `<option value="${l.id}">${l.name}</option>`).join('');
-$('#hostSel').addEventListener('change', e => { hostId = e.target.value; renderHost(); });
+
+document.addEventListener('submit', e => {
+  if (e.target.id === 'hostEditForm'){
+    e.preventDefault();
+    const l = L(hostId);
+    if (!l) return;
+    const rules = $('#heRules').value.split('\n').map(x => x.trim()).filter(Boolean);
+    saveListingEdit(l.id, {
+      name: $('#heName').value.trim() || l.name,
+      area: $('#heArea').value.trim() || l.area,
+      film: Math.max(30, +$('#heFilm').value || l.film),
+      stills: Math.max(25, +$('#heStills').value || l.stills),
+      minHours: +$('#heMinHrs').value || 3,
+      crew: Math.max(3, +$('#heCrew').value || l.crew),
+      deposit: Math.max(250, +$('#heDeposit').value || 1000),
+      rooms: $('#heRooms').value.trim() || l.rooms,
+      parking: $('#heParking').value.trim() || l.parking,
+      power: $('#hePower').value.trim() || l.power,
+      rules
+    });
+    toast('Saved! Your home details, rates and rules are updated live.');
+    renderHost();
+  }
+  else if (e.target.id === 'hostBlockForm'){
+    e.preventDefault();
+    const l = L(hostId);
+    if (!l) return;
+    const from = $('#hbStart').value, to = $('#hbEnd').value, note = $('#hbNote').value.trim();
+    if (!from || !to) return;
+    const next = [...(l.blockedDates || []), { from, to, note }];
+    saveListingEdit(l.id, { blockedDates: next });
+    toast(`Blocked ${from} → ${to}. Django won't book shoots on those dates.`);
+    renderHost();
+  }
+  else if (e.target.id === 'hostAccForm'){
+    e.preventDefault();
+    const sess = getSession();
+    const targetAcc = (sess && sess.role === 'homeowner') ? sess : accountForListing(hostId);
+    if (!targetAcc) return;
+    const nm = $('#haName').value.trim();
+    const parts = nm.split(/\s+/);
+    const pub = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+    const res = updateAccountDetails(targetAcc.id, {
+      name: nm, publicHost: pub, email: $('#haEmail').value.trim(),
+      phone: $('#haPhone').value.trim(), iban: $('#haIban').value.trim(),
+      address: $('#haAddr').value.trim(), newPassword: $('#haPass').value
+    });
+    if (res && !res.ok){ toast(res.error); return; }
+    saveListingEdit(hostId, { host: pub });
+    toast('Private account & payout details saved.');
+    renderAuthNav('host');
+    renderHost();
+  }
+});
 
 /* ---------- console (founder request inbox & homeowner liaison) ---------- */
 function ownerPitchText(b, l){
@@ -938,14 +1885,20 @@ function renderConsole(){
       </div>
 
       <div class="inbox-owner">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
           <div>
             <div class="eyebrow" style="font-size:10.5px">Private homeowner to contact</div>
-            <div style="font-weight:700;font-size:14px;margin-top:2px">${esc(l.host)}</div>
+            <div style="font-weight:700;font-size:14px;margin-top:2px">${esc((accountForListing(l.id)?.name) || l.host)}</div>
             <div class="muted" style="font-size:12px">${esc(l.hostRole)} · Owner gets <b class="up num">${fmt(ownerGets(b.value))}</b> (90%)</div>
+            ${accountForListing(l.id) ? `<div class="muted" style="font-size:11.5px;margin-top:2px">${esc(accountForListing(l.id).email)}${accountForListing(l.id).phone ? ' · ' + esc(accountForListing(l.id).phone) : ''}</div>` : ''}
           </div>
-          <button class="btn btn-sm" type="button" data-copy-pitch="${b.id}">Copy message</button>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="btn btn-sm" type="button" data-open-host="${esc(l.id)}" title="Open this homeowner's dashboard">Owner dashboard →</button>
+            <button class="btn btn-sm" type="button" data-copy-pitch="${b.id}">Copy message</button>
+          </div>
         </div>
+        ${(loadOwnerBookingNotes()[b.id]?.answer) ? `<div style="font-size:12px;padding:7px 10px;border-radius:8px;font-weight:600;background:${loadOwnerBookingNotes()[b.id].answer === 'yes' ? 'color-mix(in srgb,var(--success) 14%,var(--card))' : 'color-mix(in srgb,var(--error) 13%,var(--card))'}" class="${loadOwnerBookingNotes()[b.id].answer === 'yes' ? 'up' : 'down'}">💬 Homeowner replied in dashboard: <b>${loadOwnerBookingNotes()[b.id].answer === 'yes' ? '✓ Dates work' : '✕ Dates do not suit'}</b>${loadOwnerBookingNotes()[b.id].note ? ` — "${esc(loadOwnerBookingNotes()[b.id].note)}"` : ''}</div>` : ''}
+        ${(l.blockedDates && l.blockedDates.length) ? `<div style="font-size:11.5px;color:var(--warning);font-weight:600">📅 Owner blocked dates: ${l.blockedDates.map(d => esc(d.from + '→' + d.to)).join(', ')}</div>` : ''}
         <div class="inbox-script">${esc(pitch)}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
           <button class="btn btn-sm ${b.status === 'talking' ? 'btn-ok' : ''}" type="button" data-talk="${b.id}">${b.status === 'talking' ? '✓ Spoke to owner' : 'Mark spoke to owner'}</button>
@@ -974,7 +1927,32 @@ function renderConsole(){
     `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">Co. ${c}</span><span class="num">${fmt(v)}</span></div><div class="bar"><i style="width:${v / cmax * 100}%"></i></div></div>`).join('') +
     `<div class="muted" style="font-size:12px;border-top:1px solid var(--border);padding-top:10px">Period homes and estates earn the most per booking. Recruit more of them near the Wicklow and Kildare studios.</div>`;
 
+  renderFounderOwnersTable();
   renderBookingsTable();
+}
+
+function renderFounderOwnersTable(){
+  const tbl = $('#ownerDirTable');
+  if (!tbl) return;
+  const q = (($('#ownerDirSearch') && $('#ownerDirSearch').value) || '').trim().toLowerCase();
+  const rows = LISTINGS.filter(l => {
+    if (!q) return true;
+    const acc = accountForListing(l.id);
+    return `${l.name} ${l.area} ${l.county} ${l.host} ${acc ? acc.name + ' ' + acc.email + ' ' + acc.phone + ' ' + (acc.address || '') : ''}`.toLowerCase().includes(q);
+  }).sort((a, b) => (!!accountForListing(b.id) - !!accountForListing(a.id)));
+
+  tbl.innerHTML = `<thead><tr><th>Home &amp; status</th><th>Homeowner (private to you)</th><th>Private contact &amp; Eircode</th><th>Rates &amp; min</th><th>Blocked dates</th><th>Dashboard</th></tr></thead><tbody>` +
+    (rows.slice(0, 14).map(l => {
+      const acc = accountForListing(l.id);
+      return `<tr>
+        <td><a href="location.html?id=${encodeURIComponent(l.id)}" style="font-weight:650;color:inherit;text-decoration:underline">${esc(l.name)}</a><div class="muted" style="font-size:12px">${esc(l.area)}, Co. ${esc(l.county)} · ${l.listingStatus === 'paused' ? '<span style="color:var(--warning)">Paused</span>' : '<span class="up">Live</span>'}</div></td>
+        <td><div style="font-weight:600">${esc(acc ? acc.name : l.host)}</div><div>${acc ? '<span class="badge b-ok">★ Connected account</span>' : '<span class="badge b-neutral">Showcase</span>'}</div></td>
+        <td style="font-size:12px">${acc ? `<div>${esc(acc.email)} · ${esc(acc.phone || '—')}</div><div class="muted">${esc(acc.address || 'No street address yet')} · IBAN ${esc(maskIban(acc.iban))}</div>` : '<span class="muted">Managed by Django desk</span>'}</td>
+        <td class="num" style="font-size:12.5px">${fmt(l.stills)}–${fmt(l.film)}/hr<div class="muted" style="font-size:11.5px">${l.minHours || 3}h min</div></td>
+        <td style="font-size:12px">${(l.blockedDates && l.blockedDates.length) ? l.blockedDates.map(d => `<span class="badge b-warn">${esc(d.from)}→${esc(d.to)}</span>`).join(' ') : '<span class="muted">Open</span>'}</td>
+        <td><button type="button" class="btn btn-sm btn-primary" data-open-host="${esc(l.id)}">Open dashboard →</button></td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">No matching homeowner accounts.</td></tr>') + '</tbody>';
 }
 
 function renderBookingsTable(){
@@ -1057,11 +2035,49 @@ document.addEventListener('click', e => {
   renderPolicies();
 });
 /* ---------- navigation & events ---------- */
-const VIEWS = { site:renderSite, search:renderSearch, host:renderHost, console:renderConsole, policies:() => { renderPolicies(); if (window.playPolicyMascot) window.playPolicyMascot(); } };
+const VIEWS = {
+  site: renderSite,
+  search: renderSearch,
+  onboard: renderOnboard,
+  host: renderHost,
+  console: renderConsole,
+  policies: () => { renderPolicies(); if (window.playPolicyMascot) window.playPolicyMascot(); }
+};
 function go(v, keepHash){
   if (!VIEWS[v]) v = 'site';
+  const session = getSession();
+
+  // STRICT ACCESS CONTROL:
+  // 1) Only Founder can access Your Console (#view-console)
+  if (v === 'console' && !canAccessConsole(session)){
+    if (!session){
+      renderAuthNav('site');
+      document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-site'));
+      renderSite();
+      openAuthModal('Founder sign-in required. Visitors, production companies and homeowners cannot access the Founder Console.', 'console');
+      return;
+    }
+    toast("Only Django's founder can access the Founder Console.");
+    v = 'host';
+  }
+  // 2) Only a signed-in Homeowner (for their own home) or Founder (for all homes) can access #view-host
+  if (v === 'host' && !session){
+    renderAuthNav('site');
+    document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-site'));
+    renderSite();
+    openAuthModal("Homeowner dashboards are private to each homeowner's account. Sign in — or list your home to create your account.", "host");
+    return;
+  }
+  if (v === 'host' && session && session.role === 'homeowner'){
+    const allowed = session.listingIds || [];
+    if (allowed.length && !allowed.includes(hostId)){
+      hostId = allowed[0];
+      toast('Homeowner dashboards are private — showing your own connected home.');
+    }
+  }
+
   document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'view-' + v));
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  renderAuthNav(v);
   if (!keepHash && history.replaceState) history.replaceState(null, '', v === 'site' ? location.pathname : '#' + v);
   window.scrollTo({ top:0 });
   updateNavInbox();
@@ -1095,8 +2111,70 @@ function setBookingStatus(id, status){
 $('#bkSearch').addEventListener('input', renderBookingsTable);
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-go],[data-style],[data-talk],[data-copy-pitch],[data-accept],[data-decline],[data-set-status],[data-sort-ref],[data-check],[data-bf]');
+  if (e.target.id === 'btnTogglePause'){
+    const l = L(hostId);
+    if (l){
+      const next = l.listingStatus === 'paused' ? 'live' : 'paused';
+      saveListingEdit(l.id, { listingStatus: next });
+      toast(next === 'paused' ? 'Listing paused — you will not receive new shoot requests until you resume.' : 'Listing is live on Django again!');
+      renderHost();
+    }
+    return;
+  }
+  if (e.target.id === 'hdAddPhotoBtn'){ $('#hdPhotoInput') && $('#hdPhotoInput').click(); return; }
+
+  const el = e.target.closest('[data-go],[data-open-signin],[data-signout],[data-open-host],[data-htab],[data-jump-htab],[data-owner-ans],[data-hd-rmphoto],[data-rm-block],[data-style],[data-talk],[data-copy-pitch],[data-accept],[data-decline],[data-set-status],[data-sort-ref],[data-bf]');
   if (!el) return;
+  if (el.dataset.openSignin){ openAuthModal(); return; }
+  if (el.dataset.signout){
+    setSession(null);
+    toast('Signed out.');
+    go('site');
+    return;
+  }
+  if (el.dataset.openHost){
+    const sess = getSession();
+    if (sess && sess.role === 'founder'){
+      hostId = el.dataset.openHost;
+      hostTab = 'overview';
+      go('host');
+    }
+    return;
+  }
+  if (el.dataset.htab){ setHostTab(el.dataset.htab); return; }
+  if (el.dataset.jumpHtab){ setHostTab(el.dataset.jumpHtab); window.scrollTo({ top:140, behavior:'smooth' }); return; }
+  if (el.dataset.ownerAns){
+    const bid = +el.dataset.bid;
+    const noteIn = document.getElementById('hnote-' + bid);
+    const note = (noteIn && noteIn.value.trim()) || '';
+    const ans = el.dataset.ownerAns;
+    saveOwnerBookingNote(bid, { answer: ans, note });
+    const b = BOOKINGS.find(x => x.id === bid);
+    if (b && b.status === 'requested'){ b.status = 'talking'; saveStatusOverride(bid, 'talking'); syncExtraStatus(bid, 'talking'); }
+    toast(ans === 'yes' ? 'Sent to Django! We know those dates work for you.' : 'Sent to Django — we will decline or check other dates.');
+    renderHost();
+    return;
+  }
+  if (el.dataset.hdRmphoto !== undefined){
+    const l = L(hostId);
+    if (l && (l.photos || []).length > 1){
+      const next = l.photos.slice();
+      next.splice(+el.dataset.hdRmphoto, 1);
+      saveListingEdit(l.id, { photos: next });
+      renderHost();
+    }
+    return;
+  }
+  if (el.dataset.rmBlock !== undefined){
+    const l = L(hostId);
+    if (l){
+      const next = (l.blockedDates || []).slice();
+      next.splice(+el.dataset.rmBlock, 1);
+      saveListingEdit(l.id, { blockedDates: next });
+      renderHost();
+    }
+    return;
+  }
   if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.style){ styleF = el.dataset.style; renderSearch(); }
   else if (el.dataset.copyPitch){
@@ -1123,10 +2201,6 @@ document.addEventListener('click', e => {
     bookAsc = !bookAsc;
     renderBookingsTable();
   }
-  else if (el.dataset.check !== undefined){
-    const c = CHECK[hostId][+el.dataset.check]; c.done = !c.done; renderHost();
-    if (c.done) toast(`Nice: listings with this get ${c.boost}`);
-  }
   else if (el.dataset.bf){
     bookF = el.dataset.bf;
     document.querySelectorAll('#bkChips .chip').forEach(c => c.classList.toggle('on', c === el));
@@ -1138,9 +2212,17 @@ document.addEventListener('keydown', e => {
 });
 
 (function initRoute(){
-  updateNavInbox();
+  const sess = getSession();
   const qp = new URLSearchParams(location.search);
-  if (qp.get('host') && L(qp.get('host'))) hostId = qp.get('host');
+  if (qp.get('host') && L(qp.get('host'))){
+    if (sess && sess.role === 'founder') hostId = qp.get('host');
+    else if (sess && sess.role === 'homeowner' && (sess.listingIds || []).includes(qp.get('host'))) hostId = qp.get('host');
+  } else if (sess && sess.role === 'homeowner' && (sess.listingIds || [])[0]){
+    hostId = sess.listingIds[0];
+  }
+  renderAuthNav('site');
+  updateNavInbox();
+  if (qp.get('signin') === '1') setTimeout(() => openAuthModal(), 80);
   const h = (location.hash || '').replace(/^#/, '');
   if (h && VIEWS[h]) go(h, true);
   else renderSite();
