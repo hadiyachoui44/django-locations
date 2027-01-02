@@ -121,9 +121,12 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .nav-cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:5px;border-radius:999px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary)}
 .seg button.on .nav-cnt{background:var(--primary-foreground);color:var(--primary)}
 .inbox-list{display:grid;gap:12px}
-.inbox-card{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--background)}
+.inbox-card{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--background);transition:background .2s,border-color .2s}
+.inbox-card.is-talking{background:color-mix(in srgb,var(--success) 8%,var(--card));border-color:color-mix(in srgb,var(--success) 38%,var(--border))}
 .inbox-owner{padding:13px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
 .inbox-script{padding:9px 11px;border-radius:8px;background:color-mix(in srgb,var(--primary) 6%,var(--card));border:1px dashed var(--border);font-size:12.5px;line-height:1.45;color:var(--foreground)}
+.inbox-card.is-talking .inbox-script{background:color-mix(in srgb,var(--success) 8%,var(--card));border-color:color-mix(in srgb,var(--success) 35%,var(--border))}
+.badge.b-ok-solid{background:var(--success);color:#fff}
 @media(max-width:860px){.inbox-card{grid-template-columns:1fr}}
 .bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--foreground) 9%,transparent);overflow:hidden;margin-top:8px}
 .bar > i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .5s ease}
@@ -613,7 +616,7 @@ function updateNavInbox(){
 const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice(0, 2).toUpperCase();
 const statusBadge = s => ({
   requested:'<span class="badge b-warn">New in your inbox</span>',
-  talking:'<span class="badge b-ok">✓ Spoke to owner</span>',
+  talking:'<span class="badge b-ok-solid">✓ Spoke to owner</span>',
   confirmed:'<span class="badge b-ok">Confirmed</span>',
   completed:'<span class="badge b-ok">Paid out</span>',
   declined:'<span class="badge b-neutral">Declined</span>' }[s]);
@@ -888,7 +891,7 @@ function renderConsole(){
     const l = L(b.listing);
     const prodPays = b.value + serviceFee(b.value);
     const pitch = ownerPitchText(b, l);
-    return `<div class="inbox-card">
+    return `<div class="inbox-card ${b.status === 'talking' ? 'is-talking' : ''}">
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <span style="font-weight:750;font-size:15px">#DJ-${b.id} · ${esc(b.production)}</span>
