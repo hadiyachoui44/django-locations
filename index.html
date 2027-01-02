@@ -368,6 +368,84 @@ textarea{resize:vertical;min-height:74px;width:100%}
 @media(max-width:740px){
   .ob-steps,.fgrid2,.fgrid3,.priv-split{grid-template-columns:1fr}
 }
+
+/* ---------- Phineas & Form: 4-step maximum-conversion onboarding (#view-onboard) ---------- */
+.lh-shell{padding:26px 0 56px}
+.lh-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}
+.lh-top h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.03em;margin-top:4px}
+.lh-trustbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lh-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--border)}
+.lh-pill b{color:var(--success)}
+.lh-grid{display:grid;grid-template-columns:1.38fr .92fr;gap:24px;align-items:start}
+.lh-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.lh-stepbtn{all:unset;cursor:pointer;padding:10px 11px;border-radius:11px;border:1px solid var(--border);background:var(--card);transition:.15s;min-width:0}
+.lh-stepbtn:hover{border-color:var(--primary)}
+.lh-stepbtn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.lh-stepbtn .sn{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground);display:flex;justify-content:space-between;align-items:center}
+.lh-stepbtn .st{font-size:13px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-stepbtn.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+.lh-stepbtn.on .sn{color:var(--primary)}
+.lh-stepbtn.done .sn b{color:var(--success)}
+.lh-card{padding:24px}
+.lh-card h3{font-size:21px;letter-spacing:-.02em}
+.lh-sub{font-size:14px;color:var(--muted-foreground);margin-top:4px}
+.lh-sec{margin-top:18px}
+.lh-lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700;margin-bottom:7px}
+.lh-lbl span.priv{font-size:11.5px;font-weight:600;color:var(--success);background:color-mix(in srgb,var(--success) 12%,transparent);padding:2px 8px;border-radius:999px}
+.lh-styles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.lh-st{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 11px;border-radius:12px;border:1px solid var(--border);background:var(--card);transition:.15s}
+.lh-st:hover{border-color:var(--primary);transform:translateY(-1px)}
+.lh-st:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.lh-st img{width:54px;height:42px;object-fit:cover;border-radius:8px;flex:none}
+.lh-st .t{font-size:13.5px;font-weight:700;line-height:1.2}
+.lh-st .s{font-size:11.5px;color:var(--muted-foreground);margin-top:2px;line-height:1.25}
+.lh-st.on{border-color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+.lh-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lh-row3{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:10px}
+.lh-inp{width:100%;font:inherit;font-size:14px;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:10px;padding:10px 12px;transition:border-color .15s}
+.lh-inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.lh-chips{display:flex;flex-wrap:wrap;gap:7px}
+.lh-chip{all:unset;box-sizing:border-box;cursor:pointer;font-size:13px;font-weight:600;padding:8px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--foreground);display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.lh-chip:hover{border-color:var(--primary)}
+.lh-chip:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.lh-chip.on{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.lh-chip.pri.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.lh-hint{margin-top:7px;padding:9px 12px;border-radius:10px;font-size:12.5px;background:color-mix(in srgb,var(--primary) 7%,var(--background));border:1px solid color-mix(in srgb,var(--primary) 22%,var(--border));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lh-pmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.lh-pm{all:unset;box-sizing:border-box;cursor:pointer;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;gap:4px;transition:.15s}
+.lh-pm:hover{border-color:var(--primary)}
+.lh-pm.on{border-color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+.lh-pm .pt{font-weight:700;font-size:13.5px}
+.lh-pm .ps{font-size:12px;color:var(--muted-foreground);line-height:1.35}
+.lh-drop{margin-top:14px;border:2px dashed color-mix(in srgb,var(--primary) 42%,var(--border));border-radius:14px;padding:20px;text-align:center;background:color-mix(in srgb,var(--primary) 4%,var(--background));cursor:pointer;transition:.15s}
+.lh-drop:hover,.lh-drop.drag{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,var(--background))}
+.lh-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.lh-slot{position:relative;aspect-ratio:3/2;border-radius:11px;overflow:hidden;border:1px solid var(--border);background:var(--background);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center}
+.lh-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lh-slot .sl-cap{position:absolute;left:7px;bottom:7px;right:7px;background:rgba(20,17,14,.74);color:#fff;font-size:11px;font-weight:600;padding:3px 7px;border-radius:7px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-slot .sl-del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(20,17,14,.78);color:#fff;font-weight:700;cursor:pointer;display:grid;place-items:center;font-size:13px}
+.lh-ratebox{padding:16px;border-radius:13px;background:color-mix(in srgb,var(--primary) 6%,var(--background));border:1px solid var(--border)}
+.lh-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+.lh-side{position:sticky;top:80px;display:grid;gap:14px}
+.lh-earn{padding:18px 20px}
+.lh-earn .big{font-size:30px;font-weight:750;letter-spacing:-.03em;color:var(--success)}
+.lh-err{margin-top:12px;padding:10px 13px;border-radius:10px;background:color-mix(in srgb,var(--error) 10%,var(--card));border:1px solid color-mix(in srgb,var(--error) 35%,var(--border));color:var(--error);font-size:13px;font-weight:600}
+.lh-faq{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.lh-faq details{padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border)}
+.lh-faq summary{cursor:pointer;font-weight:700;font-size:14px}
+.lh-faq p{margin-top:8px;font-size:13px;color:var(--muted-foreground);line-height:1.55}
+.lh-mobbar{display:none}
+@media(max-width:920px){
+  .lh-grid{grid-template-columns:1fr}
+  .lh-side{position:static}
+  .lh-mobbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--foreground);color:var(--background);margin-bottom:14px;font-size:13px}
+}
+@media(max-width:640px){
+  .lh-steps{grid-template-columns:repeat(2,1fr)}
+  .lh-styles,.lh-row2,.lh-row3,.lh-pmodes,.lh-faq{grid-template-columns:1fr}
+  .lh-slots{grid-template-columns:repeat(2,1fr)}
+  .lh-card{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -417,7 +495,7 @@ textarea{resize:vertical;min-height:74px;width:100%}
     <div class="eyebrow">How it works</div>
     <h2>Three steps from spare room to screen.</h2>
     <div class="steps">
-      <div class="card step"><div class="n">1</div><h3>List your home</h3><p class="muted">Send us photos and a few details: rooms, parking, power. Your surname, phone number and street address stay completely private.</p></div>
+      <div class="card step"><div class="n">1</div><h3>List your home in 90 seconds</h3><p class="muted">Tap your rooms, parking and hourly rate — upload phone snaps now or send them later. Your name, phone and street address stay completely private.</p><button class="linkbtn" data-go="onboard" style="margin-top:8px">Start listing your home →</button></div>
       <div class="card step"><div class="n">2</div><h3>We talk to you personally</h3><p class="muted">Productions send requests to Django — never straight to your phone. We check their brief and insurance first, then call or message you with the dates, crew size and your 90% payout. You tell us yes or no.</p></div>
       <div class="card step"><div class="n">3</div><h3>Get paid</h3><p class="muted">Once you say yes to us, the production pays Django upfront. We send 90% of the location fee to your bank the morning after your shoot wraps.</p></div>
     </div>
@@ -426,7 +504,10 @@ textarea{resize:vertical;min-height:74px;width:100%}
   <div class="section"><div class="wrap">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
       <div><div class="eyebrow">Scouted across Ireland</div><h2>From cliff houses and estates to student flats.</h2><div class="muted" style="font-size:14px;margin-top:4px">Every kind of Irish home gets booked — click any listing to explore every room.</div></div>
-      <button class="btn" data-go="search" id="see-all">See all 30 locations →</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" data-go="onboard" id="feat-list">Put your home here →</button>
+        <button class="btn" data-go="search" id="see-all">See all 30 locations →</button>
+      </div>
     </div>
     <div class="loc-grid" id="featured" style="margin-top:24px"></div>
   </div></div>
@@ -442,18 +523,19 @@ textarea{resize:vertical;min-height:74px;width:100%}
     </div>
   </div></div>
 
-  <footer><div class="wrap muted">Django: clickable prototype curated with Sprout the Scout. All data is simulated and photos are AI-generated. · <button class="linkbtn" data-go="policies" id="foot-policies">Policies &amp; cancellations</button></div></footer>
+  <footer><div class="wrap muted">Django Ireland · Film, TV &amp; photo shoot locations · <button class="linkbtn" data-go="onboard" id="foot-list">List your home</button> · <button class="linkbtn" data-go="policies" id="foot-policies">Policies &amp; cancellations</button></div></footer>
 </section>
 
 <!-- ============ SEARCH ============ -->
 <section class="view" id="view-search"><div class="wrap">
   <div class="apphead">
     <div><div class="eyebrow">For productions · Curated by Sprout the Scout</div><h2>Find a location across Ireland</h2><div class="muted" id="searchSub" style="font-size:13px">30 Irish homes across 19 counties — cliffs, period houses, modest terraces, regular flats, student shares &amp; new builds.</div></div>
+    <button class="btn btn-primary btn-sm" data-go="onboard">+ List your home</button>
   </div>
   <div class="toolbar">
     <div class="chips" id="styleChips"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <select id="countySel" aria-label="County"><option value="">All 19 counties</option></select>
+      <select id="countySel" aria-label="County"><option value="">All counties</option></select>
       <select id="sortSel" aria-label="Sort locations">
         <option value="featured">Sort: Scout mix</option>
         <option value="low">Lowest hourly rate</option>
@@ -466,19 +548,10 @@ textarea{resize:vertical;min-height:74px;width:100%}
   <div class="loc-grid" id="results" style="margin-bottom:40px"></div>
 </div></section>
 
-<!-- ============ LIST YOUR HOME & CREATE ACCOUNT ============ -->
-<section class="view" id="view-onboard"><div class="wrap"><div class="ob-wrap">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
-    <div>
-      <div class="eyebrow">Homeowner onboarding</div>
-      <h2 style="font-size:28px;margin-top:4px">Put your home on Django</h2>
-      <p class="muted" style="margin-top:4px;font-size:14px">Free to list · Keep 90% of every shoot fee · Create your private homeowner account as you list.</p>
-    </div>
-    <button class="linkbtn" type="button" id="obSignInLink">Already have an account? Sign in →</button>
-  </div>
-  <div class="ob-steps" id="obSteps"></div>
-  <div class="card ob-card" id="obCard"></div>
-</div></div></section>
+<!-- ============ LIST YOUR HOME & CREATE ACCOUNT (PHINEAS AND FORM) ============ -->
+<section class="view" id="view-onboard">
+  <div class="wrap lh-shell" id="lhRoot"></div>
+</section>
 
 <!-- ============ OPTIMIZED HOMEOWNER DASHBOARD (CONNECTED TO ACCOUNT) ============ -->
 <section class="view" id="view-host"><div class="wrap">
@@ -558,7 +631,10 @@ textarea{resize:vertical;min-height:74px;width:100%}
         <h3>Homeowner accounts &amp; houses — Founder master access</h3>
         <div class="muted" style="font-size:12.5px;margin-top:2px">Only you can open every homeowner's dashboard, see private contacts/Eircodes, and check blocked dates.</div>
       </div>
-      <input type="text" id="ownerDirSearch" placeholder="Search homeowner, email, county, home…" style="width:260px" aria-label="Search homeowner accounts">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-sm" id="btnExportLeads" type="button">Export leads CSV</button>
+        <input type="text" id="ownerDirSearch" placeholder="Search homeowner, email, county, home…" style="width:240px" aria-label="Search homeowner accounts">
+      </div>
     </div>
     <div class="tablewrap"><table id="ownerDirTable"></table></div>
   </div>
@@ -1043,7 +1119,6 @@ function closeAuthModal(){
 $('#authClose').addEventListener('click', closeAuthModal);
 $('#authModal').addEventListener('click', e => { if (e.target.id === 'authModal') closeAuthModal(); });
 $('#authToOnboard').addEventListener('click', () => { closeAuthModal(); go('onboard'); });
-$('#obSignInLink').addEventListener('click', () => openAuthModal('Sign in to access your homeowner dashboard or add another home.', 'host'));
 
 $('#authForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -1068,67 +1143,104 @@ $('#authForm').addEventListener('submit', e => {
   pendingRouteAfterAuth = null;
 });
 
-/* ---------- 3-step "List your home & create account" onboarding ---------- */
+/* ---------- Phineas & Form: 4-step maximum-conversion "List your home & create account" ---------- */
 const IRISH_COUNTIES = ['Antrim','Armagh','Carlow','Cavan','Clare','Cork','Derry','Donegal','Down','Dublin','Fermanagh','Galway','Kerry','Kildare','Kilkenny','Laois','Leitrim','Limerick','Longford','Louth','Mayo','Meath','Monaghan','Offaly','Roscommon','Sligo','Tipperary','Tyrone','Waterford','Westmeath','Wexford','Wicklow'];
 
-const STYLE_PRESETS = {
-  'Period & Heritage': ['img/georgian.jpg', 'img/loc/georgian_2.jpg', 'img/loc/georgian_3.jpg'],
-  'Modern & Architectural': ['img/modern.jpg', 'img/loc/modern_2.jpg', 'img/loc/modern_3.jpg'],
-  'Cliff & Coastal': ['img/loc/cliff_clare_1.jpg', 'img/loc/cliff_clare_2.jpg', 'img/loc/cliff_clare_3.jpg'],
-  'Country Estates': ['img/estate.jpg', 'img/loc/estate_2.jpg', 'img/loc/estate_3.jpg'],
-  'Rural & Traditional': ['img/farmhouse.jpg', 'img/cottage.jpg'],
-  'Everyday & Modest Irish': ['img/terrace.jpg', 'img/loc/council_limerick_1.jpg'],
-  'Apartments & Flats': ['img/loc/apt_docklands_1.jpg', 'img/loc/apt_docklands_2.jpg']
-};
-
-const COMMON_RULES = [
-  'Main bedroom and personal wardrobes are off-limits.',
-  'Protective felt pads / rubber cups under all tripods and lighting stands.',
-  'Shoe covers indoors on wet days; no smoking or vaping on site.',
-  'Daytime shoots 8:00 AM – 7:00 PM unless agreed in advance.'
+const LH_STYLES = [
+  { id:'Old & Period',    base:185, img:'img/georgian.jpg',                 sub:'Georgian, Victorian, thatched or stone rectory', era:'Period Irish Home' },
+  { id:'New & Modern',    base:195, img:'img/loc/cliff_clare_2.jpg',        sub:'Architect glass, A-rated new-build or extension', era:'Contemporary Architectural Home' },
+  { id:'Cliff & Coastal', base:190, img:'img/loc/cliff_clare_1.jpg',        sub:'Sea-view house, headland cottage or harbour home', era:'Coastal Irish Property' },
+  { id:'Gritty & Modest', base:100, img:'img/loc/council_limerick_1.jpg',   sub:'Pebble-dash terrace, 1970s bungalow or bedsit — TV dramas love these!', era:'Authentic Character Home' },
+  { id:'Apartment',       base:120, img:'img/loc/apt_docklands_1.jpg',      sub:'City flat, balcony apartment or duplex', era:'Modern Urban Apartment' },
+  { id:'Student Flat',    base:100, img:'img/loc/student_galway_2.jpg',     sub:'Lived-in house-share or attic flat — don\'t tidy!', era:'Lived-In House-Share' },
+  { id:'Rural & Farm',    base:140, img:'img/loc/farmhouse_2.jpg',          sub:'Farmhouse, converted barn, croft or yard', era:'Traditional Rural Property' },
+  { id:'Estate & Manor',  base:370, img:'img/estate.jpg',                   sub:'Country house, manor, castle or demesne', era:'Historic Country Estate' },
 ];
-
-let obStep = 1;
-const OB = {
-  title: '', area: '', county: 'Dublin', style: 'Period & Heritage',
-  era: '', beds: 3, sqm: 145, rooms: '',
-  parking: 'Private driveway for 2–3 crew vans', power: 'Standard domestic single-phase (13A sockets throughout)',
-  privateAddress: '',
-  photos: [],
-  film: 180, stills: 95, minHours: 3, crew: 22, deposit: 1000,
-  pickedRules: [COMMON_RULES[0], COMMON_RULES[1]], customRule: '',
-  name: '', email: '', phone: '', iban: '', pass: '', pass2: ''
-};
-
-function prefillOnboardFromQuiz(){
-  if (QA.area){
-    const cMap = { dublin:'Dublin', belt:'Wicklow', city:'Cork', rural:'Galway' };
-    OB.county = cMap[QA.area] || 'Dublin';
-  }
-  if (QA.type){
-    const sMap = {
-      apt:'Apartments & Flats', terr:'Everyday & Modest Irish', semi:'Everyday & Modest Irish',
-      modern:'Modern & Architectural', period:'Period & Heritage', farm:'Rural & Traditional', estate:'Country Estates'
-    };
-    OB.style = sMap[QA.type] || 'Period & Heritage';
-  }
-  if (QA.size){
-    OB.beds = QA.size === 's' ? 2 : (QA.size === 'l' ? 5 : 3);
-    OB.sqm  = QA.size === 's' ? 85 : (QA.size === 'l' ? 260 : 145);
-  }
-  if (QA.park){
-    OB.parking = QA.park === 'big' ? 'Private driveway or yard for 3+ tech vans' : (QA.park === 'small' ? 'Off-street space for 1–2 vehicles + street parking' : 'On-street residential parking');
-  }
-  if (QA.area && QA.type && QA.size && QA.park && QA.days){
-    const r = quizResult();
-    OB.film = r.hr;
-    OB.stills = Math.max(45, Math.round(r.hr * 0.55 / 5) * 5);
-  }
-  if (QA.name) OB.name = QA.name;
-  if (QA.email) OB.email = QA.email;
-  if (QA.phone) OB.phone = QA.phone;
-  obStep = 1;
-}
+const LH_COUNTIES = [
+  ['Dublin','Leinster',1.16,'20–35 min from Ardmore & Dublin production offices — highest year-round shoot volume'],
+  ['Wicklow','Leinster',1.14,'Right beside Ardmore Studios (Bray) & Ashford Studios — Ireland\'s #1 drama belt'],
+  ['Kildare','Leinster',1.10,'35–45 min from Dublin & Ardmore crews — strong period, new-build & country demand'],
+  ['Meath','Leinster',1.08,'Easy M3/M1 run for Dublin camera trucks & Boyne Valley period shoots'],
+  ['Cork','Munster',1.02,'Strong southern commercial, coastal & feature film hub'],
+  ['Galway','Connacht',1.03,'TG4, Connemara & West Coast drama hub'],
+  ['Limerick','Munster',1.04,'Home to Troy Studios — high international TV & feature demand'],
+  ['Clare','Munster',1.03,'40–55 min from Troy Studios + Wild Atlantic cliff & Burren shoots'],
+  ['Antrim','Ulster',1.04,'Near Titanic & Belfast Harbour Studios'],
+  ['Down','Ulster',1.02,'Easy unit-base reach from Belfast studio crews'],
+  ['Kerry','Munster',1.01,'Iconic Atlantic & mountain cinema backdrop'],
+  ['Wexford','Leinster',1.0,'Sunny South-East coastal & farmhouse shoots'],
+  ['Waterford','Munster',0.99,'Copper Coast & period city streetscapes'],
+  ['Kilkenny','Leinster',1.01,'Heritage towns, estates & central Leinster access'],
+  ['Donegal','Ulster',0.98,'Dramatic headland & rugged Atlantic feature shoots'],
+  ['Mayo','Connacht',0.98,'Achill & West Coast landscape productions'],
+  ['Sligo','Connacht',0.98,'Benbulben coastal & country house shoots'],
+  ['Tipperary','Munster',0.97,'Lough Derg & Golden Vale rural shoots'],
+  ['Louth','Leinster',1.02,'M1 corridor between Dublin and Belfast studio crews'],
+  ['Carlow','Leinster',0.97,'South Leinster rural & period homes'],
+  ['Cavan','Ulster',0.95,'Drumlin lakes & borderland drama settings'],
+  ['Derry','Ulster',0.98,'North-West city & coastal productions'],
+  ['Fermanagh','Ulster',0.96,'Lakeland & estate locations'],
+  ['Laois','Leinster',0.97,'1 hr down M7 from Dublin unit bases'],
+  ['Leitrim','Connacht',0.95,'Quiet rural & lakeland settings'],
+  ['Longford','Leinster',0.95,'Midlands vernacular & rural homes'],
+  ['Monaghan','Ulster',0.95,'Borderland towns & farmsteads'],
+  ['Offaly','Leinster',0.96,'Midlands estates, bogland & period houses'],
+  ['Roscommon','Connacht',0.95,'Authentic unspoiled midlands bungalows & farms'],
+  ['Tyrone','Ulster',0.96,'Ulster rural & town locations'],
+  ['Armagh','Ulster',0.97,'Orchard county period & rural homes'],
+  ['Westmeath','Leinster',0.98,'1 hr on M4/M6 from Dublin crews + lakeland views'],
+];
+const LH_FEATS = [
+  ['Original period features', 0.08],
+  ['Untouched 70s/80s/90s look', 0.12],
+  ['Kitchen island', 0.06],
+  ['Working fireplace / Aga / stove', 0.05],
+  ['High ceilings (2.8m+)', 0.07],
+  ['Sea, lough or mountain view', 0.09],
+  ['Big garden or 1+ acre', 0.07],
+  ['Barn, shed or outbuildings', 0.06],
+  ['Exposed brick or stone walls', 0.05],
+  ['Long hallway or grand stairs', 0.06],
+];
+const LH_PARKING = [
+  ['drive3', '🚚 Driveway / yard for 3+ vans', 1.09, 'Private driveway or yard fitting 3+ crew vans off-street'],
+  ['field',  '🚜 Field / gravel pad for tech trucks', 1.12, 'Large gravel yard or hardcore area suitable for tech trucks & unit base'],
+  ['cars2',  '🚗 Off-street space for 1–2 cars', 1.0, 'Driveway for 1–2 vehicles + nearby street parking'],
+  ['street', '🅿️ Street parking only', 0.90, 'On-street residential / Pay & Display parking directly outside'],
+];
+const LH_ACCESS = [
+  ['flat',   'Step-free ground floor / wide doors', 'Step-free ground-floor entry with easy straight run for camera flight cases'],
+  ['steps',  'A few front steps', 'Short flight of entrance steps into main ground-floor hallway'],
+  ['lift',   'Upper floor (with lift)', 'Passenger lift access from street lobby directly to apartment floor'],
+  ['stairs', 'Upper floor (stairs only)', 'Stairwell walk-up access (best suited to compact camera & stills packages)'],
+];
+const LH_SOUND = [
+  ['quiet',  '🤫 Very quiet (cul-de-sac / rural)', 'Quiet cul-de-sac or rural surroundings — clean dialogue recording all day'],
+  ['normal', '🏘️ Normal residential street', 'Calm residential street with light daytime passing traffic'],
+  ['urban',  '🏙️ Busy city street', 'Lively urban street — great for stills, music videos or double-glazed interiors'],
+];
+const LH_POWER = [
+  ['std',    '🔌 Standard home plug sockets', 'Single-phase domestic 13A ring circuits throughout'],
+  ['3phase', '⚡ 3-phase / heavy workshop supply', '3-phase supply on site for cinema lighting'],
+  ['gen',    '🔋 Space outside for a quiet generator', 'Single-phase domestic + flat outdoor spot for a silenced generator'],
+  ['unsure', '🤷 Not sure (check on recce)', 'Standard domestic mains (exact board rating checked on tech recce)'],
+];
+const LH_RULES = [
+  'Keep private bedroom(s) locked & off-limits',
+  'Protective mats under tripods & lighting stands',
+  'Homeowner stays on site / works from spare room',
+  'Pets live here (happy to step out on shoot day)',
+  'No shoes on upstairs carpets',
+  'Daytime shoots only (8:00 AM – 7:00 PM)',
+];
+const LH_SLOTS = [
+  ['Exterior / Setting', 'Street front, garden or view'],
+  ['Main Living Room', 'Wide shot from corner'],
+  ['Kitchen & Dining', 'Show island or table'],
+  ['Bedroom / Hall / Yard', 'Best 2nd angle'],
+  ['Extra Angle 5', 'Optional bonus room'],
+  ['Extra Angle 6', 'Optional detail / parking'],
+];
 
 function resizeImageFile(file, maxW = 920, quality = 0.76){
   return new Promise(resolve => {
@@ -1151,306 +1263,750 @@ function resizeImageFile(file, maxW = 920, quality = 0.76){
   });
 }
 
-function renderOnboard(){
-  const session = getSession();
-  const labels = ['1. Your home & photos', '2. Hourly rates & rules', '3. Create your account'];
-  if (session && session.role === 'homeowner') labels[2] = '3. Confirm & publish';
-  $('#obSteps').innerHTML = labels.map((t, idx) => {
-    const n = idx + 1;
-    const cls = n === obStep ? 'on' : (n < obStep ? 'done' : '');
-    return `<div class="ob-step ${cls}"><span class="sn">${n < obStep ? '✓' : n}</span><span>${t.replace(/^\d\.\s*/, '')}</span></div>`;
-  }).join('');
-
-  const el = $('#obCard');
-  if (obStep === 1){
-    el.innerHTML = `
-      <h3 style="font-size:20px">Tell us about your home</h3>
-      <p class="muted" style="font-size:13.5px;margin-top:4px">Productions only see your general area and rooms. Your exact street address and surname stay private to Django.</p>
-      <div class="fgrid2" style="margin-top:16px">
-        <div><label class="f" for="obTitle">Listing headline *</label><input type="text" id="obTitle" placeholder="e.g. Ranelagh Victorian Red-Brick" value="${esc(OB.title)}" required></div>
-        <div><label class="f" for="obStyle">Home style *</label><select id="obStyle">${Object.keys(STYLE_PRESETS).map(st => `<option ${OB.style === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select></div>
-        <div><label class="f" for="obArea">Town or neighbourhood (shown publicly) *</label><input type="text" id="obArea" placeholder="e.g. Ranelagh, Dublin 6" value="${esc(OB.area)}" required></div>
-        <div><label class="f" for="obCounty">County *</label><select id="obCounty">${IRISH_COUNTIES.map(c => `<option ${OB.county === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
-      </div>
-      <div class="fgrid3" style="margin-top:12px">
-        <div><label class="f" for="obEra">Era / look</label><input type="text" id="obEra" placeholder="e.g. 1890s Victorian / 1970s retro" value="${esc(OB.era)}"></div>
-        <div><label class="f" for="obBeds">Bedrooms</label><input type="number" id="obBeds" min="0" max="30" value="${OB.beds}"></div>
-        <div><label class="f" for="obSqm">Approx. floor size (m²)</label><input type="number" id="obSqm" min="20" max="3000" value="${OB.sqm}"></div>
-      </div>
-      <div style="margin-top:12px">
-        <label class="f" for="obRooms">Main rooms &amp; features crews can shoot in *</label>
-        <input type="text" class="fw" id="obRooms" placeholder="e.g. Bay-window drawing room, large island kitchen, walled garden, original fireplace" value="${esc(OB.rooms)}">
-      </div>
-      <div class="fgrid2" style="margin-top:12px">
-        <div><label class="f" for="obParking">Crew parking</label><input type="text" id="obParking" value="${esc(OB.parking)}"></div>
-        <div><label class="f" for="obPower">Power supply</label><input type="text" id="obPower" value="${esc(OB.power)}"></div>
-      </div>
-      <div style="margin-top:12px">
-        <label class="f" for="obAddress">Full street address &amp; Eircode <span class="priv-tag">🔒 Private to Django founder</span></label>
-        <input type="text" class="fw" id="obAddress" placeholder="Never shown on the website — shared only after you approve a shoot" value="${esc(OB.privateAddress)}">
-      </div>
-      <div style="margin-top:16px">
-        <label class="f">Room photos <span class="muted" style="font-weight:400">(upload from your phone/computer — or add more later in your dashboard)</span></label>
-        <div class="ph-drop">
-          <input type="file" id="obPhotoInput" accept="image/*" multiple style="display:none">
-          <button type="button" class="btn btn-sm" id="obPhotoBtn">📷 Choose room photos</button>
-          <span class="muted" style="font-size:12.5px;margin-left:8px">${OB.photos.length ? `${OB.photos.length} photo${OB.photos.length > 1 ? 's' : ''} ready` : 'JPG, PNG or WebP · automatically resized'}</span>
-          ${OB.photos.length ? `<div class="ph-thumbs">${OB.photos.map((p, idx) => `
-            <div class="ph-thumb">
-              <img src="${p.src}" alt="${esc(p.label)}">
-              <button type="button" class="ph-rm" data-ob-rmphoto="${idx}" aria-label="Remove photo">✕</button>
-              <input type="text" data-ob-phlbl="${idx}" value="${esc(p.label)}" placeholder="Room name">
-            </div>`).join('')}</div>` : ''}
-        </div>
-      </div>
-      <div class="auth-err" id="obErr"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
-        <button type="button" class="btn" data-go="site">Cancel</button>
-        <button type="button" class="btn btn-primary" id="obNext1">Next: Rates &amp; house rules →</button>
-      </div>`;
-    return;
-  }
-
-  if (obStep === 2){
-    const minPay = ownerGets(OB.film * OB.minHours);
-    const dayPay = ownerGets(OB.film * 10);
-    el.innerHTML = `
-      <h3 style="font-size:20px">Set your hourly rates &amp; house rules</h3>
-      <p class="muted" style="font-size:13.5px;margin-top:4px">You keep <b>90%</b> of your location fee, sent the morning after your shoot wraps. You can edit these anytime in your dashboard.</p>
-      <div class="fgrid2" style="margin-top:16px">
-        <div>
-          <label class="f" for="obFilm">Film &amp; TV drama rate (€ / hour) *</label>
-          <input type="number" id="obFilm" min="30" step="5" value="${OB.film}">
-        </div>
-        <div>
-          <label class="f" for="obStills">Photo / stills shoot rate (€ / hour) *</label>
-          <input type="number" id="obStills" min="25" step="5" value="${OB.stills}">
-        </div>
-        <div>
-          <label class="f" for="obMinHrs">Minimum booking length</label>
-          <select id="obMinHrs">${[3,4,6,8].map(h => `<option value="${h}" ${+OB.minHours === h ? 'selected' : ''}>${h} hours minimum${h === 3 ? ' (Django standard)' : ''}</option>`).join('')}</select>
-        </div>
-        <div>
-          <label class="f" for="obCrew">Maximum crew size comfortable indoors</label>
-          <input type="number" id="obCrew" min="3" max="150" value="${OB.crew}">
-        </div>
-      </div>
-      <div class="pay-prev" id="obPayPreview" style="margin-top:14px">
-        <div style="font-weight:700;font-size:13.5px">Your 90% homeowner payout preview (Film/TV at ${fmt(OB.film)}/hr)</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px;font-size:13px">
-          <div>Minimum ${OB.minHours}h shoot: <b class="num up" style="font-size:16px">${fmt(minPay)}</b> <span class="muted">to you</span></div>
-          <div>Full 10h shoot day: <b class="num up" style="font-size:16px">${fmt(dayPay)}</b> <span class="muted">to you</span></div>
-          <div>Overtime after 15m grace: <b class="num">${fmt(ownerGets(OB.film * 1.5))}/hr</b> <span class="muted">(1.5×)</span></div>
-        </div>
-      </div>
-      <div style="margin-top:16px">
-        <label class="f">House rules &amp; off-limits spaces <span class="muted" style="font-weight:400">(tap to include)</span></label>
-        <div class="rule-chips">${COMMON_RULES.map((r, i) => `<button type="button" class="rchip ${OB.pickedRules.includes(r) ? 'on' : ''}" data-ob-rule="${i}">${OB.pickedRules.includes(r) ? '✓ ' : '+ '}${esc(r)}</button>`).join('')}</div>
-        <input type="text" class="fw" id="obCustomRule" style="margin-top:10px" placeholder="Optional extra rule (e.g. No crew vehicles on lawn; dog friendly)" value="${esc(OB.customRule)}">
-      </div>
-      <div class="auth-err" id="obErr"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
-        <button type="button" class="btn" id="obBack2">← Back</button>
-        <button type="button" class="btn btn-primary" id="obNext2">${session && session.role === 'homeowner' ? 'Next: Review & publish →' : 'Next: Create your homeowner account →'}</button>
-      </div>`;
-    return;
-  }
-
-  // Step 3: Account creation (connected directly to this home's dashboard!)
-  if (session && (session.role === 'homeowner' || session.role === 'founder')){
-    el.innerHTML = `
-      <h3 style="font-size:20px">Publish "${esc(OB.title || 'Your home')}" to your account</h3>
-      <p class="muted" style="font-size:13.5px;margin-top:4px">Signed in as <b>${esc(session.name)}</b> (${esc(session.email)}). This home will connect straight to your dashboard.</p>
-      <div class="pay-prev" style="margin-top:14px;font-size:13.5px">
-        <b>${esc(OB.title)}</b> · ${esc(OB.area)}, Co. ${esc(OB.county)}<br>
-        <span class="muted">${esc(OB.style)} · ${fmt(OB.stills)}/hr stills · ${fmt(OB.film)}/hr film/TV · ${OB.minHours}h min · Up to ${OB.crew} crew</span>
-      </div>
-      <div class="auth-err" id="obErr"></div>
-      <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px">
-        <button type="button" class="btn" id="obBack3">← Back</button>
-        <button type="button" class="btn btn-primary" id="obPublishSigned">Publish home &amp; open my dashboard →</button>
-      </div>`;
-    return;
-  }
-
-  el.innerHTML = `
-    <h3 style="font-size:20px">Create your private homeowner account</h3>
-    <p class="muted" style="font-size:13.5px;margin-top:4px">Your dashboard connects exclusively to your account. Only you and Django's founder can see it — never production companies, visitors or other homeowners.</p>
-    <div class="fgrid2" style="margin-top:16px">
-      <div>
-        <label class="f" for="obName">Your full name * <span class="priv-tag">🔒 Surname stays private</span></label>
-        <input type="text" id="obName" placeholder="e.g. Aoife Murphy" value="${esc(OB.name)}" autocomplete="name">
-      </div>
-      <div>
-        <label class="f" for="obPhone">Mobile / WhatsApp * <span class="priv-tag">🔒 Only Django calls you</span></label>
-        <input type="tel" id="obPhone" placeholder="e.g. +353 87 123 4567" value="${esc(OB.phone)}" autocomplete="tel">
-      </div>
-      <div>
-        <label class="f" for="obEmail">Email address (your login) *</label>
-        <input type="email" id="obEmail" placeholder="you@example.ie" value="${esc(OB.email)}" autocomplete="email">
-      </div>
-      <div>
-        <label class="f" for="obIban">Irish IBAN for morning-after payouts <span class="muted" style="font-weight:400">(optional now)</span></label>
-        <input type="text" id="obIban" placeholder="IE00 AIBK 9311 5200 0000 00" value="${esc(OB.iban)}">
-      </div>
-      <div>
-        <label class="f" for="obPass">Create password (6+ characters) *</label>
-        <input type="password" id="obPass" placeholder="At least 6 characters" autocomplete="new-password">
-      </div>
-      <div>
-        <label class="f" for="obPass2">Confirm password *</label>
-        <input type="password" id="obPass2" placeholder="Repeat password" autocomplete="new-password">
-      </div>
-    </div>
-    <div class="auth-err" id="obErr"></div>
-    <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px;flex-wrap:wrap">
-      <button type="button" class="btn" id="obBack3">← Back</button>
-      <button type="button" class="btn btn-primary" id="obCreateBtn">Create account &amp; open my homeowner dashboard →</button>
-    </div>`;
-}
-
-function showObErr(msg){
-  const e = $('#obErr');
-  if (e){ e.textContent = msg; e.classList.add('on'); }
-}
-
-function buildListingFromOB(publicHostName){
-  const id = 'home_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-  const presetImgs = STYLE_PRESETS[OB.style] || STYLE_PRESETS['Period & Heritage'];
-  const photos = OB.photos.length
-    ? OB.photos.map((p, i) => ({ src:p.src, label:p.label || `Space ${i + 1}`, caption:`${p.label || 'Shoot space'} at ${OB.title} (${OB.area}, Co. ${OB.county}).` }))
-    : presetImgs.map((src, i) => ({ src, label: i === 0 ? 'Main Exterior / Living' : `Interior Angle ${i + 1}`, caption:`Starter reference photo — upload your own room photos anytime in your dashboard.` }));
-  const rules = [...OB.pickedRules];
-  if (OB.customRule.trim()) rules.push(OB.customRule.trim());
-  const provMap = {
-    Dublin:'Leinster',Wicklow:'Leinster',Kildare:'Leinster',Meath:'Leinster',Louth:'Leinster',Wexford:'Leinster',Kilkenny:'Leinster',Carlow:'Leinster',Laois:'Leinster',Offaly:'Leinster',Westmeath:'Leinster',Longford:'Leinster',
-    Cork:'Munster',Kerry:'Munster',Limerick:'Munster',Clare:'Munster',Tipperary:'Munster',Waterford:'Munster',
-    Galway:'Connacht',Mayo:'Connacht',Sligo:'Connacht',Leitrim:'Connacht',Roscommon:'Connacht',
-    Donegal:'Ulster',Cavan:'Ulster',Monaghan:'Ulster',Antrim:'Ulster',Armagh:'Ulster',Down:'Ulster',Fermanagh:'Ulster',Derry:'Ulster',Tyrone:'Ulster'
-  };
+function defaultLH(){
   return {
-    id,
+    step: 0,
+    style: 'Old & Period',
+    county: 'Dublin',
+    area: '',
+    privateAddress: '',
+    beds: 3,
+    sqm: 135,
+    title: '',
+    summary: '',
+    feats: ['Original period features', 'Kitchen island'],
+    parking: 'drive3',
+    access: 'flat',
+    sound: 'normal',
+    power: 'std',
+    rules: ['Keep private bedroom(s) locked & off-limits', 'Protective mats under tripods & lighting stands'],
+    photoMode: 'upload',
+    visitSlot: 'Weekday daytime (Tue–Thu)',
+    photos: [],
+    rateCustom: false,
+    filmRate: 210,
+    stillsRate: 110,
+    minHours: 3,
+    crewCap: 25,
+    name: '',
+    email: '',
+    phone: '',
+    iban: '',
+    contactPref: 'WhatsApp / Text',
+    agree: true,
+    err: ''
+  };
+}
+
+let LH = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LIST_DRAFT_KEY) || 'null');
+    if (raw && typeof raw === 'object') return Object.assign(defaultLH(), raw, { err:'' });
+  } catch(_){}
+  return defaultLH();
+})();
+
+function saveLHDraft(){
+  try {
+    const copy = Object.assign({}, LH, { err:'' });
+    localStorage.setItem(LIST_DRAFT_KEY, JSON.stringify(copy));
+  } catch(_){}
+}
+function lhCountyMeta(c){ return LH_COUNTIES.find(x => x[0] === c) || LH_COUNTIES[0]; }
+function lhStyleMeta(s){ return LH_STYLES.find(x => x.id === s) || LH_STYLES[0]; }
+function lhInPhotoBelt(c){ return c === 'Dublin' || c === 'Wicklow' || c === 'Kildare'; }
+
+function lhRecommendedRates(){
+  const st = lhStyleMeta(LH.style), cm = lhCountyMeta(LH.county);
+  const sizeM = LH.beds <= 2 ? 0.86 : LH.beds >= 5 ? 1.22 : 1.0 + (LH.sqm > 180 ? 0.08 : 0);
+  const featAdd = Math.min(0.36, LH.feats.reduce((acc, f) => {
+    const hit = LH_FEATS.find(x => x[0] === f);
+    return acc + (hit ? hit[1] : 0);
+  }, 0));
+  const parkM = (LH_PARKING.find(x => x[0] === LH.parking) || LH_PARKING[2])[2];
+  const film = Math.max(65, Math.min(600, Math.round(st.base * cm[2] * sizeM * (1 + featAdd) * parkM / 5) * 5));
+  const stills = Math.max(45, Math.round(film * 0.52 / 5) * 5);
+  return { film, stills };
+}
+function syncLHAutoFields(){
+  if (!LH.rateCustom){
+    const rec = lhRecommendedRates();
+    LH.filmRate = rec.film;
+    LH.stillsRate = rec.stills;
+  }
+  if (!lhInPhotoBelt(LH.county) && LH.photoMode === 'visit') LH.photoMode = 'later';
+}
+function lhAutoTitle(){
+  const place = (LH.area || '').trim() || `Co. ${LH.county}`;
+  const noun = {
+    'Old & Period': LH.beds >= 4 ? 'Period Townhouse' : 'Period Cottage & Parlour',
+    'New & Modern': 'Light-Filled Modern Home',
+    'Cliff & Coastal': 'Coastal View House',
+    'Gritty & Modest': '1970s Character Terrace',
+    'Apartment': `${LH.beds}-Bed Urban Apartment`,
+    'Student Flat': `${LH.beds}-Bed Lived-In House-Share`,
+    'Rural & Farm': 'Stone Farmhouse & Yard',
+    'Estate & Manor': 'Country House & Grounds'
+  }[LH.style] || 'Character Home';
+  return `${place} ${noun}`;
+}
+
+function prefillOnboardFromQuiz(){
+  const mapStyle = { apt:'Apartment', terr:'Gritty & Modest', semi:'New & Modern', modern:'New & Modern', period:'Old & Period', farm:'Rural & Farm', estate:'Estate & Manor' };
+  const mapFeat = { orig:'Original period features', retro:'Untouched 70s/80s/90s look', kitch:'Kitchen island', garden:'Big garden or 1+ acre', view:'Sea, lough or mountain view', stair:'Long hallway or grand stairs', barn:'Barn, shed or outbuildings' };
+  if (QA.type && mapStyle[QA.type]) LH.style = mapStyle[QA.type];
+  if (QA.area === 'dublin') LH.county = 'Dublin';
+  else if (QA.area === 'belt') LH.county = 'Wicklow';
+  else if (QA.area === 'city') LH.county = 'Cork';
+  else if (QA.area === 'rural') LH.county = 'Galway';
+  if (QA.size){
+    LH.beds = QA.size === 's' ? 2 : QA.size === 'l' ? 5 : 3;
+    LH.sqm  = QA.size === 's' ? 85 : QA.size === 'l' ? 260 : 140;
+  }
+  if (Array.isArray(QA.feat) && QA.feat.length) LH.feats = QA.feat.map(f => mapFeat[f]).filter(Boolean);
+  if (QA.park) LH.parking = QA.park === 'big' ? 'drive3' : QA.park === 'small' ? 'cars2' : 'street';
+  if (QA.name) LH.name = QA.name;
+  if (QA.email) LH.email = QA.email;
+  if (QA.phone) LH.phone = QA.phone;
+  LH.rateCustom = false;
+  syncLHAutoFields();
+  if (QA.area && QA.type && QA.size && QA.park && QA.days){
+    const r = quizResult();
+    saveHostLead({
+      source: '60s Earnings Quiz',
+      name: QA.name || '',
+      email: QA.email || '',
+      phone: QA.phone || '',
+      county: LH.county,
+      style: LH.style,
+      filmRate: r.hr,
+      stillsRate: Math.max(45, Math.round(r.hr * 0.52 / 5) * 5),
+      photoMode: lhInPhotoBelt(LH.county) ? 'Eligible for free visit' : 'Phone upload'
+    });
+  }
+  LH.step = 0;
+  saveLHDraft();
+}
+
+async function handleLHFiles(fileList){
+  const files = Array.from(fileList || []).filter(f => f.type && f.type.startsWith('image/'));
+  if (!files.length) return;
+  for (const f of files){
+    if (LH.photos.length >= 6) break;
+    const slotLbl = (LH_SLOTS[LH.photos.length] || ['Extra Room'])[0];
+    const dataUrl = await resizeImageFile(f, 860, 0.76);
+    if (dataUrl) LH.photos.push({ src: dataUrl, label: slotLbl, caption: `${slotLbl} uploaded by homeowner.` });
+  }
+  LH.photoMode = 'upload';
+  saveLHDraft();
+  renderOnboard();
+  toast(`${LH.photos.length} room photo${LH.photos.length > 1 ? 's' : ''} ready on your live preview card.`);
+}
+
+function buildListingFromLH(publicHost){
+  const st = lhStyleMeta(LH.style), cm = lhCountyMeta(LH.county);
+  const cleanTitle = (LH.title || '').trim() || lhAutoTitle();
+  const area = (LH.area || '').trim() || LH.county;
+  const slug = 'home_' + cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 20) + '_' + Date.now().toString(36).slice(-4);
+  const parkRow = LH_PARKING.find(x => x[0] === LH.parking) || LH_PARKING[0];
+  const accRow = LH_ACCESS.find(x => x[0] === LH.access) || LH_ACCESS[0];
+  const sndRow = LH_SOUND.find(x => x[0] === LH.sound) || LH_SOUND[1];
+  const pwrRow = LH_POWER.find(x => x[0] === LH.power) || LH_POWER[0];
+
+  const fallbackRef = LISTINGS.find(l => l.style === LH.style && !l.isCustomOwner) || LISTINGS[0];
+  const hasRealPhotos = LH.photoMode === 'upload' && LH.photos.length > 0;
+  const photos = hasRealPhotos ? LH.photos.slice() : fallbackRef.photos.slice(0, 4).map((p, i) => ({
+    src: p.src,
+    label: i === 0 ? `${p.label} (Starter preview)` : p.label,
+    caption: LH.photoMode === 'visit' ? 'Free Django photo visit requested — upload or swap photos anytime in your dashboard.' : 'Starter reference photo — upload your own room photos anytime via WhatsApp link or your dashboard.'
+  }));
+
+  return {
+    id: slug,
     isCustomOwner: true,
+    placeholderPhotos: !hasRealPhotos,
     listingStatus: 'live',
-    name: OB.title.trim(),
-    area: OB.area.trim(),
-    county: OB.county,
-    province: provMap[OB.county] || 'Ireland',
-    style: OB.style,
-    era: OB.era.trim() || `${OB.beds}-bed ${OB.style.split('&')[0].trim()} home`,
-    sqm: +OB.sqm || 140,
-    beds: +OB.beds || 3,
-    ceilings: 'Standard residential ceiling height',
-    film: Math.max(30, +OB.film || 150),
-    stills: Math.max(25, +OB.stills || 85),
-    minHours: +OB.minHours || 3,
-    deposit: +OB.deposit || 1000,
-    host: publicHostName,
+    minHours: +LH.minHours || 3,
+    name: cleanTitle,
+    area,
+    county: LH.county,
+    province: cm[1],
+    style: LH.style,
+    era: st.era,
+    sqm: +LH.sqm || 135,
+    beds: +LH.beds || 3,
+    ceilings: LH.feats.includes('High ceilings (2.8m+)') ? '2.9m+ high ceilings' : '2.55m standard domestic ceilings',
+    film: +LH.filmRate,
+    stills: +LH.stillsRate,
+    deposit: +LH.filmRate >= 250 ? 1000 : 600,
+    host: publicHost,
     hostRole: 'Homeowner (verified account)',
-    responseTime: 'Managed personally via Django desk',
-    rooms: OB.rooms.trim(),
-    crew: Math.max(3, +OB.crew || 20),
-    parking: OB.parking.trim() || 'Residential parking',
-    power: OB.power.trim() || 'Domestic single-phase supply',
-    access: 'Standard residential front & rear access; coordinated via Django.',
-    sound: 'Residential setting — sound profile confirmed on recce.',
-    light: 'Natural daylight across main living spaces.',
-    nearby: `Co. ${OB.county} · Managed by Django Ireland`,
-    tags: [OB.style.split(' ')[0], `Co. ${OB.county}`, `${OB.beds} beds`],
-    summary: `${OB.title.trim()} in ${OB.area.trim()}, Co. ${OB.county}. Shootable spaces include: ${OB.rooms.trim()}. Listed directly by the homeowner and managed personally through Django.`,
+    responseTime: `Managed personally via Django desk (${LH.contactPref})`,
+    rooms: `${LH.beds}-bedroom ${LH.style.toLowerCase()} home (${LH.sqm} m²)${LH.feats.length ? ' · ' + LH.feats.slice(0, 3).join(', ') : ''}`,
+    crew: +LH.crewCap,
+    parking: parkRow[3],
+    power: pwrRow[2],
+    access: accRow[2],
+    sound: sndRow[2],
+    light: LH.feats.includes('Sea, lough or mountain view') ? 'Open scenic daylight aspect with strong natural window contrast' : 'Natural residential daylight across main living spaces',
+    nearby: cm[3],
+    tags: [LH.style, `Co. ${LH.county}`, ...(LH.feats.length ? LH.feats.slice(0, 2) : [`${LH.beds} beds`])],
+    summary: (LH.summary || '').trim() || `${cleanTitle} in ${area}, Co. ${LH.county}. Welcomes daytime film, TV drama and photo shoots (${LH.minHours}-hour minimum, up to ${LH.crewCap} crew). Managed personally through Django.`,
     photos,
-    roomSpecs: photos.slice(0, 3).map(p => [p.label, `${OB.sqm || 140} m² home`, 'Natural residential proportions ready for recce']),
-    rules,
+    roomSpecs: [
+      ['Main Living Space', `${Math.round((+LH.sqm || 135) * 0.28)} m²`, 'Primary camera room with natural daylight'],
+      ['Kitchen & Dining', `${Math.round((+LH.sqm || 135) * 0.22)} m²`, LH.feats.includes('Kitchen island') ? 'Includes island focal point for dialogue or food scenes' : 'Practical domestic kitchen & dining setup'],
+      ['Hallway & Bedrooms', `${LH.beds} bedrooms`, LH.rules.includes('Keep private bedroom(s) locked & off-limits') ? 'Selected rooms available; private bedrooms locked & off-limits' : 'Multiple secondary angles available on request'],
+      ['Exterior & Parking', parkRow[1].replace(/^[^\s]+\s/, ''), parkRow[3]]
+    ],
+    rules: LH.rules.length ? LH.rules.slice() : ['Daytime shoots 8:00 AM – 7:00 PM unless agreed in advance.'],
     blockedDates: []
   };
 }
 
-document.addEventListener('click', e => {
-  if (e.target.id === 'obPhotoBtn'){ $('#obPhotoInput').click(); }
-  else if (e.target.dataset && e.target.dataset.obRmphoto !== undefined){
-    OB.photos.splice(+e.target.dataset.obRmphoto, 1);
-    renderOnboard();
+function updateLHSideOnly(){
+  const side = $('#lhSideDynamic'), mob = $('#lhMobDynamic');
+  if (!side) return;
+  const st = lhStyleMeta(LH.style), rec = lhRecommendedRates();
+  const title = (LH.title || '').trim() || lhAutoTitle();
+  const area = (LH.area || '').trim() || 'Your town / area';
+  const cover = (LH.photoMode === 'upload' && LH.photos[0]) ? LH.photos[0].src : st.img;
+  const minH = LH.minHours || 3;
+  const netMin = ownerGets(LH.filmRate * minH), netDay = ownerGets(LH.filmRate * 10), net2Day = ownerGets(LH.filmRate * 20);
+  if (mob){
+    mob.innerHTML = `<span><b>${esc(LH.style)}</b> · Co. ${esc(LH.county)}</span><span>10h day: <b style="color:#69db7c" class="num">${fmt(netDay)}</b> to you</span>`;
   }
-  else if (e.target.dataset && e.target.dataset.obRule !== undefined){
-    const r = COMMON_RULES[+e.target.dataset.obRule];
-    const idx = OB.pickedRules.indexOf(r);
-    if (idx >= 0) OB.pickedRules.splice(idx, 1); else OB.pickedRules.push(r);
-    OB.customRule = ($('#obCustomRule') && $('#obCustomRule').value) || OB.customRule;
-    renderOnboard();
+  side.innerHTML = `
+    <div class="card lh-earn">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="eyebrow">Net into your bank (90%)</span>
+        <span class="badge b-ok">Morning-after payout</span>
+      </div>
+      <div class="num big" style="margin-top:6px">${fmt(netDay)} <span class="muted" style="font-size:14px;font-weight:500">/ 10h shoot day</span></div>
+      <div style="margin-top:10px">
+        <div class="outrow"><span class="muted">Minimum ${minH}-hour shoot (90%)</span><b class="num">${fmt(netMin)}</b></div>
+        <div class="outrow"><span class="muted">2-day drama shoot (2 × 10h)</span><b class="num up">${fmt(net2Day)}</b></div>
+        <div class="outrow"><span class="muted">Your hourly rates (Stills / Film)</span><span class="num">${fmt(LH.stillsRate)}–${fmt(LH.filmRate)}/hr</span></div>
+        <div class="outrow"><span class="muted">Overtime after 15m grace (1.5×)</span><span class="num">${fmt(ownerGets(LH.filmRate * 1.5))}/hr net</span></div>
+      </div>
+      <div class="muted" style="font-size:11.5px;margin-top:8px">Smart match for your specs: <b>${fmt(rec.film)}/hr</b> film · <b>${fmt(rec.stills)}/hr</b> stills. Productions pay Django's 15% fee on top — €0 listing fee.</div>
+    </div>
+    <div class="card loc" style="pointer-events:none">
+      <div class="ph"><img src="${cover}" alt="${esc(title)}"><span class="tag">${esc(LH.style)}</span><span class="cnt">${LH.photoMode === 'upload' && LH.photos.length ? LH.photos.length + ' photo' + (LH.photos.length > 1 ? 's' : '') : (LH.photoMode === 'visit' ? 'Free photo visit' : 'Preview photo')}</span></div>
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><div class="t">${esc(title)}</div><span class="badge b-ok" style="font-size:11px">🔒 Name &amp; address hidden</span></div>
+        <div class="muted" style="font-size:13px">${esc(area)}, Co. ${esc(LH.county)} · ${LH.beds} bed · ${LH.sqm} m²</div>
+        <div class="era">${esc(LH.feats.slice(0, 3).join(' · ') || st.sub)}</div>
+        <div class="meta"><span><b class="num" style="font-size:16px">${fmt(LH.stillsRate)}–${fmt(LH.filmRate)}</b><span class="muted" style="font-size:12px"> / hr · min ${minH}h</span></span><span class="muted" style="font-size:12px">Up to ${LH.crewCap} crew</span></div>
+      </div>
+    </div>`;
+}
+
+function submitLHOnboarding(){
+  const session = getSession();
+  LH.err = '';
+  if (!(LH.area || '').trim()){
+    LH.step = 0; LH.err = 'Please add your town, village or Dublin neighbourhood first (your street address stays private).';
+    renderOnboard(); return;
   }
-  else if (e.target.id === 'obNext1'){
-    OB.title = $('#obTitle').value.trim();
-    OB.style = $('#obStyle').value;
-    OB.area  = $('#obArea').value.trim();
-    OB.county = $('#obCounty').value;
-    OB.era   = $('#obEra').value.trim();
-    OB.beds  = +$('#obBeds').value || 3;
-    OB.sqm   = +$('#obSqm').value || 140;
-    OB.rooms = $('#obRooms').value.trim();
-    OB.parking = $('#obParking').value.trim();
-    OB.power   = $('#obPower').value.trim();
-    OB.privateAddress = $('#obAddress').value.trim();
-    if (!OB.title || !OB.area || !OB.rooms) return showObErr('Please fill in your home headline, town/neighbourhood, and shootable rooms.');
-    obStep = 2; renderOnboard(); window.scrollTo({ top:0, behavior:'smooth' });
-  }
-  else if (e.target.id === 'obBack2'){ obStep = 1; renderOnboard(); }
-  else if (e.target.id === 'obNext2'){
-    OB.film = Math.max(30, +$('#obFilm').value || 150);
-    OB.stills = Math.max(25, +$('#obStills').value || 85);
-    OB.minHours = +$('#obMinHrs').value || 3;
-    OB.crew = Math.max(3, +$('#obCrew').value || 20);
-    OB.customRule = $('#obCustomRule').value.trim();
-    obStep = 3; renderOnboard(); window.scrollTo({ top:0, behavior:'smooth' });
-  }
-  else if (e.target.id === 'obBack3'){ obStep = 2; renderOnboard(); }
-  else if (e.target.id === 'obPublishSigned'){
-    const sess = getSession();
-    if (!sess) return;
-    const listing = buildListingFromOB(sess.publicHost || sess.name.split(' ')[0]);
+
+  const photoSummary = LH.photoMode === 'upload'
+    ? (LH.photos.length ? `${LH.photos.length} uploaded` : 'Upload in dashboard')
+    : (LH.photoMode === 'visit' ? `Free visit (${LH.visitSlot})` : 'Send via WhatsApp/dashboard');
+
+  if (session && (session.role === 'homeowner' || session.role === 'founder')){
+    const pubHost = session.publicHost || session.name.split(' ')[0];
+    const listing = buildListingFromLH(pubHost);
     saveCustomListing(listing);
-    attachListingToAccount(sess.id, listing.id);
-    hostId = listing.id;
-    hostTab = 'overview';
-    obStep = 1; OB.title = ''; OB.rooms = ''; OB.photos = [];
-    toast(`"${listing.name}" is now live and connected to your dashboard!`);
-    go('host');
-  }
-  else if (e.target.id === 'obCreateBtn'){
-    OB.name  = $('#obName').value.trim();
-    OB.phone = $('#obPhone').value.trim();
-    OB.email = $('#obEmail').value.trim();
-    OB.iban  = $('#obIban').value.trim();
-    const pw1 = $('#obPass').value, pw2 = $('#obPass2').value;
-    if (!OB.name || !OB.phone || !OB.email) return showObErr('Please enter your name, mobile/WhatsApp number, and email address.');
-    if (pw1.length < 6) return showObErr('Please choose a password of at least 6 characters.');
-    if (pw1 !== pw2) return showObErr('Passwords do not match — please check both boxes.');
-    const parts = OB.name.split(/\s+/);
-    const pubHost = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
-    const listing = buildListingFromOB(pubHost);
-    const reg = registerHomeownerAccount({
-      name: OB.name, email: OB.email, phone: OB.phone, password: pw1,
-      address: OB.privateAddress, iban: OB.iban, listingId: listing.id
+    attachListingToAccount(session.id, listing.id);
+    saveHostLead({
+      source: 'List Your Home (Signed-in)',
+      name: session.name, email: session.email, phone: session.phone || '',
+      contactPref: LH.contactPref, area: listing.area, county: listing.county,
+      address: LH.privateAddress, style: listing.style, filmRate: listing.film,
+      stillsRate: listing.stills, minHours: listing.minHours, photoMode: photoSummary, listingId: listing.id
     });
-    if (!reg.ok) return showObErr(reg.error);
-    saveCustomListing(listing);
     hostId = listing.id;
     hostTab = 'overview';
-    obStep = 1; OB.title = ''; OB.rooms = ''; OB.photos = [];
-    toast(`Account created! Welcome to your private homeowner dashboard, ${reg.account.name.split(' ')[0]}.`);
+    LH = defaultLH();
+    try { localStorage.removeItem(LIST_DRAFT_KEY); } catch(_){}
+    toast(`"${listing.name}" is now live and connected to your private dashboard!`);
     go('host');
+    return;
   }
+
+  const pw1 = ($('#lhPass') && $('#lhPass').value) || '';
+  const pw2 = ($('#lhPass2') && $('#lhPass2').value) || '';
+  if (!(LH.name || '').trim() || !(LH.phone || '').trim() || !(LH.email || '').trim()){
+    LH.step = 3; LH.err = 'Please enter your full name, mobile/WhatsApp number, and email address.';
+    renderOnboard(); return;
+  }
+  if (pw1.length < 6){
+    LH.step = 3; LH.err = 'Please choose a password of at least 6 characters for your private homeowner dashboard.';
+    renderOnboard(); return;
+  }
+  if (pw1 !== pw2){
+    LH.step = 3; LH.err = 'Passwords do not match — please check both password boxes.';
+    renderOnboard(); return;
+  }
+  if (!LH.agree){
+    LH.step = 3; LH.err = 'Please tick the non-exclusive daytime shoot agreement box to publish.';
+    renderOnboard(); return;
+  }
+
+  const parts = LH.name.trim().split(/\s+/);
+  const pubHost = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0].toUpperCase()}.` : parts[0];
+  const listing = buildListingFromLH(pubHost);
+  const reg = registerHomeownerAccount({
+    name: LH.name.trim(), email: LH.email.trim(), phone: LH.phone.trim(), password: pw1,
+    address: (LH.privateAddress || '').trim(), iban: (LH.iban || '').trim(), listingId: listing.id
+  });
+  if (!reg.ok){
+    LH.step = 3; LH.err = reg.error;
+    renderOnboard(); return;
+  }
+
+  saveCustomListing(listing);
+  saveHostLead({
+    source: 'List Your Home (4-step)',
+    name: LH.name.trim(), email: LH.email.trim(), phone: LH.phone.trim(),
+    contactPref: LH.contactPref, area: listing.area, county: listing.county,
+    address: (LH.privateAddress || '').trim(), style: listing.style, filmRate: listing.film,
+    stillsRate: listing.stills, minHours: listing.minHours, photoMode: photoSummary, listingId: listing.id
+  });
+
+  hostId = listing.id;
+  hostTab = 'overview';
+  LH = defaultLH();
+  try { localStorage.removeItem(LIST_DRAFT_KEY); } catch(_){}
+  toast(`Account created! Welcome to your private homeowner dashboard, ${reg.account.name.split(' ')[0]}.`);
+  go('host');
+}
+
+function renderOnboard(){
+  syncLHAutoFields();
+  const root = $('#lhRoot');
+  if (!root) return;
+  const session = getSession();
+  const cm = lhCountyMeta(LH.county), rec = lhRecommendedRates(), inBelt = lhInPhotoBelt(LH.county);
+  const stepTitles = [
+    ['Step 1 · 25s', 'Home & style', !!(LH.style && LH.county && (LH.area || '').trim())],
+    ['Step 2 · 25s', 'Rooms & parking', true],
+    ['Step 3 · 20s', 'Photos (or later)', true],
+    ['Step 4 · 20s', session ? 'Rate & publish' : 'Rate & account', !!(session || (LH.name && LH.email))],
+  ];
+
+  let stepBody = '';
+  if (LH.step === 0){
+    stepBody = `
+      <h3>1. Tell us about your home</h3>
+      <p class="lh-sub">Every kind of Irish home gets booked — from Georgian townhouses and cliff houses to 1970s bungalows, pebble-dash terraces and student flats.</p>
+
+      <div class="lh-sec">
+        <div class="lh-lbl"><span>Which look fits best?</span><span class="muted" style="font-weight:500;font-size:12px">Tap one — updates your rate live</span></div>
+        <div class="lh-styles">
+          ${LH_STYLES.map(s => `<button type="button" class="lh-st ${LH.style === s.id ? 'on' : ''}" data-lh-style="${esc(s.id)}">
+            <img src="${s.img}" alt="">
+            <div><div class="t">${esc(s.id)}</div><div class="s">${esc(s.sub)}</div></div>
+          </button>`).join('')}
+        </div>
+      </div>
+
+      <div class="lh-sec lh-row3">
+        <div>
+          <label class="lh-lbl" for="lhCounty"><span>County</span></label>
+          <select id="lhCounty" class="lh-inp">
+            ${LH_COUNTIES.map(c => `<option value="${esc(c[0])}" ${c[0] === LH.county ? 'selected' : ''}>Co. ${esc(c[0])} (${c[1]})</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="lh-lbl" for="lhArea"><span>Town or neighbourhood *</span></label>
+          <input id="lhArea" type="text" class="lh-inp" placeholder="e.g. Ranelagh, Bray, Kilkee" value="${esc(LH.area)}" autocomplete="address-level2">
+        </div>
+        <div>
+          <label class="lh-lbl" for="lhAddress"><span>Street &amp; Eircode</span><span class="priv">🔒 Private</span></label>
+          <input id="lhAddress" type="text" class="lh-inp" placeholder="Optional now (e.g. D06…)" value="${esc(LH.privateAddress)}" autocomplete="street-address">
+        </div>
+      </div>
+      <div class="lh-hint"><span>🎬 <b>Co. ${esc(LH.county)}:</b> ${esc(cm[3])}</span>${inBelt ? '<span class="badge b-ok">✓ Free photo visit area</span>' : ''}</div>
+
+      <div class="lh-sec lh-row2">
+        <div>
+          <div class="lh-lbl"><span>Bedrooms</span></div>
+          <div class="lh-chips">
+            ${[1,2,3,4,5,6].map(n => `<button type="button" class="lh-chip ${+LH.beds === n ? 'on' : ''}" data-lh-beds="${n}">${n === 6 ? '6+' : n} ${n === 1 ? 'bed' : 'beds'}</button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <label class="lh-lbl" for="lhSqm"><span>Approx. size: <b class="num" id="lhSqmLbl">${LH.sqm} m²</b></span><span class="muted" style="font-weight:500;font-size:11.5px">Rough guess is fine</span></label>
+          <input id="lhSqm" type="range" min="40" max="600" step="10" value="${LH.sqm}">
+        </div>
+      </div>
+
+      <div class="lh-sec">
+        <label class="lh-lbl" for="lhTitle"><span>Listing headline</span><button type="button" class="linkbtn" id="lhAutoBtn" style="margin:0">✨ Suggest a headline</button></label>
+        <input id="lhTitle" type="text" class="lh-inp" placeholder="${esc(lhAutoTitle())}" value="${esc(LH.title)}">
+        <div class="muted" style="font-size:12px;margin-top:4px">Leave blank to use <b>"${esc(lhAutoTitle())}"</b> — never put your house number or street name in the headline.</div>
+      </div>`;
+  } else if (LH.step === 1){
+    stepBody = `
+      <h3>2. What camera crews &amp; scouts ask first</h3>
+      <p class="lh-sub">Zero technical jargon — just tap what fits. Not sure about power? Pick "Not sure" and we check later.</p>
+
+      <div class="lh-sec">
+        <div class="lh-lbl"><span>Standout features on camera</span><span class="muted" style="font-weight:500;font-size:12px">Each one boosts your suggested €/hr</span></div>
+        <div class="lh-chips">
+          ${LH_FEATS.map(([f, boost]) => `<button type="button" class="lh-chip pri ${LH.feats.includes(f) ? 'on' : ''}" data-lh-feat="${esc(f)}">${LH.feats.includes(f) ? '✓ ' : '+ '}${esc(f)} <span style="opacity:.75;font-size:11.5px">+${Math.round(boost * 100)}%</span></button>`).join('')}
+        </div>
+      </div>
+
+      <div class="lh-sec">
+        <div class="lh-lbl"><span>Where can crew vans park?</span></div>
+        <div class="lh-chips">
+          ${LH_PARKING.map(([k, lbl]) => `<button type="button" class="lh-chip ${LH.parking === k ? 'on' : ''}" data-lh-set="parking:${k}">${lbl}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="lh-sec lh-row2">
+        <div>
+          <div class="lh-lbl"><span>Bringing camera cases inside</span></div>
+          <div class="lh-chips">
+            ${LH_ACCESS.map(([k, lbl]) => `<button type="button" class="lh-chip ${LH.access === k ? 'on' : ''}" data-lh-set="access:${k}">${esc(lbl)}</button>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div class="lh-lbl"><span>Daytime sound indoors</span></div>
+          <div class="lh-chips">
+            ${LH_SOUND.map(([k, lbl]) => `<button type="button" class="lh-chip ${LH.sound === k ? 'on' : ''}" data-lh-set="sound:${k}">${lbl}</button>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="lh-sec">
+        <div class="lh-lbl"><span>Electrical power</span></div>
+        <div class="lh-chips">
+          ${LH_POWER.map(([k, lbl]) => `<button type="button" class="lh-chip ${LH.power === k ? 'on' : ''}" data-lh-set="power:${k}">${lbl}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="lh-sec">
+        <div class="lh-lbl"><span>Your house boundaries &amp; off-limits rooms</span><span class="priv">Your home, your rules</span></div>
+        <div class="lh-chips">
+          ${LH_RULES.map(r => `<button type="button" class="lh-chip ${LH.rules.includes(r) ? 'on' : ''}" data-lh-rule="${esc(r)}">${LH.rules.includes(r) ? '✓ ' : ''}${esc(r)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="lh-sec">
+        <label class="lh-lbl" for="lhSummary"><span>Anything special scouts should picture? (optional)</span></label>
+        <textarea id="lhSummary" class="lh-inp" placeholder="e.g. South-facing kitchen with green Aga, original 1974 wallpaper in dining room, quiet lane behind house…">${esc(LH.summary)}</textarea>
+      </div>`;
+  } else if (LH.step === 2){
+    stepBody = `
+      <h3>3. Photos — upload phone snaps now, or skip for tonight</h3>
+      <p class="lh-sub">Don't stop because your house isn't tidy! Film scouts want to see real rooms in daylight — and you can always add or swap photos later in your private dashboard.</p>
+
+      <div class="lh-sec lh-pmodes">
+        <button type="button" class="lh-pm ${LH.photoMode === 'upload' ? 'on' : ''}" data-lh-pmode="upload">
+          <span class="badge b-pri" style="width:max-content">Fastest enquiries</span>
+          <span class="pt">📱 Upload phone photos now</span>
+          <span class="ps">4 horizontal daylight snaps (outside, living room, kitchen, bedroom/yard).</span>
+        </button>
+        <button type="button" class="lh-pm ${LH.photoMode === 'later' ? 'on' : ''}" data-lh-pmode="later">
+          <span class="badge b-neutral" style="width:max-content">Zero hassle tonight</span>
+          <span class="pt">💬 Add later in dashboard / WhatsApp</span>
+          <span class="ps">Create your listing &amp; account in 30 seconds now; upload photos whenever suits.</span>
+        </button>
+        <button type="button" class="lh-pm ${LH.photoMode === 'visit' ? 'on' : ''}" data-lh-pmode="visit" ${inBelt ? '' : 'style="opacity:.58"'}>
+          <span class="badge ${inBelt ? 'b-ok' : 'b-neutral'}" style="width:max-content">${inBelt ? 'Free in Co. ' + esc(LH.county) : 'Dublin / Wicklow / Kildare'}</span>
+          <span class="pt">📸 Free 25-min photo visit</span>
+          <span class="ps">${inBelt ? 'We pop over for 25 minutes and shoot all 5 wide recce angles free.' : 'Currently free in Dublin, Wicklow & Kildare (pick Add later in Co. ' + esc(LH.county) + ').'}</span>
+        </button>
+      </div>
+
+      ${LH.photoMode === 'upload' ? `
+        <div class="lh-drop" id="lhDrop" role="button" tabindex="0" aria-label="Upload room photos">
+          <input type="file" id="lhFiles" accept="image/*" multiple hidden>
+          <div style="font-size:26px">📷</div>
+          <div style="font-weight:700;font-size:15px;margin-top:4px">Tap to pick photos or drag &amp; drop here</div>
+          <div class="muted" style="font-size:12.5px;margin-top:3px">Up to 6 photos · Resized automatically in your browser · Landscape (sideways) phone photos look best</div>
+        </div>
+        <div class="lh-slots">
+          ${LH_SLOTS.map(([lbl, hint], idx) => {
+            const p = LH.photos[idx];
+            return p
+              ? `<div class="lh-slot"><img src="${p.src}" alt="${esc(p.label)}"><button type="button" class="sl-del" data-lh-delphoto="${idx}" aria-label="Remove photo">×</button><div class="sl-cap">${idx + 1}. ${esc(p.label)}</div></div>`
+              : `<div class="lh-slot" data-lh-pickslot="${idx}" style="cursor:pointer"><div style="font-weight:700;font-size:12.5px">${idx + 1}. ${esc(lbl)}</div><div class="muted" style="font-size:11px;margin-top:3px">${esc(hint)}</div></div>`;
+          }).join('')}
+        </div>
+      ` : LH.photoMode === 'visit' ? `
+        <div class="lh-sec lh-ratebox">
+          <div style="font-weight:700;font-size:14.5px">✓ Free 25-minute photo visit in Co. ${esc(LH.county)}</div>
+          <p class="muted" style="font-size:13px;margin-top:4px">We shoot 5 wide daylight angles (exterior, living room, kitchen, second room &amp; crew parking approach) and measure ceiling height for you — zero cost and zero exclusivity.</p>
+          <div class="lh-lbl" style="margin-top:12px"><span>When usually suits best?</span></div>
+          <div class="lh-chips">
+            ${['Weekday morning (9am–12pm)','Weekday daytime (Tue–Thu)','Saturday morning (10am–1pm)'].map(w => `<button type="button" class="lh-chip ${LH.visitSlot === w ? 'on' : ''}" data-lh-visit="${esc(w)}">${esc(w)}</button>`).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="lh-sec lh-ratebox">
+          <div style="font-weight:700;font-size:14.5px">✓ Publish your specs now — upload 4 daylight room photos anytime</div>
+          <p class="muted" style="font-size:13px;margin-top:4px">Your private homeowner dashboard includes a 1-click photo uploader with Sprout the Scout's 4-shot checklist (1. Front/setting · 2. Living room · 3. Kitchen · 4. Bedroom or yard).</p>
+        </div>
+      `}`;
+  } else {
+    stepBody = `
+      <h3>4. ${session ? 'Set your hourly rate &amp; publish' : 'Set your hourly rate &amp; create your private account'}</h3>
+      <p class="lh-sub">Your homeowner dashboard is strictly private to your login (and Django's founder) — visitors, scouts and other homeowners can never see it.</p>
+
+      <div class="lh-sec lh-ratebox">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13px;font-weight:700">Film &amp; TV hourly rate: <span class="num" style="font-size:22px;color:var(--primary)" id="lhFilmLbl">${fmt(LH.filmRate)}/hr</span></div>
+            <div class="muted" style="font-size:12px">Recommended for your ${esc(LH.style.toLowerCase())} in Co. ${esc(LH.county)}: <b>${fmt(rec.film)}/hr</b></div>
+          </div>
+          ${LH.rateCustom ? `<button type="button" class="btn btn-sm" id="lhResetRate">Reset to ${fmt(rec.film)}/hr</button>` : '<span class="badge b-ok">Smart match</span>'}
+        </div>
+        <input type="range" id="lhFilmRange" min="60" max="600" step="5" value="${LH.filmRate}" style="margin-top:10px">
+        <div class="lh-row2" style="margin-top:12px">
+          <div>
+            <label class="lh-lbl" for="lhStillsInp"><span>Photo &amp; stills shoot rate (€/hr)</span><span class="muted" style="font-weight:500;font-size:11.5px">Usually ~50% of film</span></label>
+            <input id="lhStillsInp" type="number" class="lh-inp num" min="40" max="500" step="5" value="${LH.stillsRate}" inputmode="numeric">
+          </div>
+          <div>
+            <div class="lh-lbl"><span>Minimum booking hours</span></div>
+            <div class="lh-chips">
+              ${[[3,'3h min (2.4× more shoots)'],[6,'6h min'],[8,'8h full day']].map(([h, t]) => `<button type="button" class="lh-chip ${+LH.minHours === h ? 'on' : ''}" data-lh-minh="${h}">${t}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="lh-lbl"><span>Max crew size comfortable indoors</span></div>
+          <div class="lh-chips">
+            ${[[10,'Up to 10 (stills & small ads)'],[25,'Up to 25 (commercials & indie)'],[40,'35+ (full TV drama & film)']].map(([c, t]) => `<button type="button" class="lh-chip ${+LH.crewCap === c ? 'on' : ''}" data-lh-crew="${c}">${t}</button>`).join('')}
+          </div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:10px">Built-in Policy Jack protections: <b>50% rate</b> for non-filming prep/pack-down hours · <b>1.5× rate</b> for overtime past 15 mins · <b>Damage deposit</b> held by Django + <b>public liability insurance</b> checked before shoot day.</div>
+      </div>
+
+      ${session ? `
+        <div class="lh-sec lh-ratebox">
+          <div style="font-weight:700">Signed in as ${esc(session.name)} (${esc(session.email)})</div>
+          <div class="muted" style="font-size:13px;margin-top:4px">This property will connect straight to your private homeowner dashboard.</div>
+        </div>
+      ` : `
+        <div class="lh-sec lh-row2">
+          <div>
+            <label class="lh-lbl" for="lhName"><span>Your full name *</span><span class="priv">🔒 Private to Django</span></label>
+            <input id="lhName" type="text" class="lh-inp" placeholder="e.g. Aoife Murphy" value="${esc(LH.name)}" autocomplete="name">
+          </div>
+          <div>
+            <label class="lh-lbl" for="lhPhone"><span>Irish mobile / WhatsApp *</span><span class="priv">🔒 Only Django calls</span></label>
+            <input id="lhPhone" type="tel" class="lh-inp" placeholder="+353 87 123 4567" value="${esc(LH.phone)}" autocomplete="tel">
+          </div>
+        </div>
+        <div class="lh-sec lh-row2">
+          <div>
+            <label class="lh-lbl" for="lhEmail"><span>Email address (your login) *</span><span class="priv">🔒 Private</span></label>
+            <input id="lhEmail" type="email" class="lh-inp" placeholder="aoife@example.ie" value="${esc(LH.email)}" autocomplete="email">
+          </div>
+          <div>
+            <label class="lh-lbl" for="lhIban"><span>Irish IBAN for morning-after payouts</span><span class="muted" style="font-weight:400;font-size:11.5px">Optional now</span></label>
+            <input id="lhIban" type="text" class="lh-inp" placeholder="IE00 AIBK 9311 5200 0000 00" value="${esc(LH.iban)}">
+          </div>
+        </div>
+        <div class="lh-sec lh-row2">
+          <div>
+            <label class="lh-lbl" for="lhPass"><span>Create password (6+ characters) *</span></label>
+            <input id="lhPass" type="password" class="lh-inp" placeholder="At least 6 characters" autocomplete="new-password">
+          </div>
+          <div>
+            <label class="lh-lbl" for="lhPass2"><span>Confirm password *</span></label>
+            <input id="lhPass2" type="password" class="lh-inp" placeholder="Repeat password" autocomplete="new-password">
+          </div>
+        </div>
+        <div class="lh-sec">
+          <div class="lh-lbl"><span>Preferred way for Django to reach you</span></div>
+          <div class="lh-chips">
+            ${['WhatsApp / Text','Email','Phone call'].map(p => `<button type="button" class="lh-chip ${LH.contactPref === p ? 'on' : ''}" data-lh-pref="${esc(p)}">${esc(p)}</button>`).join('')}
+          </div>
+        </div>
+        <label class="rc-check" style="margin-top:16px;align-items:flex-start;gap:10px;padding:12px;border-radius:11px;border:1px solid var(--border);background:var(--background)">
+          <input type="checkbox" id="lhAgree" ${LH.agree ? 'checked' : ''} style="margin-top:3px">
+          <span style="font-size:13px;line-height:1.45"><b>Free &amp; 100% non-exclusive:</b> I own or have permission to list this property for daytime film, TV and photo shoots (no parties, no overnight stays). I can pause or remove my listing anytime, and I keep <b>90%</b> of every shoot I approve.</span>
+        </label>
+      `}`;
+  }
+
+  root.innerHTML = `
+    <div class="lh-top">
+      <div>
+        <div class="eyebrow">Homeowner onboarding · Optimized by Phineas &amp; Form</div>
+        <h2>Put your Irish home on screen — keep 90%</h2>
+        <div class="muted" style="font-size:14px;margin-top:4px">Daytime film, TV &amp; photo shoots only (8am–7pm). Nobody ever sleeps in your bed. Free &amp; non-exclusive.</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <span class="badge b-neutral">✓ Draft auto-saved</span>
+        <button type="button" class="linkbtn" id="lhResetDraft" style="margin:0">Reset</button>
+        ${!session ? '<button type="button" class="linkbtn" id="obSignInLink" style="margin:0">Already have an account? Sign in →</button>' : ''}
+      </div>
+    </div>
+
+    <div class="lh-trustbar">
+      <span class="lh-pill"><b>€0</b> to list · Non-exclusive</span>
+      <span class="lh-pill"><b>90%</b> paid morning after shoot</span>
+      <span class="lh-pill"><b>🔒</b> Name &amp; address hidden — Django handles crews</span>
+      <span class="lh-pill"><b>✓</b> Private account &amp; dashboard</span>
+    </div>
+
+    <div class="lh-mobbar" id="lhMobDynamic"></div>
+
+    <div class="lh-steps" role="tablist" aria-label="Listing steps">
+      ${stepTitles.map(([n, t, ok], idx) => `<button type="button" class="lh-stepbtn ${LH.step === idx ? 'on' : ''} ${idx < LH.step && ok ? 'done' : ''}" data-lh-step="${idx}">
+        <div class="sn"><span>${n}</span><b>${idx < LH.step && ok ? '✓' : ''}</b></div>
+        <div class="st">${t}</div>
+      </button>`).join('')}
+    </div>
+
+    <div class="lh-grid">
+      <div class="card lh-card">
+        ${stepBody}
+        ${LH.err ? `<div class="lh-err" role="alert">${esc(LH.err)}</div>` : ''}
+        <div class="lh-nav">
+          ${LH.step > 0 ? `<button type="button" class="btn" data-lh-nav="prev">← Back</button>` : `<button type="button" class="btn" data-go="site">← Back to homepage</button>`}
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="muted" style="font-size:12px">Step ${LH.step + 1} of 4</span>
+            ${LH.step < 3
+              ? `<button type="button" class="btn btn-primary btn-lg" data-lh-nav="next" id="lhNextBtn">Continue →</button>`
+              : `<button type="button" class="btn btn-primary btn-lg" id="lhSubmitBtn">${session ? 'Publish home & open my dashboard →' : 'Create account & open my dashboard →'}</button>`}
+          </div>
+        </div>
+      </div>
+
+      <aside class="lh-side" id="lhSideDynamic"></aside>
+    </div>
+
+    <div class="lh-faq">
+      <details><summary>🔒 Will neighbours, strangers or crews see my name or street address?</summary><p>Never. Your public page shows <b>"Managed personally by Django"</b> and only your broad town or Dublin neighbourhood (e.g. "Ranelagh, Co. Dublin"). Productions send enquiries to Django — we check their brief and insurance first, then call or message you personally.</p></details>
+      <details><summary>🛡️ What if a film crew scratches a floor or runs late?</summary><p>Every production must show public liability insurance before shoot day, and Django holds a damage deposit (released up to 48 hours after wrap once you check in daylight). Protective floor mats are standard, and overtime past a 15-minute grace bills automatically at <b>1.5× your hourly rate</b>.</p></details>
+      <details><summary>🏠 Can I stay at home during a shoot and lock my bedroom?</summary><p>Yes! Most Irish homeowners stay on site (in a spare room, study or garden room) and keep private bedrooms locked and marked off-limits in our Location Agreement. Standard shoots are daytime only (8:00 AM – 7:00 PM) — nobody ever stays overnight.</p></details>
+      <details><summary>🤝 Am I locked into an exclusive agency contract?</summary><p>No. Unlike traditional agencies (such as SoStudio Locations), Django is <b>100% non-exclusive</b>. You can list with other agencies, block dates in your private dashboard, decline any shoot request, and pause anytime.</p></details>
+    </div>`;
+
+  updateLHSideOnly();
+  const dz = $('#lhDrop'), fi = $('#lhFiles');
+  if (dz && fi){
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); fi.click(); } });
+    dz.addEventListener('dragover', ev => { ev.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', ev => { ev.preventDefault(); dz.classList.remove('drag'); handleLHFiles(ev.dataTransfer.files); });
+    fi.addEventListener('change', () => handleLHFiles(fi.files));
+  }
+}
+
+$('#view-onboard').addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('#obSignInLink')){ openAuthModal('Sign in to access your homeowner dashboard or add another home.', 'host'); return; }
+  const st = t.closest('[data-lh-style]');
+  if (st){ LH.style = st.dataset.lhStyle; saveLHDraft(); renderOnboard(); return; }
+  const sb = t.closest('[data-lh-step]');
+  if (sb){ LH.err = ''; LH.step = +sb.dataset.lhStep; saveLHDraft(); renderOnboard(); return; }
+  const nv = t.closest('[data-lh-nav]');
+  if (nv){
+    LH.err = '';
+    if (nv.dataset.lhNav === 'next'){
+      if (LH.step === 0 && !(LH.area || '').trim()){ LH.err = 'Pop in your town, village or Dublin area first (your street address stays private).'; renderOnboard(); const inp = $('#lhArea'); inp && inp.focus(); return; }
+      LH.step = Math.min(3, LH.step + 1);
+    } else LH.step = Math.max(0, LH.step - 1);
+    saveLHDraft(); renderOnboard(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+  }
+  const bd = t.closest('[data-lh-beds]');
+  if (bd){ LH.beds = +bd.dataset.lhBeds; saveLHDraft(); renderOnboard(); return; }
+  const ft = t.closest('[data-lh-feat]');
+  if (ft){
+    const v = ft.dataset.lhFeat, idx = LH.feats.indexOf(v);
+    if (idx >= 0) LH.feats.splice(idx, 1); else LH.feats.push(v);
+    saveLHDraft(); renderOnboard(); return;
+  }
+  const rl = t.closest('[data-lh-rule]');
+  if (rl){
+    const v = rl.dataset.lhRule, idx = LH.rules.indexOf(v);
+    if (idx >= 0) LH.rules.splice(idx, 1); else LH.rules.push(v);
+    saveLHDraft(); renderOnboard(); return;
+  }
+  const kv = t.closest('[data-lh-set]');
+  if (kv){
+    const [k, v] = kv.dataset.lhSet.split(':');
+    LH[k] = v; saveLHDraft(); renderOnboard(); return;
+  }
+  const pm = t.closest('[data-lh-pmode]');
+  if (pm){
+    const mode = pm.dataset.lhPmode;
+    if (mode === 'visit' && !lhInPhotoBelt(LH.county)){
+      toast(`Free photo visits are currently in Dublin, Wicklow & Kildare — switched to Add later for Co. ${LH.county}.`);
+      LH.photoMode = 'later';
+    } else LH.photoMode = mode;
+    saveLHDraft(); renderOnboard(); return;
+  }
+  const vs = t.closest('[data-lh-visit]');
+  if (vs){ LH.visitSlot = vs.dataset.lhVisit; saveLHDraft(); renderOnboard(); return; }
+  const dp = t.closest('[data-lh-delphoto]');
+  if (dp){ LH.photos.splice(+dp.dataset.lhDelphoto, 1); saveLHDraft(); renderOnboard(); return; }
+  if (t.closest('[data-lh-pickslot]')){ const fi = $('#lhFiles'); fi && fi.click(); return; }
+  const mh = t.closest('[data-lh-minh]');
+  if (mh){ LH.minHours = +mh.dataset.lhMinh; saveLHDraft(); renderOnboard(); return; }
+  const cr = t.closest('[data-lh-crew]');
+  if (cr){ LH.crewCap = +cr.dataset.lhCrew; saveLHDraft(); renderOnboard(); return; }
+  const pf = t.closest('[data-lh-pref]');
+  if (pf){ LH.contactPref = pf.dataset.lhPref; saveLHDraft(); renderOnboard(); return; }
+  if (t.closest('#lhAutoBtn')){ LH.title = lhAutoTitle(); saveLHDraft(); renderOnboard(); return; }
+  if (t.closest('#lhResetRate')){ LH.rateCustom = false; syncLHAutoFields(); saveLHDraft(); renderOnboard(); return; }
+  if (t.closest('#lhResetDraft')){ LH = defaultLH(); try { localStorage.removeItem(LIST_DRAFT_KEY); } catch(_){} renderOnboard(); toast('Form reset.'); return; }
+  if (t.closest('#lhSubmitBtn')){ submitLHOnboarding(); return; }
+});
+
+$('#view-onboard').addEventListener('input', e => {
+  const id = e.target.id, val = e.target.value;
+  if (id === 'lhCounty'){ LH.county = val; saveLHDraft(); renderOnboard(); return; }
+  if (id === 'lhArea'){ LH.area = val; LH.err = ''; saveLHDraft(); updateLHSideOnly(); return; }
+  if (id === 'lhAddress'){ LH.privateAddress = val; saveLHDraft(); return; }
+  if (id === 'lhSqm'){ LH.sqm = +val; const l = $('#lhSqmLbl'); if (l) l.textContent = val + ' m²'; syncLHAutoFields(); saveLHDraft(); updateLHSideOnly(); return; }
+  if (id === 'lhTitle'){ LH.title = val; saveLHDraft(); updateLHSideOnly(); return; }
+  if (id === 'lhSummary'){ LH.summary = val; saveLHDraft(); return; }
+  if (id === 'lhFilmRange'){
+    LH.rateCustom = true; LH.filmRate = +val; LH.stillsRate = Math.max(45, Math.round(+val * 0.52 / 5) * 5);
+    const fl = $('#lhFilmLbl'), si = $('#lhStillsInp');
+    if (fl) fl.textContent = fmt(LH.filmRate) + '/hr';
+    if (si) si.value = LH.stillsRate;
+    saveLHDraft(); updateLHSideOnly(); return;
+  }
+  if (id === 'lhStillsInp'){ LH.rateCustom = true; LH.stillsRate = Math.max(40, +val || 40); saveLHDraft(); updateLHSideOnly(); return; }
+  if (id === 'lhName'){ LH.name = val; LH.err = ''; saveLHDraft(); return; }
+  if (id === 'lhEmail'){ LH.email = val; LH.err = ''; saveLHDraft(); return; }
+  if (id === 'lhPhone'){ LH.phone = val; LH.err = ''; saveLHDraft(); return; }
+  if (id === 'lhIban'){ LH.iban = val; saveLHDraft(); return; }
+  if (id === 'lhAgree'){ LH.agree = e.target.checked; LH.err = ''; saveLHDraft(); return; }
+});
+
+$('#btnExportLeads').addEventListener('click', () => {
+  const leads = loadHostLeads();
+  const accounts = loadAccounts().filter(a => a.role === 'homeowner');
+  const rows = leads.length ? leads : accounts.map(a => ({
+    createdAt: a.createdAt || '', source: 'Homeowner Account', name: a.name, email: a.email,
+    phone: a.phone || '', address: a.address || '', listingId: (a.listingIds || [])[0] || ''
+  }));
+  if (!rows.length){ toast('No homeowner leads or accounts to export yet.'); return; }
+  const cols = ['createdAt','source','name','email','phone','contactPref','area','county','address','style','filmRate','stillsRate','minHours','photoMode','listingId'];
+  const csv = [cols.join(',')].concat(rows.map(r => cols.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+  a.download = `django-homeowner-leads-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast(`Exported ${rows.length} homeowner record${rows.length > 1 ? 's' : ''} to CSV.`);
 });
 
 document.addEventListener('change', async e => {
-  if (e.target.id === 'obPhotoInput'){
-    const files = [...(e.target.files || [])].slice(0, 8);
-    for (const f of files){
-      const dataUrl = await resizeImageFile(f);
-      if (dataUrl) OB.photos.push({ src:dataUrl, label:f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') || `Room ${OB.photos.length + 1}` });
-    }
-    renderOnboard();
-  }
-  else if (e.target.id === 'hdPhotoInput'){
+  if (e.target.id === 'hdPhotoInput'){
     const l = L(hostId);
     if (!l) return;
     const files = [...(e.target.files || [])].slice(0, 6);
@@ -1466,24 +2022,7 @@ document.addEventListener('change', async e => {
 });
 
 document.addEventListener('input', e => {
-  if (e.target.dataset && e.target.dataset.obPhlbl !== undefined){
-    const idx = +e.target.dataset.obPhlbl;
-    if (OB.photos[idx]) OB.photos[idx].label = e.target.value;
-  }
-  else if (e.target.id === 'obFilm' || e.target.id === 'obMinHrs'){
-    OB.film = Math.max(30, +($('#obFilm') && $('#obFilm').value) || OB.film);
-    OB.minHours = +($('#obMinHrs') && $('#obMinHrs').value) || OB.minHours;
-    const box = $('#obPayPreview');
-    if (box){
-      box.innerHTML = `<div style="font-weight:700;font-size:13.5px">Your 90% homeowner payout preview (Film/TV at ${fmt(OB.film)}/hr)</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px;font-size:13px">
-          <div>Minimum ${OB.minHours}h shoot: <b class="num up" style="font-size:16px">${fmt(ownerGets(OB.film * OB.minHours))}</b> <span class="muted">to you</span></div>
-          <div>Full 10h shoot day: <b class="num up" style="font-size:16px">${fmt(ownerGets(OB.film * 10))}</b> <span class="muted">to you</span></div>
-          <div>Overtime after 15m grace: <b class="num">${fmt(ownerGets(OB.film * 1.5))}/hr</b> <span class="muted">(1.5×)</span></div>
-        </div>`;
-    }
-  }
-  else if (e.target.id === 'founderHostFilter'){
+  if (e.target.id === 'founderHostFilter'){
     renderFounderMasterBar(e.target.value);
   }
   else if (e.target.id === 'ownerDirSearch'){
@@ -2044,6 +2583,7 @@ const VIEWS = {
   policies: () => { renderPolicies(); if (window.playPolicyMascot) window.playPolicyMascot(); }
 };
 function go(v, keepHash){
+  if (v === 'list') v = 'onboard';
   if (!VIEWS[v]) v = 'site';
   const session = getSession();
 

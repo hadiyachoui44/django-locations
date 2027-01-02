@@ -1395,6 +1395,19 @@ window.LISTING_EDITS_KEY   = 'django_listing_edits_v1';
 window.ACCOUNTS_KEY        = 'django_accounts_v1';
 window.SESSION_KEY         = 'django_session_v1';
 window.BOOKING_NOTES_KEY   = 'django_booking_owner_notes_v1';
+window.HOST_LEADS_KEY      = 'django_host_leads_v1';
+window.LIST_DRAFT_KEY      = 'django_list_draft_v1';
+
+window.loadHostLeads = function(){
+  try { return JSON.parse(localStorage.getItem(window.HOST_LEADS_KEY) || '[]'); }
+  catch(_){ return []; }
+};
+window.saveHostLead = function(lead){
+  const list = window.loadHostLeads();
+  list.unshift(Object.assign({ id: 'ld_' + Date.now(), createdAt: new Date().toISOString() }, lead));
+  try { localStorage.setItem(window.HOST_LEADS_KEY, JSON.stringify(list)); } catch(_){}
+  return list[0];
+};
 
 window.loadCustomListings = function(){
   try { return JSON.parse(localStorage.getItem(window.CUSTOM_LISTINGS_KEY) || '[]'); }
