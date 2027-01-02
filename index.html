@@ -114,6 +114,22 @@ th{font-size:12px;font-weight:600;color:var(--muted-foreground);text-align:left;
 td{padding:11px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
+tbody tr.row-yes td{background:color-mix(in srgb,var(--success) 22%,var(--card));border-bottom-color:color-mix(in srgb,var(--success) 38%,var(--border))}
+tbody tr.row-yes td:first-child{box-shadow:inset 4px 0 0 var(--success)}
+tbody tr.row-yes:hover td{background:color-mix(in srgb,var(--success) 28%,var(--card))}
+tbody tr.row-no td{background:color-mix(in srgb,var(--error) 20%,var(--card));border-bottom-color:color-mix(in srgb,var(--error) 36%,var(--border))}
+tbody tr.row-no td:first-child{box-shadow:inset 4px 0 0 var(--error)}
+tbody tr.row-no:hover td{background:color-mix(in srgb,var(--error) 26%,var(--card))}
+tbody tr.row-no td .up{color:var(--muted-foreground)}
+.th-sort{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--foreground)}
+.th-sort:hover{color:var(--primary)}
+.btn-err{background:var(--error);border-color:transparent;color:#fff;box-shadow:0 6px 16px -8px var(--error)}
+.btn-err:hover{background:color-mix(in srgb,var(--error) 88%,var(--foreground))}
+.bk-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bk-search{width:290px;max-width:100%}
+.mod-btns{display:flex;gap:5px;flex-wrap:nowrap}
+.mod-btns .btn-sm{padding:5px 9px;font-size:11.5px}
+@media(max-width:680px){.bk-tools,.bk-search{width:100%}}
 .req{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
 .req:first-child{padding-top:0}
 .req:last-child{border-bottom:0;padding-bottom:0}
@@ -127,6 +143,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--foreground) 3%,transparent)}
 .inbox-script{padding:9px 11px;border-radius:8px;background:color-mix(in srgb,var(--primary) 6%,var(--card));border:1px dashed var(--border);font-size:12.5px;line-height:1.45;color:var(--foreground)}
 .inbox-card.is-talking .inbox-script{background:color-mix(in srgb,var(--success) 8%,var(--card));border-color:color-mix(in srgb,var(--success) 35%,var(--border))}
 .badge.b-ok-solid{background:var(--success);color:#fff}
+.badge.b-err-solid{background:var(--error);color:#fff}
 @media(max-width:860px){.inbox-card{grid-template-columns:1fr}}
 .bar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--foreground) 9%,transparent);overflow:hidden;margin-top:8px}
 .bar > i{display:block;height:100%;background:var(--primary);border-radius:99px;transition:width .5s ease}
@@ -438,12 +455,20 @@ main{position:relative;overflow-x:clip}
     <div class="card panel"><div class="panel-h"><h3>Commission by county</h3></div><div id="countyChart"></div></div>
   </div>
   <div class="card panel" style="margin:14px 0 40px">
-    <div class="panel-h"><h3>All bookings</h3>
-      <div class="chips" id="bkChips">
-        <button class="chip on" data-bf="all">All</button>
-        <button class="chip" data-bf="inbox">In your inbox</button>
-        <button class="chip" data-bf="confirmed">Confirmed</button>
-        <button class="chip" data-bf="completed">Paid out</button>
+    <div class="panel-h">
+      <div>
+        <h3>All bookings</h3>
+        <div class="muted" id="bkSub" style="font-size:12.5px;margin-top:2px">Booking references from n: 1843 · Green = owner said yes · Red = owner said no · Change any decision anytime.</div>
+      </div>
+      <div class="bk-tools">
+        <input type="text" class="bk-search" id="bkSearch" placeholder="Search ref (e.g. 1843), production, home, owner…" aria-label="Search all bookings">
+        <div class="chips" id="bkChips">
+          <button class="chip on" data-bf="all">All</button>
+          <button class="chip" data-bf="inbox">In your inbox</button>
+          <button class="chip" data-bf="confirmed">Owner said yes</button>
+          <button class="chip" data-bf="declined">Owner said no</button>
+          <button class="chip" data-bf="completed">Paid out</button>
+        </div>
       </div>
     </div>
     <div class="tablewrap"><table id="bkTable"></table></div>
@@ -551,11 +576,11 @@ main{position:relative;overflow-x:clip}
 
 <div class="toast" id="toast"></div>
 
-<script src="listings.js"></script>
+<script src="listings.js?v=1843"></script>
 <script>
 const $ = s => document.querySelector(s);
 
-let seq = 100;
+let seq = BOOKING_REF_START - 1; // starts at n: 1843
 const B = (listing, production, kind, days, hrs, status, when, month) => {
   const h = Math.max(MIN_HOURS, hrs);
   return { id: ++seq, listing, production, kind, days, hrs: h, status, when, month, value: rateOf(L(listing), kind) * days * h };
@@ -584,6 +609,7 @@ const BOOKINGS = [
   B('dalkey_villa','Vico Bay Studio','Stills',1,8,'completed','Dec 2026',11),
   B('georgian','Saltwater TV','TV drama',2,10,'confirmed','14–15 Jan 2027'),
   B('estate','Northlight Productions','Feature film',4,10,'confirmed','3–6 Feb 2027'),
+  B('apt_sandyford','Liffey Commercials','Stills',1,5,'declined','11 Feb 2027'),
   B('cliff_clare','Harbour Lane Pictures','Feature film',3,10,'confirmed','18–20 Feb 2027'),
   Object.assign(B('georgian','Greenroom Films','Feature film',3,10,'requested','20–22 Feb 2027'), { contactName:'Niamh Byrne (Location Mgr)', contactEmail:'niamh@greenroomfilms.ie', contactPhone:'+353 87 412 8890', crew:26, notes:'Period drawing room & dining salon dialogue scenes; LED lighting on rubber-cupped stands.' }),
   Object.assign(B('georgian','Kestrel Studio','Stills',1,4,'talking','28 Jan 2027'), { contactName:'Dara Walsh (Producer)', contactEmail:'dara@kestrelstudio.ie', contactPhone:'+353 86 309 1142', crew:9, notes:'Spring knitwear editorial in drawing room & walled garden, natural daylight only.' }),
@@ -593,6 +619,10 @@ const BOOKINGS = [
   Object.assign(B('council_limerick','Shannon Screen','TV drama',3,10,'requested','4–6 Mar 2027'), { contactName:'Paul O\'Connell (Locations)', contactEmail:'paul@shannonscreen.ie', contactPhone:'+353 86 518 7044', crew:16, notes:'1988 Limerick family drama; kitchen, gas-fire parlour & concrete yard washing line.' }),
 ];
 loadExtraBookings().forEach(b => { if (L(b.listing) && !BOOKINGS.some(x => x.id === b.id)) BOOKINGS.push(b); });
+(function applySavedStatuses(){
+  const map = loadStatusOverrides();
+  BOOKINGS.forEach(b => { if (map[b.id]) b.status = map[b.id]; });
+})();
 
 const CHECK_T = [
   ['Upload 20+ photos of every room', '+35% enquiries'],
@@ -604,7 +634,7 @@ const CHECK_T = [
 const CHECK = {};
 LISTINGS.forEach((l, i) => CHECK[l.id] = CHECK_T.map((c, j) => ({ t:c[0], boost:c[1], done: j < 2 + (i % 3) })));
 
-let hostId = 'georgian', styleF = 'All', bookF = 'all';
+let hostId = 'georgian', styleF = 'All', bookF = 'all', bookQ = '', bookAsc = false;
 const isPending = b => b.status === 'requested' || b.status === 'talking';
 function updateNavInbox(){
   const n = BOOKINGS.filter(isPending).length;
@@ -617,9 +647,9 @@ const initials = s => s.split(' ').map(w => w[0]).filter(Boolean).join('').slice
 const statusBadge = s => ({
   requested:'<span class="badge b-warn">New in your inbox</span>',
   talking:'<span class="badge b-ok-solid">✓ Spoke to owner</span>',
-  confirmed:'<span class="badge b-ok">Confirmed</span>',
+  confirmed:'<span class="badge b-ok-solid">✓ Owner said yes</span>',
   completed:'<span class="badge b-ok">Paid out</span>',
-  declined:'<span class="badge b-neutral">Declined</span>' }[s]);
+  declined:'<span class="badge b-err-solid">✕ Owner said no</span>' }[s]);
 function card(l){
   return `<a class="card loc" href="location.html?id=${encodeURIComponent(l.id)}" id="loc-${l.id}">
     <div class="ph"><img src="${l.photos[0].src}" alt="${esc(l.name)}" loading="lazy"><span class="tag">${esc(l.style)}</span><span class="cnt">${l.photos.length} photos</span></div>
@@ -894,7 +924,7 @@ function renderConsole(){
     return `<div class="inbox-card ${b.status === 'talking' ? 'is-talking' : ''}">
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-weight:750;font-size:15px">#DJ-${b.id} · ${esc(b.production)}</span>
+          <span class="num" style="font-weight:750;font-size:15px">Booking ref ${esc(refTxt(b.id))} · ${esc(b.production)}</span>
           ${statusBadge(b.status)}
         </div>
         <div style="margin-top:4px;font-size:13.5px"><b><a href="location.html?id=${encodeURIComponent(l.id)}" style="text-decoration:underline">${esc(l.name)}</a></b> <span class="muted">(${esc(l.area)}, Co. ${esc(l.county)})</span></div>
@@ -919,12 +949,12 @@ function renderConsole(){
         <div class="inbox-script">${esc(pitch)}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px">
           <button class="btn btn-sm ${b.status === 'talking' ? 'btn-ok' : ''}" type="button" data-talk="${b.id}">${b.status === 'talking' ? '✓ Spoke to owner' : 'Mark spoke to owner'}</button>
-          <button class="btn btn-sm btn-primary" type="button" data-accept="${b.id}">Owner said yes — Confirm</button>
-          <button class="btn btn-sm" type="button" data-decline="${b.id}">Decline</button>
+          <button class="btn btn-sm btn-ok" type="button" data-accept="${b.id}">✓ Owner said yes</button>
+          <button class="btn btn-sm btn-err" type="button" data-decline="${b.id}">✕ Owner said no</button>
         </div>
       </div>
     </div>`;
-  }).join('') : '<div class="empty">No pending shoot requests in your inbox. Submit one from any location detail page to test your workflow!</div>';
+  }).join('') : '<div class="empty">No pending shoot requests in your inbox. You can reopen or modify any booking below in All bookings, or submit a new request from any location page.</div>';
 
   const months = ['J','F','M','A','M','J','J','A','S','O','N','D'];
   const vals = months.map((_, i) => done.filter(b => b.month === i).reduce((s, b) => s + djangoTake(b.value), 0));
@@ -939,18 +969,42 @@ function renderConsole(){
 
   const byCounty = {};
   done.forEach(b => { const c = L(b.listing).county; byCounty[c] = (byCounty[c] || 0) + djangoTake(b.value); });
-  const cmax = Math.max(...Object.values(byCounty));
+  const cmax = Math.max(1, ...Object.values(byCounty));
   $('#countyChart').innerHTML = Object.entries(byCounty).sort((a, b) => b[1] - a[1]).map(([c, v]) =>
     `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">Co. ${c}</span><span class="num">${fmt(v)}</span></div><div class="bar"><i style="width:${v / cmax * 100}%"></i></div></div>`).join('') +
     `<div class="muted" style="font-size:12px;border-top:1px solid var(--border);padding-top:10px">Period homes and estates earn the most per booking. Recruit more of them near the Wicklow and Kildare studios.</div>`;
 
-  const rows = BOOKINGS.filter(b => bookF === 'all' || (bookF === 'inbox' ? isPending(b) : b.status === bookF)).slice().reverse();
-  $('#bkTable').innerHTML = `<thead><tr><th>Production</th><th>Location &amp; private owner</th><th>Type</th><th>When</th><th>Booking value</th><th>Django take (~25%)</th><th>Status</th></tr></thead><tbody>` +
+  renderBookingsTable();
+}
+
+function renderBookingsTable(){
+  const q = (($('#bkSearch') && $('#bkSearch').value) || '').trim().toLowerCase();
+  bookQ = q;
+  const minRef = BOOKINGS.length ? Math.min(...BOOKINGS.map(b => b.id)) : BOOKING_REF_START;
+  const maxRef = BOOKINGS.length ? Math.max(...BOOKINGS.map(b => b.id)) : BOOKING_REF_START;
+  const filtered = BOOKINGS.filter(b => {
+    if (bookF !== 'all' && (bookF === 'inbox' ? !isPending(b) : b.status !== bookF)) return false;
+    if (!q) return true;
+    const l = L(b.listing);
+    const statusTxt = b.status === 'confirmed' ? 'owner said yes green confirmed' : (b.status === 'declined' ? 'owner said no red declined' : (isPending(b) ? 'inbox pending spoke to owner' : 'paid out completed'));
+    const hay = `${b.id} n: ${b.id} n:${b.id} ${b.production} ${b.contactName || ''} ${b.contactEmail || ''} ${b.contactPhone || ''} ${l.name} ${l.area} ${l.county} ${l.host} ${b.kind} ${b.when} ${statusTxt}`.toLowerCase();
+    return hay.includes(q);
+  });
+  const rows = filtered.slice().sort((a, b) => bookAsc ? (a.id - b.id) : (b.id - a.id));
+  const sub = $('#bkSub');
+  if (sub){
+    sub.textContent = `References ${refTxt(minRef)} – ${refTxt(maxRef)} (${rows.length} of ${BOOKINGS.length} shown) · Full row green = owner said yes · Full row red = owner said no · Modify any case anytime.`;
+  }
+  $('#bkTable').innerHTML = `<thead><tr><th><button class="th-sort" type="button" data-sort-ref="1" title="Toggle reference order (${refTxt(minRef)} ↔ ${refTxt(maxRef)})">Ref ${bookAsc ? '↑' : '↓'}</button></th><th>Production</th><th>Location &amp; private owner</th><th>Type &amp; when</th><th>Booking value</th><th>Django take (~25%)</th><th>Status</th><th>Modify decision</th></tr></thead><tbody>` +
     (rows.length ? rows.map(b => {
       const l = L(b.listing);
-      return `<tr><td style="font-weight:600">${esc(b.production)}${b.contactName ? `<div class="muted" style="font-size:11.5px;font-weight:400">${esc(b.contactName)}</div>` : ''}</td><td>${esc(l.name)}<div class="muted" style="font-size:12px">Co. ${esc(l.county)} · Owner: ${esc(l.host)}</div></td><td>${esc(b.kind)}</td><td class="muted">${esc(b.when)}<div style="font-size:11.5px">${durTxt(b.days, b.hrs)}</div></td><td class="num">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${b.status === 'declined' ? '—' : fmt(djangoTake(b.value))}</td><td>${statusBadge(b.status)}</td></tr>`;
+      const rowCls = b.status === 'confirmed' ? 'row-yes' : (b.status === 'declined' ? 'row-no' : '');
+      const resetBtn = b.month !== undefined
+        ? `<button class="btn btn-sm" type="button" data-set-id="${b.id}" data-set-status="completed" title="Mark as paid out">Paid</button>`
+        : `<button class="btn btn-sm" type="button" data-set-id="${b.id}" data-set-status="talking" title="Move back to top inbox">Inbox</button>`;
+      return `<tr class="${rowCls}"><td class="num" style="font-weight:750;white-space:nowrap">${esc(refTxt(b.id))}</td><td style="font-weight:600">${esc(b.production)}${b.contactName ? `<div class="muted" style="font-size:11.5px;font-weight:400">${esc(b.contactName)}</div>` : ''}</td><td><a href="location.html?id=${encodeURIComponent(l.id)}" style="color:inherit;text-decoration:underline;text-underline-offset:2px;font-weight:600">${esc(l.name)}</a><div class="muted" style="font-size:12px">Co. ${esc(l.county)} · Owner: ${esc(l.host)}</div></td><td>${esc(b.kind)}<div class="muted" style="font-size:11.5px">${esc(b.when)} · ${durTxt(b.days, b.hrs)}</div></td><td class="num">${fmt(b.value)}</td><td class="num up" style="font-weight:600">${b.status === 'declined' ? '—' : fmt(djangoTake(b.value))}</td><td>${statusBadge(b.status)}</td><td><div class="mod-btns"><button class="btn btn-sm ${b.status === 'confirmed' ? 'btn-ok' : ''}" type="button" data-set-id="${b.id}" data-set-status="confirmed" title="Owner said yes (turn full row green)">Yes</button><button class="btn btn-sm ${b.status === 'declined' ? 'btn-err' : ''}" type="button" data-set-id="${b.id}" data-set-status="declined" title="Owner said no (turn full row red)">No</button>${resetBtn}</div></td></tr>`;
     }).join('')
-      : '<tr><td colspan="7" class="muted" style="text-align:center;padding:20px">No bookings in this view.</td></tr>') + '</tbody>';
+      : '<tr><td colspan="8" class="muted" style="text-align:center;padding:20px">No bookings match your search or filter.</td></tr>') + '</tbody>';
 }
 
 
@@ -1022,9 +1076,26 @@ function syncExtraStatus(id, status){
   const hit = list.find(x => x.id === id);
   if (hit){ hit.status = status; try { localStorage.setItem(EXTRA_BOOKINGS_KEY, JSON.stringify(list)); } catch(_){} }
 }
+function setBookingStatus(id, status){
+  const b = BOOKINGS.find(x => x.id === +id);
+  if (!b) return;
+  b.status = status;
+  saveStatusOverride(b.id, status);
+  syncExtraStatus(b.id, status);
+  updateNavInbox();
+  renderConsole();
+  const l = L(b.listing);
+  if (status === 'confirmed') toast(`Booking ${refTxt(b.id)} → Owner said yes (green)! ${l.host} gets ${fmt(ownerGets(b.value))} morning after wrap.`);
+  else if (status === 'declined') toast(`Booking ${refTxt(b.id)} → Owner said no (red). ${b.production} notified by Django.`);
+  else if (status === 'talking') toast(`Booking ${refTxt(b.id)} moved to your inbox (✓ Spoke to ${l.host}).`);
+  else if (status === 'requested') toast(`Booking ${refTxt(b.id)} moved back to new inbox.`);
+  else if (status === 'completed') toast(`Booking ${refTxt(b.id)} marked Paid out.`);
+}
+
+$('#bkSearch').addEventListener('input', renderBookingsTable);
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-go],[data-style],[data-talk],[data-copy-pitch],[data-accept],[data-decline],[data-check],[data-bf]');
+  const el = e.target.closest('[data-go],[data-style],[data-talk],[data-copy-pitch],[data-accept],[data-decline],[data-set-status],[data-sort-ref],[data-check],[data-bf]');
   if (!el) return;
   if (el.dataset.go) go(el.dataset.go);
   else if (el.dataset.style){ styleF = el.dataset.style; renderSearch(); }
@@ -1033,24 +1104,24 @@ document.addEventListener('click', e => {
     const l = L(b.listing);
     const msg = ownerPitchText(b, l);
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(() => {});
-    toast(`Copied WhatsApp/SMS message for ${l.host.split(' ')[0]}!`);
+    toast(`Copied WhatsApp/SMS message for ${l.host.split(' ')[0]} (${refTxt(b.id)})!`);
   }
   else if (el.dataset.talk){
     const b = BOOKINGS.find(x => x.id === +el.dataset.talk);
-    b.status = b.status === 'talking' ? 'requested' : 'talking';
-    syncExtraStatus(b.id, b.status);
-    renderConsole();
-    toast(b.status === 'talking' ? `Marked: you spoke with ${L(b.listing).host} — awaiting owner's yes/no` : 'Moved back to new inbox');
+    setBookingStatus(b.id, b.status === 'talking' ? 'requested' : 'talking');
   }
   else if (el.dataset.accept){
-    const b = BOOKINGS.find(x => x.id === +el.dataset.accept);
-    b.status = 'confirmed'; syncExtraStatus(b.id, 'confirmed'); updateNavInbox(); renderConsole();
-    toast(`Confirmed #DJ-${b.id}! ${b.production} notified; ${L(b.listing).host} gets ${fmt(ownerGets(b.value))} morning after wrap.`);
+    setBookingStatus(+el.dataset.accept, 'confirmed');
   }
   else if (el.dataset.decline){
-    const b = BOOKINGS.find(x => x.id === +el.dataset.decline);
-    b.status = 'declined'; syncExtraStatus(b.id, 'declined'); updateNavInbox(); renderConsole();
-    toast(`Declined #DJ-${b.id}. ${b.production} has been notified by Django.`);
+    setBookingStatus(+el.dataset.decline, 'declined');
+  }
+  else if (el.dataset.setStatus){
+    setBookingStatus(+el.dataset.setId, el.dataset.setStatus);
+  }
+  else if (el.dataset.sortRef){
+    bookAsc = !bookAsc;
+    renderBookingsTable();
   }
   else if (el.dataset.check !== undefined){
     const c = CHECK[hostId][+el.dataset.check]; c.done = !c.done; renderHost();
@@ -1059,7 +1130,7 @@ document.addEventListener('click', e => {
   else if (el.dataset.bf){
     bookF = el.dataset.bf;
     document.querySelectorAll('#bkChips .chip').forEach(c => c.classList.toggle('on', c === el));
-    renderConsole();
+    renderBookingsTable();
   }
 });
 document.addEventListener('keydown', e => {

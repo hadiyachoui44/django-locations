@@ -1343,19 +1343,39 @@ window.LISTINGS = [
 
 window.L = id => window.LISTINGS.find(l => l.id === id);
 
-/* Persist newly requested bookings across location.html <-> index.html */
-window.EXTRA_BOOKINGS_KEY = 'django_extra_bookings_v1';
+/* Persist newly requested bookings & status modifications across location.html <-> index.html */
+window.BOOKING_REF_START = 1843;
+window.SEEDED_BOOKINGS_COUNT = 31; // seeded refs: 1843 .. 1873
+window.refTxt = id => `n: ${id}`;
+
+window.EXTRA_BOOKINGS_KEY = 'django_extra_bookings_v2';
+window.BOOKING_STATUS_KEY = 'django_booking_status_v2';
 window.SHORTLIST_KEY = 'django_scout_shortlist_v1';
 
 window.loadExtraBookings = function(){
   try { return JSON.parse(localStorage.getItem(window.EXTRA_BOOKINGS_KEY) || '[]'); }
   catch(_){ return []; }
 };
+window.nextBookingRef = function(){
+  const list = window.loadExtraBookings();
+  const maxExtra = list.reduce((m, b) => Math.max(m, +b.id || 0), 0);
+  return Math.max(window.BOOKING_REF_START + window.SEEDED_BOOKINGS_COUNT - 1, maxExtra) + 1;
+};
 window.saveExtraBooking = function(b){
   const list = window.loadExtraBookings();
+  if (!b.id || b.id < window.BOOKING_REF_START) b.id = window.nextBookingRef();
   list.push(b);
   try { localStorage.setItem(window.EXTRA_BOOKINGS_KEY, JSON.stringify(list)); } catch(_){}
   return b;
+};
+window.loadStatusOverrides = function(){
+  try { return JSON.parse(localStorage.getItem(window.BOOKING_STATUS_KEY) || '{}'); }
+  catch(_){ return {}; }
+};
+window.saveStatusOverride = function(id, status){
+  const map = window.loadStatusOverrides();
+  map[id] = status;
+  try { localStorage.setItem(window.BOOKING_STATUS_KEY, JSON.stringify(map)); } catch(_){}
 };
 window.loadShortlist = function(){
   try { return JSON.parse(localStorage.getItem(window.SHORTLIST_KEY) || '[]'); }

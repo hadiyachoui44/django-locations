@@ -260,7 +260,7 @@ main{position:relative;overflow-x:clip}
 
 <div class="toast" id="toast"></div>
 
-<script src="listings.js"></script>
+<script src="listings.js?v=1843"></script>
 <script>
 const $ = s => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -499,9 +499,10 @@ function renderBookingBox(){
     const b = state.submitted;
     box.innerHTML = `
       <div class="badge b-ok">✓ Received by Django</div>
-      <h3 style="font-size:20px;margin-top:10px">Enquiry #DJ-${b.id} is in Django's inbox</h3>
+      <h3 style="font-size:20px;margin-top:10px">Booking reference ${esc(refTxt(b.id))} is in Django's inbox</h3>
       <p class="muted" style="margin-top:6px;font-size:13.5px">We've got your shoot request and will speak directly with the homeowner to check your dates, crew size and scenes${b.contactEmail ? `, then reply to <b>${esc(b.contactEmail)}</b>` : ''}. Nothing is charged until confirmed.</p>
       <div class="paybox">
+        <div class="payline"><span class="muted">Booking reference</span><b class="num">${esc(refTxt(b.id))}</b></div>
         <div class="payline"><span class="muted">Production</span><b>${esc(b.production)}</b></div>
         ${b.contactName ? `<div class="payline"><span class="muted">Your contact</span><span>${esc(b.contactName)}${b.contactPhone ? ' · ' + esc(b.contactPhone) : ''}</span></div>` : ''}
         <div class="payline"><span class="muted">Shoot type &amp; dates</span><span>${esc(b.kind)} · ${esc(b.when)}</span></div>
@@ -637,7 +638,7 @@ document.addEventListener('click', e => {
     const val = r * state.days * state.hrs + (state.prepHrs ? r * 0.5 * state.prepHrs : 0);
     const prod = state.prod.trim() || 'Lighthouse Pictures';
     const b = saveExtraBooking({
-      id: Math.floor(200 + Math.random() * 790),
+      id: nextBookingRef(),
       listing: loc.id,
       production: prod,
       contactName: state.contactName.trim() || 'Location Scout',
